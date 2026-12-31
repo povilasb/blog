@@ -1,22 +1,21 @@
 This folder contains the source used to generate a static site using Nikola.
 
-Installation and documentation at https://getnikola.com/:
+Install the project's dependencies with [uv](https://docs.astral.sh/uv/):
+
 ```bash
-poetry install
-poetry shell
-nikola theme -i bootstrap3-jinja  # my theme is based on this one
+uv sync --locked
 ```
 
-Configuration file for the site is `conf.py`.
+The site configuration is in `conf.py`. See [Nikola's documentation](https://getnikola.com/) for more information.
 
-To build the site::
+To build the site:
 
-    nikola build
+    uv run nikola build
 
-To see it::
+To preview it in your browser:
 
-    nikola serve -b
+    uv run nikola serve -b
 
-To check all available commands::
+To check all available commands:
 
-    nikola help
+    uv run nikola help
