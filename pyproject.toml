@@ -10,4 +10,5 @@ dependencies = [
     "nikola>=8.3.3,<9",
     "tomli>=2.5,<3",
     "jinja2>=3.1.6,<4",
+    "ghp-import>=2.1.0",
 ]
