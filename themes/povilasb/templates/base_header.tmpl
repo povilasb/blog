@@ -1,0 +1,52 @@
+{% import 'base_helper.tmpl' as base with context %}
+
+{% macro html_header() %}
+{% set home = _link('root', None, lang) %}
+<header id="header">
+    <a class="site-title" href="{{ home }}" rel="home"{% if rel_link(permalink, home) == '#' %} aria-current="page"{% endif %}>
+        {% if logo_url %}
+            <img src="{{ logo_url }}" alt="{{ '' if show_blog_title else blog_title|e }}" id="logo">
+        {% endif %}
+        {% if show_blog_title %}{{ blog_title|e }}{% endif %}
+    </a>
+
+    <nav id="menu" aria-label="Main navigation">
+        <ul>
+            {{ navigation_items(navigation_links[lang]) }}
+            {{ template_hooks['menu']() }}
+            {{ navigation_items(navigation_alt_links[lang]) }}
+            {{ template_hooks['menu_alt']() }}
+        </ul>
+    </nav>
+
+    <button id="theme-toggle" type="button" aria-label="Dark theme" aria-pressed="false" hidden>
+        <svg class="moon-icon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M20.5 15.1A8.8 8.8 0 0 1 8.9 3.5a9 9 0 1 0 11.6 11.6Z"/>
+        </svg>
+        <svg class="sun-icon" viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"/>
+            <path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4m0-14.2-1.4 1.4M6.3 17.7l-1.4 1.4"/>
+        </svg>
+    </button>
+
+    {% if search_form %}
+        <div class="searchform" role="search">{{ search_form }}</div>
+    {% endif %}
+    {% if translations|length > 1 %}
+        {{ base.html_translations() }}
+    {% endif %}
+</header>
+
+<script src="/assets/js/theme.js" defer></script>
+{{ template_hooks['page_header']() }}
+{% endmacro %}
+
+{% macro navigation_items(links) %}
+{% for url, text in links recursive %}
+    {% if isinstance(url, tuple) %}
+        <li>{{ text }}<ul>{{ loop(url) }}</ul></li>
+    {% else %}
+        <li><a href="{{ url }}"{% if rel_link(permalink, url) == '#' %} aria-current="page"{% endif %}>{{ text }}</a></li>
+    {% endif %}
+{% endfor %}
+{% endmacro %}
