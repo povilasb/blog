@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<?xml-stylesheet type="text/xsl" href="../assets/xml/rss.xsl" media="all"?><rss version="2.0" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>Povilas Blog (Posts about posts)</title><link>http://blog.povilasb.com/</link><description></description><atom:link href="http://blog.povilasb.com/categories/cat_posts.xml" rel="self" type="application/rss+xml"></atom:link><language>en</language><lastBuildDate>Sun, 11 Dec 2022 18:28:53 GMT</lastBuildDate><generator>Nikola (getnikola.com)</generator><docs>http://blogs.law.harvard.edu/tech/rss</docs><item><title>Network Address Translation</title><link>http://blog.povilasb.com/posts/network-address-translation/</link><dc:creator>Povilas Balciunas</dc:creator><description>&lt;p&gt;There is a lot of resources on the Internet explaining how NAT works, but I
+<?xml-stylesheet type="text/xsl" href="../assets/xml/rss.xsl" media="all"?><rss version="2.0" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>Povilas Blog (Posts about posts)</title><link>http://blog.povilasb.com/</link><description></description><atom:link href="http://blog.povilasb.com/categories/cat_posts.xml" rel="self" type="application/rss+xml"></atom:link><language>en</language><lastBuildDate>Fri, 01 Jan 2027 09:32:33 GMT</lastBuildDate><generator>Nikola (getnikola.com)</generator><docs>http://blogs.law.harvard.edu/tech/rss</docs><item><title>Network Address Translation</title><link>http://blog.povilasb.com/posts/network-address-translation/</link><dc:creator>Povilas Balciunas</dc:creator><description>&lt;p&gt;There is a lot of resources on the Internet explaining how NAT works, but I
 just want to have a post here that will lay the foundations for the subsequent
 post I was meaning to write - &lt;a href="https://en.wikipedia.org/wiki/Hole_punching_%28networking%29"&gt;hole
 punching&lt;/a&gt;.
@@ -464,7 +464,7 @@ requests/responses.&lt;/p&gt;
 &lt;ol class="arabic simple"&gt;
 &lt;li&gt;&lt;p&gt;Client encodes his data into DNS query.&lt;/p&gt;&lt;/li&gt;
 &lt;li&gt;&lt;p&gt;DNS query is sent to DNS resolver which usually is at &lt;a class="reference external" href="https://en.wikipedia.org/wiki/Internet_service_provider"&gt;ISP&lt;/a&gt;.&lt;/p&gt;&lt;/li&gt;
-&lt;li&gt;&lt;p&gt;DNS resolver sends request to DNS server &lt;a class="footnote-reference brackets" href="http://blog.povilasb.com/posts/data-tunelling-over-dns/#footnote-1" id="footnote-reference-1" role="doc-noteref"&gt;&lt;span class="fn-bracket"&gt;[&lt;/span&gt;1&lt;span class="fn-bracket"&gt;]&lt;/span&gt;&lt;/a&gt;. This DNS server is our software
+&lt;li&gt;&lt;p&gt;DNS resolver sends request to DNS server &lt;a class="brackets" href="http://blog.povilasb.com/posts/data-tunelling-over-dns/#footnote-1" id="footnote-reference-1" role="doc-noteref"&gt;&lt;span class="fn-bracket"&gt;[&lt;/span&gt;1&lt;span class="fn-bracket"&gt;]&lt;/span&gt;&lt;/a&gt;. This DNS server is our software
 which is capable of decoding data from DNS query.&lt;/p&gt;&lt;/li&gt;
 &lt;li&gt;&lt;p&gt;Our DNS server encodes some arbitrary data to DNS response.&lt;/p&gt;&lt;/li&gt;
 &lt;li&gt;&lt;p&gt;Response is sent back to DNS resolver.&lt;/p&gt;&lt;/li&gt;
@@ -491,13 +491,13 @@ ns.povilasb.com has address 86.100.203.141&lt;/pre&gt;
 server NS record is required:&lt;/p&gt;
 &lt;pre class="literal-block"&gt;tun.povilasb.com       NS      ns.povilasb.com&lt;/pre&gt;
 &lt;p&gt;Finally, a simple Python script is sufficient to receive DNS requests:&lt;/p&gt;
-&lt;div class="code"&gt;&lt;pre class="code python"&gt;&lt;a id="rest_code_8692e16a0af7420eb581b8e52080ba99-1" name="rest_code_8692e16a0af7420eb581b8e52080ba99-1" href="http://blog.povilasb.com/posts/data-tunelling-over-dns/#rest_code_8692e16a0af7420eb581b8e52080ba99-1"&gt;&lt;/a&gt;&lt;span class="kn"&gt;import&lt;/span&gt; &lt;span class="nn"&gt;socket&lt;/span&gt;
-&lt;a id="rest_code_8692e16a0af7420eb581b8e52080ba99-2" name="rest_code_8692e16a0af7420eb581b8e52080ba99-2" href="http://blog.povilasb.com/posts/data-tunelling-over-dns/#rest_code_8692e16a0af7420eb581b8e52080ba99-2"&gt;&lt;/a&gt;
-&lt;a id="rest_code_8692e16a0af7420eb581b8e52080ba99-3" name="rest_code_8692e16a0af7420eb581b8e52080ba99-3" href="http://blog.povilasb.com/posts/data-tunelling-over-dns/#rest_code_8692e16a0af7420eb581b8e52080ba99-3"&gt;&lt;/a&gt;&lt;span class="n"&gt;sock&lt;/span&gt; &lt;span class="o"&gt;=&lt;/span&gt; &lt;span class="n"&gt;socket&lt;/span&gt;&lt;span class="o"&gt;.&lt;/span&gt;&lt;span class="n"&gt;socket&lt;/span&gt;&lt;span class="p"&gt;(&lt;/span&gt;&lt;span class="n"&gt;socket&lt;/span&gt;&lt;span class="o"&gt;.&lt;/span&gt;&lt;span class="n"&gt;AF_INET&lt;/span&gt;&lt;span class="p"&gt;,&lt;/span&gt; &lt;span class="n"&gt;socket&lt;/span&gt;&lt;span class="o"&gt;.&lt;/span&gt;&lt;span class="n"&gt;SOCK_DGRAM&lt;/span&gt;&lt;span class="p"&gt;)&lt;/span&gt;
-&lt;a id="rest_code_8692e16a0af7420eb581b8e52080ba99-4" name="rest_code_8692e16a0af7420eb581b8e52080ba99-4" href="http://blog.povilasb.com/posts/data-tunelling-over-dns/#rest_code_8692e16a0af7420eb581b8e52080ba99-4"&gt;&lt;/a&gt;&lt;span class="n"&gt;sock&lt;/span&gt;&lt;span class="o"&gt;.&lt;/span&gt;&lt;span class="n"&gt;bind&lt;/span&gt;&lt;span class="p"&gt;((&lt;/span&gt;&lt;span class="s1"&gt;'0.0.0.0'&lt;/span&gt;&lt;span class="p"&gt;,&lt;/span&gt; &lt;span class="mi"&gt;53&lt;/span&gt;&lt;span class="p"&gt;))&lt;/span&gt;
-&lt;a id="rest_code_8692e16a0af7420eb581b8e52080ba99-5" name="rest_code_8692e16a0af7420eb581b8e52080ba99-5" href="http://blog.povilasb.com/posts/data-tunelling-over-dns/#rest_code_8692e16a0af7420eb581b8e52080ba99-5"&gt;&lt;/a&gt;&lt;span class="k"&gt;while&lt;/span&gt; &lt;span class="kc"&gt;True&lt;/span&gt;&lt;span class="p"&gt;:&lt;/span&gt;
-&lt;a id="rest_code_8692e16a0af7420eb581b8e52080ba99-6" name="rest_code_8692e16a0af7420eb581b8e52080ba99-6" href="http://blog.povilasb.com/posts/data-tunelling-over-dns/#rest_code_8692e16a0af7420eb581b8e52080ba99-6"&gt;&lt;/a&gt;    &lt;span class="n"&gt;request&lt;/span&gt;&lt;span class="p"&gt;,&lt;/span&gt; &lt;span class="n"&gt;addr&lt;/span&gt; &lt;span class="o"&gt;=&lt;/span&gt; &lt;span class="n"&gt;sock&lt;/span&gt;&lt;span class="o"&gt;.&lt;/span&gt;&lt;span class="n"&gt;recvfrom&lt;/span&gt;&lt;span class="p"&gt;(&lt;/span&gt;&lt;span class="mi"&gt;512&lt;/span&gt;&lt;span class="p"&gt;)&lt;/span&gt;
-&lt;a id="rest_code_8692e16a0af7420eb581b8e52080ba99-7" name="rest_code_8692e16a0af7420eb581b8e52080ba99-7" href="http://blog.povilasb.com/posts/data-tunelling-over-dns/#rest_code_8692e16a0af7420eb581b8e52080ba99-7"&gt;&lt;/a&gt;    &lt;span class="nb"&gt;print&lt;/span&gt;&lt;span class="p"&gt;(&lt;/span&gt;&lt;span class="n"&gt;addr&lt;/span&gt;&lt;span class="p"&gt;,&lt;/span&gt; &lt;span class="n"&gt;request&lt;/span&gt;&lt;span class="p"&gt;)&lt;/span&gt;
+&lt;div class="code"&gt;&lt;pre class="code python"&gt;&lt;a id="rest_code_78ff9d51b29c487ebcbfaca3560727a3-1" name="rest_code_78ff9d51b29c487ebcbfaca3560727a3-1" href="http://blog.povilasb.com/posts/data-tunelling-over-dns/#rest_code_78ff9d51b29c487ebcbfaca3560727a3-1"&gt;&lt;/a&gt;&lt;span class="kn"&gt;import&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nn"&gt;socket&lt;/span&gt;
+&lt;a id="rest_code_78ff9d51b29c487ebcbfaca3560727a3-2" name="rest_code_78ff9d51b29c487ebcbfaca3560727a3-2" href="http://blog.povilasb.com/posts/data-tunelling-over-dns/#rest_code_78ff9d51b29c487ebcbfaca3560727a3-2"&gt;&lt;/a&gt;
+&lt;a id="rest_code_78ff9d51b29c487ebcbfaca3560727a3-3" name="rest_code_78ff9d51b29c487ebcbfaca3560727a3-3" href="http://blog.povilasb.com/posts/data-tunelling-over-dns/#rest_code_78ff9d51b29c487ebcbfaca3560727a3-3"&gt;&lt;/a&gt;&lt;span class="n"&gt;sock&lt;/span&gt; &lt;span class="o"&gt;=&lt;/span&gt; &lt;span class="n"&gt;socket&lt;/span&gt;&lt;span class="o"&gt;.&lt;/span&gt;&lt;span class="n"&gt;socket&lt;/span&gt;&lt;span class="p"&gt;(&lt;/span&gt;&lt;span class="n"&gt;socket&lt;/span&gt;&lt;span class="o"&gt;.&lt;/span&gt;&lt;span class="n"&gt;AF_INET&lt;/span&gt;&lt;span class="p"&gt;,&lt;/span&gt; &lt;span class="n"&gt;socket&lt;/span&gt;&lt;span class="o"&gt;.&lt;/span&gt;&lt;span class="n"&gt;SOCK_DGRAM&lt;/span&gt;&lt;span class="p"&gt;)&lt;/span&gt;
+&lt;a id="rest_code_78ff9d51b29c487ebcbfaca3560727a3-4" name="rest_code_78ff9d51b29c487ebcbfaca3560727a3-4" href="http://blog.povilasb.com/posts/data-tunelling-over-dns/#rest_code_78ff9d51b29c487ebcbfaca3560727a3-4"&gt;&lt;/a&gt;&lt;span class="n"&gt;sock&lt;/span&gt;&lt;span class="o"&gt;.&lt;/span&gt;&lt;span class="n"&gt;bind&lt;/span&gt;&lt;span class="p"&gt;((&lt;/span&gt;&lt;span class="s1"&gt;'0.0.0.0'&lt;/span&gt;&lt;span class="p"&gt;,&lt;/span&gt; &lt;span class="mi"&gt;53&lt;/span&gt;&lt;span class="p"&gt;))&lt;/span&gt;
+&lt;a id="rest_code_78ff9d51b29c487ebcbfaca3560727a3-5" name="rest_code_78ff9d51b29c487ebcbfaca3560727a3-5" href="http://blog.povilasb.com/posts/data-tunelling-over-dns/#rest_code_78ff9d51b29c487ebcbfaca3560727a3-5"&gt;&lt;/a&gt;&lt;span class="k"&gt;while&lt;/span&gt; &lt;span class="kc"&gt;True&lt;/span&gt;&lt;span class="p"&gt;:&lt;/span&gt;
+&lt;a id="rest_code_78ff9d51b29c487ebcbfaca3560727a3-6" name="rest_code_78ff9d51b29c487ebcbfaca3560727a3-6" href="http://blog.povilasb.com/posts/data-tunelling-over-dns/#rest_code_78ff9d51b29c487ebcbfaca3560727a3-6"&gt;&lt;/a&gt;    &lt;span class="n"&gt;request&lt;/span&gt;&lt;span class="p"&gt;,&lt;/span&gt; &lt;span class="n"&gt;addr&lt;/span&gt; &lt;span class="o"&gt;=&lt;/span&gt; &lt;span class="n"&gt;sock&lt;/span&gt;&lt;span class="o"&gt;.&lt;/span&gt;&lt;span class="n"&gt;recvfrom&lt;/span&gt;&lt;span class="p"&gt;(&lt;/span&gt;&lt;span class="mi"&gt;512&lt;/span&gt;&lt;span class="p"&gt;)&lt;/span&gt;
+&lt;a id="rest_code_78ff9d51b29c487ebcbfaca3560727a3-7" name="rest_code_78ff9d51b29c487ebcbfaca3560727a3-7" href="http://blog.povilasb.com/posts/data-tunelling-over-dns/#rest_code_78ff9d51b29c487ebcbfaca3560727a3-7"&gt;&lt;/a&gt;    &lt;span class="nb"&gt;print&lt;/span&gt;&lt;span class="p"&gt;(&lt;/span&gt;&lt;span class="n"&gt;addr&lt;/span&gt;&lt;span class="p"&gt;,&lt;/span&gt; &lt;span class="n"&gt;request&lt;/span&gt;&lt;span class="p"&gt;)&lt;/span&gt;
 &lt;/pre&gt;&lt;/div&gt;
 &lt;p&gt;The script must be run the script with root permissions:&lt;/p&gt;
 &lt;pre class="literal-block"&gt;$ sudo python3 main.py&lt;/pre&gt;
@@ -533,7 +533,7 @@ be anything.
 We can even encode binary data this way using Base64 encoding:&lt;/p&gt;
 &lt;pre class="literal-block"&gt;dGhpc2lzbXlkYXRhIC1uCg==.tun.example.com&lt;/pre&gt;
 &lt;p&gt;Unfortunately, DNS names have some limitations which we have to respect
-if we want our queries to be delivered &lt;a class="footnote-reference brackets" href="http://blog.povilasb.com/posts/data-tunelling-over-dns/#footnote-2" id="footnote-reference-2" role="doc-noteref"&gt;&lt;span class="fn-bracket"&gt;[&lt;/span&gt;2&lt;span class="fn-bracket"&gt;]&lt;/span&gt;&lt;/a&gt;:&lt;/p&gt;
+if we want our queries to be delivered &lt;a class="brackets" href="http://blog.povilasb.com/posts/data-tunelling-over-dns/#footnote-2" id="footnote-reference-2" role="doc-noteref"&gt;&lt;span class="fn-bracket"&gt;[&lt;/span&gt;2&lt;span class="fn-bracket"&gt;]&lt;/span&gt;&lt;/a&gt;:&lt;/p&gt;
 &lt;pre class="literal-block"&gt; max 255 bytes
  _____________
 |             |
@@ -561,23 +561,23 @@ data.m4.example.com&lt;/pre&gt;
 &lt;section id="downstream"&gt;
 &lt;h3&gt;Downstream&lt;/h3&gt;
 &lt;p&gt;When encoding data to DNS response multiple record types can be used: NULL,
-PRIVATE, TXT, SRV, MX, CNAME and A records. &lt;a class="footnote-reference brackets" href="http://blog.povilasb.com/posts/data-tunelling-over-dns/#footnote-3" id="footnote-reference-3" role="doc-noteref"&gt;&lt;span class="fn-bracket"&gt;[&lt;/span&gt;3&lt;span class="fn-bracket"&gt;]&lt;/span&gt;&lt;/a&gt;
+PRIVATE, TXT, SRV, MX, CNAME and A records. &lt;a class="brackets" href="http://blog.povilasb.com/posts/data-tunelling-over-dns/#footnote-3" id="footnote-reference-3" role="doc-noteref"&gt;&lt;span class="fn-bracket"&gt;[&lt;/span&gt;3&lt;span class="fn-bracket"&gt;]&lt;/span&gt;&lt;/a&gt;
 The record type is selected in DNS query.&lt;/p&gt;
 &lt;p&gt;I know for a fact that TXT and NULL records allow arbitrary data to be attached.
 Thus you encode your data inside TXT record and send it back to the client.
 Then in Wireshark the DNS response looks like this:&lt;/p&gt;
 &lt;img alt="/images/dns_txt_resp.png" src="http://blog.povilasb.com/images/dns_txt_resp.png"&gt;
 &lt;aside class="footnote-list brackets"&gt;
-&lt;aside class="footnote brackets" id="footnote-1" role="note"&gt;
+&lt;aside class="footnote brackets" id="footnote-1" role="doc-footnote"&gt;
 &lt;span class="label"&gt;&lt;span class="fn-bracket"&gt;[&lt;/span&gt;&lt;a role="doc-backlink" href="http://blog.povilasb.com/posts/data-tunelling-over-dns/#footnote-reference-1"&gt;1&lt;/a&gt;&lt;span class="fn-bracket"&gt;]&lt;/span&gt;&lt;/span&gt;
 &lt;p&gt;There's actually more steps involved until DNS Resolver knows the
 DNS server it has to communicate with: &lt;a class="reference external" href="https://howdns.works/ep1/"&gt;https://howdns.works/ep1/&lt;/a&gt;&lt;/p&gt;
 &lt;/aside&gt;
-&lt;aside class="footnote brackets" id="footnote-2" role="note"&gt;
+&lt;aside class="footnote brackets" id="footnote-2" role="doc-footnote"&gt;
 &lt;span class="label"&gt;&lt;span class="fn-bracket"&gt;[&lt;/span&gt;&lt;a role="doc-backlink" href="http://blog.povilasb.com/posts/data-tunelling-over-dns/#footnote-reference-2"&gt;2&lt;/a&gt;&lt;span class="fn-bracket"&gt;]&lt;/span&gt;&lt;/span&gt;
 &lt;p&gt;&lt;a class="reference external" href="https://www.ietf.org/rfc/rfc1035.txt"&gt;https://www.ietf.org/rfc/rfc1035.txt&lt;/a&gt;&lt;/p&gt;
 &lt;/aside&gt;
-&lt;aside class="footnote brackets" id="footnote-3" role="note"&gt;
+&lt;aside class="footnote brackets" id="footnote-3" role="doc-footnote"&gt;
 &lt;span class="label"&gt;&lt;span class="fn-bracket"&gt;[&lt;/span&gt;&lt;a role="doc-backlink" href="http://blog.povilasb.com/posts/data-tunelling-over-dns/#footnote-reference-3"&gt;3&lt;/a&gt;&lt;span class="fn-bracket"&gt;]&lt;/span&gt;&lt;/span&gt;
 &lt;p&gt;&lt;a class="reference external" href="https://github.com/yarrick/iodine#operational-info"&gt;https://github.com/yarrick/iodine#operational-info&lt;/a&gt;&lt;/p&gt;
 &lt;/aside&gt;
@@ -606,7 +606,7 @@ default via 192.168.1.1 dev wlp3s0 proto static metric 600
 default dev enp0s25 scope link metric 1002 linkdown
 10.0.0.0/24 dev tun0 proto kernel scope link src 10.0.0.1
 192.168.1.0/24 dev wlp3s0 proto kernel scope link src 192.168.1.125 metric 600&lt;/pre&gt;
-&lt;p&gt;Although &lt;cite&gt;route&lt;/cite&gt; command is deprecated &lt;a class="footnote-reference brackets" href="http://blog.povilasb.com/posts/linux-network-routing-table/#f1" id="footnote-reference-1" role="doc-noteref"&gt;&lt;span class="fn-bracket"&gt;[&lt;/span&gt;1&lt;span class="fn-bracket"&gt;]&lt;/span&gt;&lt;/a&gt;, I still prefer it because of
+&lt;p&gt;Although &lt;cite&gt;route&lt;/cite&gt; command is deprecated &lt;a class="brackets" href="http://blog.povilasb.com/posts/linux-network-routing-table/#f1" id="footnote-reference-1" role="doc-noteref"&gt;&lt;span class="fn-bracket"&gt;[&lt;/span&gt;1&lt;span class="fn-bracket"&gt;]&lt;/span&gt;&lt;/a&gt;, I still prefer it because of
 nicer output.&lt;/p&gt;
 &lt;section id="example"&gt;
 &lt;h2&gt;Example&lt;/h2&gt;
@@ -672,11 +672,11 @@ and then deleting the old one:&lt;/p&gt;
 # ip route del default via 192.168.1.1 dev wlp3s0 proto static metric 600&lt;/pre&gt;
 &lt;p class="rubric"&gt;References&lt;/p&gt;
 &lt;aside class="footnote-list brackets"&gt;
-&lt;aside class="footnote brackets" id="f1" role="note"&gt;
+&lt;aside class="footnote brackets" id="f1" role="doc-footnote"&gt;
 &lt;span class="label"&gt;&lt;span class="fn-bracket"&gt;[&lt;/span&gt;&lt;a role="doc-backlink" href="http://blog.povilasb.com/posts/linux-network-routing-table/#footnote-reference-1"&gt;1&lt;/a&gt;&lt;span class="fn-bracket"&gt;]&lt;/span&gt;&lt;/span&gt;
 &lt;p&gt;&lt;a class="reference external" href="http://xmodulo.com/linux-tcpip-networking-net-tools-iproute2.html"&gt;http://xmodulo.com/linux-tcpip-networking-net-tools-iproute2.html&lt;/a&gt;&lt;/p&gt;
 &lt;/aside&gt;
-&lt;aside class="footnote brackets" id="f2" role="note"&gt;
+&lt;aside class="footnote brackets" id="f2" role="doc-footnote"&gt;
 &lt;span class="label"&gt;&lt;span class="fn-bracket"&gt;[&lt;/span&gt;2&lt;span class="fn-bracket"&gt;]&lt;/span&gt;&lt;/span&gt;
 &lt;p&gt;&lt;a class="reference external" href="https://www.cyberciti.biz/faq/what-is-a-routing-table/"&gt;https://www.cyberciti.biz/faq/what-is-a-routing-table/&lt;/a&gt;&lt;/p&gt;
 &lt;/aside&gt;
@@ -684,11 +684,11 @@ and then deleting the old one:&lt;/p&gt;
 &lt;/section&gt;</description><category>linux</category><category>networking</category><guid>http://blog.povilasb.com/posts/linux-network-routing-table/</guid><pubDate>Mon, 28 Aug 2017 13:35:53 GMT</pubDate></item><item><title>Linux virtual network devices</title><link>http://blog.povilasb.com/posts/linux-virtual-network-devices/</link><dc:creator>Povilas Balciunas</dc:creator><description>&lt;p&gt;Linux allows us to create virtual network devices and control them
 programmaticaly. We can read and produce raw IP or Ethernet packets.
 Such devices are called TUN or TAP and often referred to as TUN/TAP.
-TUN device is used to manipulate IP packets, TAP - Ethernet &lt;a class="footnote-reference brackets" href="http://blog.povilasb.com/posts/linux-virtual-network-devices/#f1" id="footnote-reference-1" role="doc-noteref"&gt;&lt;span class="fn-bracket"&gt;[&lt;/span&gt;1&lt;span class="fn-bracket"&gt;]&lt;/span&gt;&lt;/a&gt;.&lt;/p&gt;
+TUN device is used to manipulate IP packets, TAP - Ethernet &lt;a class="brackets" href="http://blog.povilasb.com/posts/linux-virtual-network-devices/#f1" id="footnote-reference-1" role="doc-noteref"&gt;&lt;span class="fn-bracket"&gt;[&lt;/span&gt;1&lt;span class="fn-bracket"&gt;]&lt;/span&gt;&lt;/a&gt;.&lt;/p&gt;
 &lt;p&gt;TUN/TAP has a lot of uses: we can inspect, modify, generate, etc. network
 packets. OpenVPN uses TUN/TAP to route all packets through proxy server.
-Thus we can use TUN/TAP to create misc VPN services, e.g. IP over DNS &lt;a class="footnote-reference brackets" href="http://blog.povilasb.com/posts/linux-virtual-network-devices/#f2" id="footnote-reference-2" role="doc-noteref"&gt;&lt;span class="fn-bracket"&gt;[&lt;/span&gt;2&lt;span class="fn-bracket"&gt;]&lt;/span&gt;&lt;/a&gt;
-&lt;a class="footnote-reference brackets" href="http://blog.povilasb.com/posts/linux-virtual-network-devices/#f3" id="footnote-reference-3" role="doc-noteref"&gt;&lt;span class="fn-bracket"&gt;[&lt;/span&gt;3&lt;span class="fn-bracket"&gt;]&lt;/span&gt;&lt;/a&gt;.&lt;/p&gt;
+Thus we can use TUN/TAP to create misc VPN services, e.g. IP over DNS &lt;a class="brackets" href="http://blog.povilasb.com/posts/linux-virtual-network-devices/#f2" id="footnote-reference-2" role="doc-noteref"&gt;&lt;span class="fn-bracket"&gt;[&lt;/span&gt;2&lt;span class="fn-bracket"&gt;]&lt;/span&gt;&lt;/a&gt;
+&lt;a class="brackets" href="http://blog.povilasb.com/posts/linux-virtual-network-devices/#f3" id="footnote-reference-3" role="doc-noteref"&gt;&lt;span class="fn-bracket"&gt;[&lt;/span&gt;3&lt;span class="fn-bracket"&gt;]&lt;/span&gt;&lt;/a&gt;.&lt;/p&gt;
 &lt;section id="overview"&gt;
 &lt;h2&gt;Overview&lt;/h2&gt;
 &lt;pre class="literal-block"&gt;+------+              +------------+          +------+
@@ -729,30 +729,30 @@ to &lt;cite&gt;tun0&lt;/cite&gt; interface.&lt;/p&gt;
 any language including Python.
 To create TUN device we need to open &lt;cite&gt;/dev/net/tun&lt;/cite&gt; and call &lt;a class="reference external" href="https://docs.python.org/3/library/fcntl.html#fcntl.ioctl"&gt;ioctl()&lt;/a&gt; with specific
 parameters:&lt;/p&gt;
-&lt;div class="code"&gt;&lt;pre class="code python"&gt;&lt;a id="rest_code_f394665351d4429b8efa6186a10d9d16-1" name="rest_code_f394665351d4429b8efa6186a10d9d16-1" href="http://blog.povilasb.com/posts/linux-virtual-network-devices/#rest_code_f394665351d4429b8efa6186a10d9d16-1"&gt;&lt;/a&gt;&lt;span class="kn"&gt;import&lt;/span&gt; &lt;span class="nn"&gt;os&lt;/span&gt;
-&lt;a id="rest_code_f394665351d4429b8efa6186a10d9d16-2" name="rest_code_f394665351d4429b8efa6186a10d9d16-2" href="http://blog.povilasb.com/posts/linux-virtual-network-devices/#rest_code_f394665351d4429b8efa6186a10d9d16-2"&gt;&lt;/a&gt;&lt;span class="kn"&gt;from&lt;/span&gt; &lt;span class="nn"&gt;fcntl&lt;/span&gt; &lt;span class="kn"&gt;import&lt;/span&gt; &lt;span class="n"&gt;ioctl&lt;/span&gt;
-&lt;a id="rest_code_f394665351d4429b8efa6186a10d9d16-3" name="rest_code_f394665351d4429b8efa6186a10d9d16-3" href="http://blog.povilasb.com/posts/linux-virtual-network-devices/#rest_code_f394665351d4429b8efa6186a10d9d16-3"&gt;&lt;/a&gt;&lt;span class="kn"&gt;import&lt;/span&gt; &lt;span class="nn"&gt;struct&lt;/span&gt;
-&lt;a id="rest_code_f394665351d4429b8efa6186a10d9d16-4" name="rest_code_f394665351d4429b8efa6186a10d9d16-4" href="http://blog.povilasb.com/posts/linux-virtual-network-devices/#rest_code_f394665351d4429b8efa6186a10d9d16-4"&gt;&lt;/a&gt;
-&lt;a id="rest_code_f394665351d4429b8efa6186a10d9d16-5" name="rest_code_f394665351d4429b8efa6186a10d9d16-5" href="http://blog.povilasb.com/posts/linux-virtual-network-devices/#rest_code_f394665351d4429b8efa6186a10d9d16-5"&gt;&lt;/a&gt;&lt;span class="n"&gt;TUNSETIFF&lt;/span&gt; &lt;span class="o"&gt;=&lt;/span&gt; &lt;span class="mh"&gt;0x400454ca&lt;/span&gt;
-&lt;a id="rest_code_f394665351d4429b8efa6186a10d9d16-6" name="rest_code_f394665351d4429b8efa6186a10d9d16-6" href="http://blog.povilasb.com/posts/linux-virtual-network-devices/#rest_code_f394665351d4429b8efa6186a10d9d16-6"&gt;&lt;/a&gt;&lt;span class="n"&gt;IFF_TUN&lt;/span&gt;   &lt;span class="o"&gt;=&lt;/span&gt; &lt;span class="mh"&gt;0x0001&lt;/span&gt;
-&lt;a id="rest_code_f394665351d4429b8efa6186a10d9d16-7" name="rest_code_f394665351d4429b8efa6186a10d9d16-7" href="http://blog.povilasb.com/posts/linux-virtual-network-devices/#rest_code_f394665351d4429b8efa6186a10d9d16-7"&gt;&lt;/a&gt;&lt;span class="n"&gt;IFF_NO_PI&lt;/span&gt; &lt;span class="o"&gt;=&lt;/span&gt; &lt;span class="mh"&gt;0x1000&lt;/span&gt;
-&lt;a id="rest_code_f394665351d4429b8efa6186a10d9d16-8" name="rest_code_f394665351d4429b8efa6186a10d9d16-8" href="http://blog.povilasb.com/posts/linux-virtual-network-devices/#rest_code_f394665351d4429b8efa6186a10d9d16-8"&gt;&lt;/a&gt;
-&lt;a id="rest_code_f394665351d4429b8efa6186a10d9d16-9" name="rest_code_f394665351d4429b8efa6186a10d9d16-9" href="http://blog.povilasb.com/posts/linux-virtual-network-devices/#rest_code_f394665351d4429b8efa6186a10d9d16-9"&gt;&lt;/a&gt;&lt;span class="n"&gt;ftun&lt;/span&gt; &lt;span class="o"&gt;=&lt;/span&gt; &lt;span class="n"&gt;os&lt;/span&gt;&lt;span class="o"&gt;.&lt;/span&gt;&lt;span class="n"&gt;open&lt;/span&gt;&lt;span class="p"&gt;(&lt;/span&gt;&lt;span class="s2"&gt;"/dev/net/tun"&lt;/span&gt;&lt;span class="p"&gt;,&lt;/span&gt; &lt;span class="n"&gt;os&lt;/span&gt;&lt;span class="o"&gt;.&lt;/span&gt;&lt;span class="n"&gt;O_RDWR&lt;/span&gt;&lt;span class="p"&gt;)&lt;/span&gt;
-&lt;a id="rest_code_f394665351d4429b8efa6186a10d9d16-10" name="rest_code_f394665351d4429b8efa6186a10d9d16-10" href="http://blog.povilasb.com/posts/linux-virtual-network-devices/#rest_code_f394665351d4429b8efa6186a10d9d16-10"&gt;&lt;/a&gt;&lt;span class="n"&gt;ioctl&lt;/span&gt;&lt;span class="p"&gt;(&lt;/span&gt;&lt;span class="n"&gt;ftun&lt;/span&gt;&lt;span class="p"&gt;,&lt;/span&gt; &lt;span class="n"&gt;TUNSETIFF&lt;/span&gt;&lt;span class="p"&gt;,&lt;/span&gt; &lt;span class="n"&gt;struct&lt;/span&gt;&lt;span class="o"&gt;.&lt;/span&gt;&lt;span class="n"&gt;pack&lt;/span&gt;&lt;span class="p"&gt;(&lt;/span&gt;&lt;span class="s2"&gt;"16sH"&lt;/span&gt;&lt;span class="p"&gt;,&lt;/span&gt; &lt;span class="sa"&gt;b&lt;/span&gt;&lt;span class="s2"&gt;"tun0"&lt;/span&gt;&lt;span class="p"&gt;,&lt;/span&gt; &lt;span class="n"&gt;IFF_TUN&lt;/span&gt; &lt;span class="o"&gt;|&lt;/span&gt; &lt;span class="n"&gt;IFF_NO_PI&lt;/span&gt;&lt;span class="p"&gt;))&lt;/span&gt;
+&lt;div class="code"&gt;&lt;pre class="code python"&gt;&lt;a id="rest_code_64c4e270db95446095394625edbf9afa-1" name="rest_code_64c4e270db95446095394625edbf9afa-1" href="http://blog.povilasb.com/posts/linux-virtual-network-devices/#rest_code_64c4e270db95446095394625edbf9afa-1"&gt;&lt;/a&gt;&lt;span class="kn"&gt;import&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nn"&gt;os&lt;/span&gt;
+&lt;a id="rest_code_64c4e270db95446095394625edbf9afa-2" name="rest_code_64c4e270db95446095394625edbf9afa-2" href="http://blog.povilasb.com/posts/linux-virtual-network-devices/#rest_code_64c4e270db95446095394625edbf9afa-2"&gt;&lt;/a&gt;&lt;span class="kn"&gt;from&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nn"&gt;fcntl&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="kn"&gt;import&lt;/span&gt; &lt;span class="n"&gt;ioctl&lt;/span&gt;
+&lt;a id="rest_code_64c4e270db95446095394625edbf9afa-3" name="rest_code_64c4e270db95446095394625edbf9afa-3" href="http://blog.povilasb.com/posts/linux-virtual-network-devices/#rest_code_64c4e270db95446095394625edbf9afa-3"&gt;&lt;/a&gt;&lt;span class="kn"&gt;import&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nn"&gt;struct&lt;/span&gt;
+&lt;a id="rest_code_64c4e270db95446095394625edbf9afa-4" name="rest_code_64c4e270db95446095394625edbf9afa-4" href="http://blog.povilasb.com/posts/linux-virtual-network-devices/#rest_code_64c4e270db95446095394625edbf9afa-4"&gt;&lt;/a&gt;
+&lt;a id="rest_code_64c4e270db95446095394625edbf9afa-5" name="rest_code_64c4e270db95446095394625edbf9afa-5" href="http://blog.povilasb.com/posts/linux-virtual-network-devices/#rest_code_64c4e270db95446095394625edbf9afa-5"&gt;&lt;/a&gt;&lt;span class="n"&gt;TUNSETIFF&lt;/span&gt; &lt;span class="o"&gt;=&lt;/span&gt; &lt;span class="mh"&gt;0x400454ca&lt;/span&gt;
+&lt;a id="rest_code_64c4e270db95446095394625edbf9afa-6" name="rest_code_64c4e270db95446095394625edbf9afa-6" href="http://blog.povilasb.com/posts/linux-virtual-network-devices/#rest_code_64c4e270db95446095394625edbf9afa-6"&gt;&lt;/a&gt;&lt;span class="n"&gt;IFF_TUN&lt;/span&gt;   &lt;span class="o"&gt;=&lt;/span&gt; &lt;span class="mh"&gt;0x0001&lt;/span&gt;
+&lt;a id="rest_code_64c4e270db95446095394625edbf9afa-7" name="rest_code_64c4e270db95446095394625edbf9afa-7" href="http://blog.povilasb.com/posts/linux-virtual-network-devices/#rest_code_64c4e270db95446095394625edbf9afa-7"&gt;&lt;/a&gt;&lt;span class="n"&gt;IFF_NO_PI&lt;/span&gt; &lt;span class="o"&gt;=&lt;/span&gt; &lt;span class="mh"&gt;0x1000&lt;/span&gt;
+&lt;a id="rest_code_64c4e270db95446095394625edbf9afa-8" name="rest_code_64c4e270db95446095394625edbf9afa-8" href="http://blog.povilasb.com/posts/linux-virtual-network-devices/#rest_code_64c4e270db95446095394625edbf9afa-8"&gt;&lt;/a&gt;
+&lt;a id="rest_code_64c4e270db95446095394625edbf9afa-9" name="rest_code_64c4e270db95446095394625edbf9afa-9" href="http://blog.povilasb.com/posts/linux-virtual-network-devices/#rest_code_64c4e270db95446095394625edbf9afa-9"&gt;&lt;/a&gt;&lt;span class="n"&gt;ftun&lt;/span&gt; &lt;span class="o"&gt;=&lt;/span&gt; &lt;span class="n"&gt;os&lt;/span&gt;&lt;span class="o"&gt;.&lt;/span&gt;&lt;span class="n"&gt;open&lt;/span&gt;&lt;span class="p"&gt;(&lt;/span&gt;&lt;span class="s2"&gt;"/dev/net/tun"&lt;/span&gt;&lt;span class="p"&gt;,&lt;/span&gt; &lt;span class="n"&gt;os&lt;/span&gt;&lt;span class="o"&gt;.&lt;/span&gt;&lt;span class="n"&gt;O_RDWR&lt;/span&gt;&lt;span class="p"&gt;)&lt;/span&gt;
+&lt;a id="rest_code_64c4e270db95446095394625edbf9afa-10" name="rest_code_64c4e270db95446095394625edbf9afa-10" href="http://blog.povilasb.com/posts/linux-virtual-network-devices/#rest_code_64c4e270db95446095394625edbf9afa-10"&gt;&lt;/a&gt;&lt;span class="n"&gt;ioctl&lt;/span&gt;&lt;span class="p"&gt;(&lt;/span&gt;&lt;span class="n"&gt;ftun&lt;/span&gt;&lt;span class="p"&gt;,&lt;/span&gt; &lt;span class="n"&gt;TUNSETIFF&lt;/span&gt;&lt;span class="p"&gt;,&lt;/span&gt; &lt;span class="n"&gt;struct&lt;/span&gt;&lt;span class="o"&gt;.&lt;/span&gt;&lt;span class="n"&gt;pack&lt;/span&gt;&lt;span class="p"&gt;(&lt;/span&gt;&lt;span class="s2"&gt;"16sH"&lt;/span&gt;&lt;span class="p"&gt;,&lt;/span&gt; &lt;span class="sa"&gt;b&lt;/span&gt;&lt;span class="s2"&gt;"tun0"&lt;/span&gt;&lt;span class="p"&gt;,&lt;/span&gt; &lt;span class="n"&gt;IFF_TUN&lt;/span&gt; &lt;span class="o"&gt;|&lt;/span&gt; &lt;span class="n"&gt;IFF_NO_PI&lt;/span&gt;&lt;span class="p"&gt;))&lt;/span&gt;
 &lt;/pre&gt;&lt;/div&gt;
 &lt;p&gt;However, this is pretty low level and suits my learning needs very well.
-Although, we can definitely find some python libraries for this &lt;a class="footnote-reference brackets" href="http://blog.povilasb.com/posts/linux-virtual-network-devices/#f5" id="footnote-reference-4" role="doc-noteref"&gt;&lt;span class="fn-bracket"&gt;[&lt;/span&gt;5&lt;span class="fn-bracket"&gt;]&lt;/span&gt;&lt;/a&gt; &lt;a class="footnote-reference brackets" href="http://blog.povilasb.com/posts/linux-virtual-network-devices/#f6" id="footnote-reference-5" role="doc-noteref"&gt;&lt;span class="fn-bracket"&gt;[&lt;/span&gt;6&lt;span class="fn-bracket"&gt;]&lt;/span&gt;&lt;/a&gt;.&lt;/p&gt;
+Although, we can definitely find some python libraries for this &lt;a class="brackets" href="http://blog.povilasb.com/posts/linux-virtual-network-devices/#f5" id="footnote-reference-4" role="doc-noteref"&gt;&lt;span class="fn-bracket"&gt;[&lt;/span&gt;5&lt;span class="fn-bracket"&gt;]&lt;/span&gt;&lt;/a&gt; &lt;a class="brackets" href="http://blog.povilasb.com/posts/linux-virtual-network-devices/#f6" id="footnote-reference-5" role="doc-noteref"&gt;&lt;span class="fn-bracket"&gt;[&lt;/span&gt;6&lt;span class="fn-bracket"&gt;]&lt;/span&gt;&lt;/a&gt;.&lt;/p&gt;
 &lt;p&gt;Also, we can programmatically set up routes using &lt;a class="reference external" href="https://en.wikipedia.org/wiki/Netlink"&gt;Netlink&lt;/a&gt; based protocols.
 Fortunately there's a python package &lt;a class="reference external" href="https://pypi.python.org/pypi/pyroute2"&gt;pyroute2&lt;/a&gt; implementing Netlink.
 For example we can assign an IP address to TUN interface and bring up:&lt;/p&gt;
-&lt;div class="code"&gt;&lt;pre class="code python"&gt;&lt;a id="rest_code_9a388a58603f4de69a63c2da77ef3b64-1" name="rest_code_9a388a58603f4de69a63c2da77ef3b64-1" href="http://blog.povilasb.com/posts/linux-virtual-network-devices/#rest_code_9a388a58603f4de69a63c2da77ef3b64-1"&gt;&lt;/a&gt;&lt;span class="c1"&gt;# pip install pyroute2==0.4.19&lt;/span&gt;
-&lt;a id="rest_code_9a388a58603f4de69a63c2da77ef3b64-2" name="rest_code_9a388a58603f4de69a63c2da77ef3b64-2" href="http://blog.povilasb.com/posts/linux-virtual-network-devices/#rest_code_9a388a58603f4de69a63c2da77ef3b64-2"&gt;&lt;/a&gt;&lt;span class="kn"&gt;from&lt;/span&gt; &lt;span class="nn"&gt;pyroute2&lt;/span&gt; &lt;span class="kn"&gt;import&lt;/span&gt; &lt;span class="n"&gt;IPRoute&lt;/span&gt;
-&lt;a id="rest_code_9a388a58603f4de69a63c2da77ef3b64-3" name="rest_code_9a388a58603f4de69a63c2da77ef3b64-3" href="http://blog.povilasb.com/posts/linux-virtual-network-devices/#rest_code_9a388a58603f4de69a63c2da77ef3b64-3"&gt;&lt;/a&gt;
-&lt;a id="rest_code_9a388a58603f4de69a63c2da77ef3b64-4" name="rest_code_9a388a58603f4de69a63c2da77ef3b64-4" href="http://blog.povilasb.com/posts/linux-virtual-network-devices/#rest_code_9a388a58603f4de69a63c2da77ef3b64-4"&gt;&lt;/a&gt;&lt;span class="n"&gt;ip&lt;/span&gt; &lt;span class="o"&gt;=&lt;/span&gt; &lt;span class="n"&gt;IPRoute&lt;/span&gt;&lt;span class="p"&gt;()&lt;/span&gt;
-&lt;a id="rest_code_9a388a58603f4de69a63c2da77ef3b64-5" name="rest_code_9a388a58603f4de69a63c2da77ef3b64-5" href="http://blog.povilasb.com/posts/linux-virtual-network-devices/#rest_code_9a388a58603f4de69a63c2da77ef3b64-5"&gt;&lt;/a&gt;&lt;span class="n"&gt;idx&lt;/span&gt; &lt;span class="o"&gt;=&lt;/span&gt; &lt;span class="n"&gt;ip&lt;/span&gt;&lt;span class="o"&gt;.&lt;/span&gt;&lt;span class="n"&gt;link_lookup&lt;/span&gt;&lt;span class="p"&gt;(&lt;/span&gt;&lt;span class="n"&gt;ifname&lt;/span&gt;&lt;span class="o"&gt;=&lt;/span&gt;&lt;span class="s1"&gt;'tun0'&lt;/span&gt;&lt;span class="p"&gt;)[&lt;/span&gt;&lt;span class="mi"&gt;0&lt;/span&gt;&lt;span class="p"&gt;]&lt;/span&gt;
-&lt;a id="rest_code_9a388a58603f4de69a63c2da77ef3b64-6" name="rest_code_9a388a58603f4de69a63c2da77ef3b64-6" href="http://blog.povilasb.com/posts/linux-virtual-network-devices/#rest_code_9a388a58603f4de69a63c2da77ef3b64-6"&gt;&lt;/a&gt;&lt;span class="n"&gt;ip&lt;/span&gt;&lt;span class="o"&gt;.&lt;/span&gt;&lt;span class="n"&gt;addr&lt;/span&gt;&lt;span class="p"&gt;(&lt;/span&gt;&lt;span class="s1"&gt;'add'&lt;/span&gt;&lt;span class="p"&gt;,&lt;/span&gt; &lt;span class="n"&gt;index&lt;/span&gt;&lt;span class="o"&gt;=&lt;/span&gt;&lt;span class="n"&gt;idx&lt;/span&gt;&lt;span class="p"&gt;,&lt;/span&gt; &lt;span class="n"&gt;address&lt;/span&gt;&lt;span class="o"&gt;=&lt;/span&gt;&lt;span class="s1"&gt;'10.0.0.1'&lt;/span&gt;&lt;span class="p"&gt;,&lt;/span&gt; &lt;span class="n"&gt;prefixlen&lt;/span&gt;&lt;span class="o"&gt;=&lt;/span&gt;&lt;span class="mi"&gt;24&lt;/span&gt;&lt;span class="p"&gt;)&lt;/span&gt;
-&lt;a id="rest_code_9a388a58603f4de69a63c2da77ef3b64-7" name="rest_code_9a388a58603f4de69a63c2da77ef3b64-7" href="http://blog.povilasb.com/posts/linux-virtual-network-devices/#rest_code_9a388a58603f4de69a63c2da77ef3b64-7"&gt;&lt;/a&gt;&lt;span class="n"&gt;ip&lt;/span&gt;&lt;span class="o"&gt;.&lt;/span&gt;&lt;span class="n"&gt;link&lt;/span&gt;&lt;span class="p"&gt;(&lt;/span&gt;&lt;span class="s1"&gt;'set'&lt;/span&gt;&lt;span class="p"&gt;,&lt;/span&gt; &lt;span class="n"&gt;index&lt;/span&gt;&lt;span class="o"&gt;=&lt;/span&gt;&lt;span class="n"&gt;idx&lt;/span&gt;&lt;span class="p"&gt;,&lt;/span&gt; &lt;span class="n"&gt;state&lt;/span&gt;&lt;span class="o"&gt;=&lt;/span&gt;&lt;span class="s1"&gt;'up'&lt;/span&gt;&lt;span class="p"&gt;)&lt;/span&gt;
-&lt;a id="rest_code_9a388a58603f4de69a63c2da77ef3b64-8" name="rest_code_9a388a58603f4de69a63c2da77ef3b64-8" href="http://blog.povilasb.com/posts/linux-virtual-network-devices/#rest_code_9a388a58603f4de69a63c2da77ef3b64-8"&gt;&lt;/a&gt;&lt;span class="n"&gt;ip&lt;/span&gt;&lt;span class="o"&gt;.&lt;/span&gt;&lt;span class="n"&gt;close&lt;/span&gt;&lt;span class="p"&gt;()&lt;/span&gt;
+&lt;div class="code"&gt;&lt;pre class="code python"&gt;&lt;a id="rest_code_966efca03d2442a6a9adbdcf2cecbd12-1" name="rest_code_966efca03d2442a6a9adbdcf2cecbd12-1" href="http://blog.povilasb.com/posts/linux-virtual-network-devices/#rest_code_966efca03d2442a6a9adbdcf2cecbd12-1"&gt;&lt;/a&gt;&lt;span class="c1"&gt;# pip install pyroute2==0.4.19&lt;/span&gt;
+&lt;a id="rest_code_966efca03d2442a6a9adbdcf2cecbd12-2" name="rest_code_966efca03d2442a6a9adbdcf2cecbd12-2" href="http://blog.povilasb.com/posts/linux-virtual-network-devices/#rest_code_966efca03d2442a6a9adbdcf2cecbd12-2"&gt;&lt;/a&gt;&lt;span class="kn"&gt;from&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nn"&gt;pyroute2&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="kn"&gt;import&lt;/span&gt; &lt;span class="n"&gt;IPRoute&lt;/span&gt;
+&lt;a id="rest_code_966efca03d2442a6a9adbdcf2cecbd12-3" name="rest_code_966efca03d2442a6a9adbdcf2cecbd12-3" href="http://blog.povilasb.com/posts/linux-virtual-network-devices/#rest_code_966efca03d2442a6a9adbdcf2cecbd12-3"&gt;&lt;/a&gt;
+&lt;a id="rest_code_966efca03d2442a6a9adbdcf2cecbd12-4" name="rest_code_966efca03d2442a6a9adbdcf2cecbd12-4" href="http://blog.povilasb.com/posts/linux-virtual-network-devices/#rest_code_966efca03d2442a6a9adbdcf2cecbd12-4"&gt;&lt;/a&gt;&lt;span class="n"&gt;ip&lt;/span&gt; &lt;span class="o"&gt;=&lt;/span&gt; &lt;span class="n"&gt;IPRoute&lt;/span&gt;&lt;span class="p"&gt;()&lt;/span&gt;
+&lt;a id="rest_code_966efca03d2442a6a9adbdcf2cecbd12-5" name="rest_code_966efca03d2442a6a9adbdcf2cecbd12-5" href="http://blog.povilasb.com/posts/linux-virtual-network-devices/#rest_code_966efca03d2442a6a9adbdcf2cecbd12-5"&gt;&lt;/a&gt;&lt;span class="n"&gt;idx&lt;/span&gt; &lt;span class="o"&gt;=&lt;/span&gt; &lt;span class="n"&gt;ip&lt;/span&gt;&lt;span class="o"&gt;.&lt;/span&gt;&lt;span class="n"&gt;link_lookup&lt;/span&gt;&lt;span class="p"&gt;(&lt;/span&gt;&lt;span class="n"&gt;ifname&lt;/span&gt;&lt;span class="o"&gt;=&lt;/span&gt;&lt;span class="s1"&gt;'tun0'&lt;/span&gt;&lt;span class="p"&gt;)[&lt;/span&gt;&lt;span class="mi"&gt;0&lt;/span&gt;&lt;span class="p"&gt;]&lt;/span&gt;
+&lt;a id="rest_code_966efca03d2442a6a9adbdcf2cecbd12-6" name="rest_code_966efca03d2442a6a9adbdcf2cecbd12-6" href="http://blog.povilasb.com/posts/linux-virtual-network-devices/#rest_code_966efca03d2442a6a9adbdcf2cecbd12-6"&gt;&lt;/a&gt;&lt;span class="n"&gt;ip&lt;/span&gt;&lt;span class="o"&gt;.&lt;/span&gt;&lt;span class="n"&gt;addr&lt;/span&gt;&lt;span class="p"&gt;(&lt;/span&gt;&lt;span class="s1"&gt;'add'&lt;/span&gt;&lt;span class="p"&gt;,&lt;/span&gt; &lt;span class="n"&gt;index&lt;/span&gt;&lt;span class="o"&gt;=&lt;/span&gt;&lt;span class="n"&gt;idx&lt;/span&gt;&lt;span class="p"&gt;,&lt;/span&gt; &lt;span class="n"&gt;address&lt;/span&gt;&lt;span class="o"&gt;=&lt;/span&gt;&lt;span class="s1"&gt;'10.0.0.1'&lt;/span&gt;&lt;span class="p"&gt;,&lt;/span&gt; &lt;span class="n"&gt;prefixlen&lt;/span&gt;&lt;span class="o"&gt;=&lt;/span&gt;&lt;span class="mi"&gt;24&lt;/span&gt;&lt;span class="p"&gt;)&lt;/span&gt;
+&lt;a id="rest_code_966efca03d2442a6a9adbdcf2cecbd12-7" name="rest_code_966efca03d2442a6a9adbdcf2cecbd12-7" href="http://blog.povilasb.com/posts/linux-virtual-network-devices/#rest_code_966efca03d2442a6a9adbdcf2cecbd12-7"&gt;&lt;/a&gt;&lt;span class="n"&gt;ip&lt;/span&gt;&lt;span class="o"&gt;.&lt;/span&gt;&lt;span class="n"&gt;link&lt;/span&gt;&lt;span class="p"&gt;(&lt;/span&gt;&lt;span class="s1"&gt;'set'&lt;/span&gt;&lt;span class="p"&gt;,&lt;/span&gt; &lt;span class="n"&gt;index&lt;/span&gt;&lt;span class="o"&gt;=&lt;/span&gt;&lt;span class="n"&gt;idx&lt;/span&gt;&lt;span class="p"&gt;,&lt;/span&gt; &lt;span class="n"&gt;state&lt;/span&gt;&lt;span class="o"&gt;=&lt;/span&gt;&lt;span class="s1"&gt;'up'&lt;/span&gt;&lt;span class="p"&gt;)&lt;/span&gt;
+&lt;a id="rest_code_966efca03d2442a6a9adbdcf2cecbd12-8" name="rest_code_966efca03d2442a6a9adbdcf2cecbd12-8" href="http://blog.povilasb.com/posts/linux-virtual-network-devices/#rest_code_966efca03d2442a6a9adbdcf2cecbd12-8"&gt;&lt;/a&gt;&lt;span class="n"&gt;ip&lt;/span&gt;&lt;span class="o"&gt;.&lt;/span&gt;&lt;span class="n"&gt;close&lt;/span&gt;&lt;span class="p"&gt;()&lt;/span&gt;
 &lt;/pre&gt;&lt;/div&gt;
 &lt;/section&gt;
 &lt;section id="controlling-tun-tap-device"&gt;
@@ -772,11 +772,11 @@ Destination     Gateway         Genmask         Flags Metric Ref    Use Iface
 
 $ ping 10.0.0.4&lt;/pre&gt;
 &lt;p&gt;Then we can receive those packets with a simple read:&lt;/p&gt;
-&lt;div class="code"&gt;&lt;pre class="code python"&gt;&lt;a id="rest_code_25edf3f069ce494a89fa3d6c32920f82-1" name="rest_code_25edf3f069ce494a89fa3d6c32920f82-1" href="http://blog.povilasb.com/posts/linux-virtual-network-devices/#rest_code_25edf3f069ce494a89fa3d6c32920f82-1"&gt;&lt;/a&gt;&lt;span class="kn"&gt;import&lt;/span&gt; &lt;span class="nn"&gt;os&lt;/span&gt;
-&lt;a id="rest_code_25edf3f069ce494a89fa3d6c32920f82-2" name="rest_code_25edf3f069ce494a89fa3d6c32920f82-2" href="http://blog.povilasb.com/posts/linux-virtual-network-devices/#rest_code_25edf3f069ce494a89fa3d6c32920f82-2"&gt;&lt;/a&gt;
-&lt;a id="rest_code_25edf3f069ce494a89fa3d6c32920f82-3" name="rest_code_25edf3f069ce494a89fa3d6c32920f82-3" href="http://blog.povilasb.com/posts/linux-virtual-network-devices/#rest_code_25edf3f069ce494a89fa3d6c32920f82-3"&gt;&lt;/a&gt;&lt;span class="k"&gt;while&lt;/span&gt; &lt;span class="kc"&gt;True&lt;/span&gt;&lt;span class="p"&gt;:&lt;/span&gt;
-&lt;a id="rest_code_25edf3f069ce494a89fa3d6c32920f82-4" name="rest_code_25edf3f069ce494a89fa3d6c32920f82-4" href="http://blog.povilasb.com/posts/linux-virtual-network-devices/#rest_code_25edf3f069ce494a89fa3d6c32920f82-4"&gt;&lt;/a&gt;    &lt;span class="n"&gt;raw_packet&lt;/span&gt; &lt;span class="o"&gt;=&lt;/span&gt; &lt;span class="n"&gt;os&lt;/span&gt;&lt;span class="o"&gt;.&lt;/span&gt;&lt;span class="n"&gt;read&lt;/span&gt;&lt;span class="p"&gt;(&lt;/span&gt;&lt;span class="n"&gt;ftun&lt;/span&gt;&lt;span class="p"&gt;,&lt;/span&gt; &lt;span class="mi"&gt;1500&lt;/span&gt;&lt;span class="p"&gt;)&lt;/span&gt; &lt;span class="c1"&gt;# we get ftun descriptor by opening /dev/net/tun&lt;/span&gt;
-&lt;a id="rest_code_25edf3f069ce494a89fa3d6c32920f82-5" name="rest_code_25edf3f069ce494a89fa3d6c32920f82-5" href="http://blog.povilasb.com/posts/linux-virtual-network-devices/#rest_code_25edf3f069ce494a89fa3d6c32920f82-5"&gt;&lt;/a&gt;    &lt;span class="nb"&gt;print&lt;/span&gt;&lt;span class="p"&gt;(&lt;/span&gt;&lt;span class="n"&gt;raw_packet&lt;/span&gt;&lt;span class="p"&gt;)&lt;/span&gt;
+&lt;div class="code"&gt;&lt;pre class="code python"&gt;&lt;a id="rest_code_ddb4cab0dfa241f08d365c710f992086-1" name="rest_code_ddb4cab0dfa241f08d365c710f992086-1" href="http://blog.povilasb.com/posts/linux-virtual-network-devices/#rest_code_ddb4cab0dfa241f08d365c710f992086-1"&gt;&lt;/a&gt;&lt;span class="kn"&gt;import&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nn"&gt;os&lt;/span&gt;
+&lt;a id="rest_code_ddb4cab0dfa241f08d365c710f992086-2" name="rest_code_ddb4cab0dfa241f08d365c710f992086-2" href="http://blog.povilasb.com/posts/linux-virtual-network-devices/#rest_code_ddb4cab0dfa241f08d365c710f992086-2"&gt;&lt;/a&gt;
+&lt;a id="rest_code_ddb4cab0dfa241f08d365c710f992086-3" name="rest_code_ddb4cab0dfa241f08d365c710f992086-3" href="http://blog.povilasb.com/posts/linux-virtual-network-devices/#rest_code_ddb4cab0dfa241f08d365c710f992086-3"&gt;&lt;/a&gt;&lt;span class="k"&gt;while&lt;/span&gt; &lt;span class="kc"&gt;True&lt;/span&gt;&lt;span class="p"&gt;:&lt;/span&gt;
+&lt;a id="rest_code_ddb4cab0dfa241f08d365c710f992086-4" name="rest_code_ddb4cab0dfa241f08d365c710f992086-4" href="http://blog.povilasb.com/posts/linux-virtual-network-devices/#rest_code_ddb4cab0dfa241f08d365c710f992086-4"&gt;&lt;/a&gt;    &lt;span class="n"&gt;raw_packet&lt;/span&gt; &lt;span class="o"&gt;=&lt;/span&gt; &lt;span class="n"&gt;os&lt;/span&gt;&lt;span class="o"&gt;.&lt;/span&gt;&lt;span class="n"&gt;read&lt;/span&gt;&lt;span class="p"&gt;(&lt;/span&gt;&lt;span class="n"&gt;ftun&lt;/span&gt;&lt;span class="p"&gt;,&lt;/span&gt; &lt;span class="mi"&gt;1500&lt;/span&gt;&lt;span class="p"&gt;)&lt;/span&gt; &lt;span class="c1"&gt;# we get ftun descriptor by opening /dev/net/tun&lt;/span&gt;
+&lt;a id="rest_code_ddb4cab0dfa241f08d365c710f992086-5" name="rest_code_ddb4cab0dfa241f08d365c710f992086-5" href="http://blog.povilasb.com/posts/linux-virtual-network-devices/#rest_code_ddb4cab0dfa241f08d365c710f992086-5"&gt;&lt;/a&gt;    &lt;span class="nb"&gt;print&lt;/span&gt;&lt;span class="p"&gt;(&lt;/span&gt;&lt;span class="n"&gt;raw_packet&lt;/span&gt;&lt;span class="p"&gt;)&lt;/span&gt;
 &lt;/pre&gt;&lt;/div&gt;
 &lt;p&gt;The output is something like:&lt;/p&gt;
 &lt;pre class="literal-block"&gt;b'E\x00\x00T\xef]@\x00@\x017G\n\x00\x00\x01\n\x00\x00\x04\x08\x00M\xef%\xc2\x00\x05As\x9dY\x00\x00\x00\x00\xe1\xa9\x05\x00\x00\x00\x00\x00\x10\x11\x12\x13\x14\x15\x16\x17\x18\x19\x1a\x1b\x1c\x1d\x1e\x1f !"#$%&amp;amp;\'()*+,-./01234567&lt;/pre&gt;
@@ -787,11 +787,11 @@ to the TUN interface. So don't get suprised to see some unexpected traffic.&lt;/
 &lt;section id="sending-packets"&gt;
 &lt;h3&gt;Sending packets&lt;/h3&gt;
 &lt;p&gt;To send raw IP packets we write them to TUN interface:&lt;/p&gt;
-&lt;div class="code"&gt;&lt;pre class="code python"&gt;&lt;a id="rest_code_9ab1a45893dc453c829b03625a180235-1" name="rest_code_9ab1a45893dc453c829b03625a180235-1" href="http://blog.povilasb.com/posts/linux-virtual-network-devices/#rest_code_9ab1a45893dc453c829b03625a180235-1"&gt;&lt;/a&gt;&lt;span class="kn"&gt;import&lt;/span&gt; &lt;span class="nn"&gt;os&lt;/span&gt;
-&lt;a id="rest_code_9ab1a45893dc453c829b03625a180235-2" name="rest_code_9ab1a45893dc453c829b03625a180235-2" href="http://blog.povilasb.com/posts/linux-virtual-network-devices/#rest_code_9ab1a45893dc453c829b03625a180235-2"&gt;&lt;/a&gt;
-&lt;a id="rest_code_9ab1a45893dc453c829b03625a180235-3" name="rest_code_9ab1a45893dc453c829b03625a180235-3" href="http://blog.povilasb.com/posts/linux-virtual-network-devices/#rest_code_9ab1a45893dc453c829b03625a180235-3"&gt;&lt;/a&gt;&lt;span class="n"&gt;icmp_req&lt;/span&gt; &lt;span class="o"&gt;=&lt;/span&gt; &lt;span class="sa"&gt;b&lt;/span&gt;&lt;span class="s1"&gt;'E&lt;/span&gt;&lt;span class="se"&gt;\x00\x00&lt;/span&gt;&lt;span class="s1"&gt;(&lt;/span&gt;&lt;span class="se"&gt;\x00\x00\x00\x00&lt;/span&gt;&lt;span class="s1"&gt;@&lt;/span&gt;&lt;span class="se"&gt;\x01&lt;/span&gt;&lt;span class="s1"&gt;`&lt;/span&gt;&lt;span class="se"&gt;\xc2\n\x00\x00\x04\x08\x08&lt;/span&gt;&lt;span class="s1"&gt;'&lt;/span&gt;\
-&lt;a id="rest_code_9ab1a45893dc453c829b03625a180235-4" name="rest_code_9ab1a45893dc453c829b03625a180235-4" href="http://blog.povilasb.com/posts/linux-virtual-network-devices/#rest_code_9ab1a45893dc453c829b03625a180235-4"&gt;&lt;/a&gt;    &lt;span class="s1"&gt;'&lt;/span&gt;&lt;span class="se"&gt;\x08\x08\x08\x00\x0f\xaa\x00&lt;/span&gt;&lt;span class="s1"&gt;{&lt;/span&gt;&lt;span class="se"&gt;\x00\x01\x00\x00\x00\x00\x00\x00\x00\x00&lt;/span&gt;&lt;span class="s1"&gt;test'&lt;/span&gt;
-&lt;a id="rest_code_9ab1a45893dc453c829b03625a180235-5" name="rest_code_9ab1a45893dc453c829b03625a180235-5" href="http://blog.povilasb.com/posts/linux-virtual-network-devices/#rest_code_9ab1a45893dc453c829b03625a180235-5"&gt;&lt;/a&gt;&lt;span class="n"&gt;os&lt;/span&gt;&lt;span class="o"&gt;.&lt;/span&gt;&lt;span class="n"&gt;write&lt;/span&gt;&lt;span class="p"&gt;(&lt;/span&gt;&lt;span class="n"&gt;ftun&lt;/span&gt;&lt;span class="p"&gt;,&lt;/span&gt; &lt;span class="n"&gt;icmp_req&lt;/span&gt;&lt;span class="p"&gt;)&lt;/span&gt;
+&lt;div class="code"&gt;&lt;pre class="code python"&gt;&lt;a id="rest_code_e960815620fe4646a136025282c6c34c-1" name="rest_code_e960815620fe4646a136025282c6c34c-1" href="http://blog.povilasb.com/posts/linux-virtual-network-devices/#rest_code_e960815620fe4646a136025282c6c34c-1"&gt;&lt;/a&gt;&lt;span class="kn"&gt;import&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nn"&gt;os&lt;/span&gt;
+&lt;a id="rest_code_e960815620fe4646a136025282c6c34c-2" name="rest_code_e960815620fe4646a136025282c6c34c-2" href="http://blog.povilasb.com/posts/linux-virtual-network-devices/#rest_code_e960815620fe4646a136025282c6c34c-2"&gt;&lt;/a&gt;
+&lt;a id="rest_code_e960815620fe4646a136025282c6c34c-3" name="rest_code_e960815620fe4646a136025282c6c34c-3" href="http://blog.povilasb.com/posts/linux-virtual-network-devices/#rest_code_e960815620fe4646a136025282c6c34c-3"&gt;&lt;/a&gt;&lt;span class="n"&gt;icmp_req&lt;/span&gt; &lt;span class="o"&gt;=&lt;/span&gt; &lt;span class="sa"&gt;b&lt;/span&gt;&lt;span class="s1"&gt;'E&lt;/span&gt;&lt;span class="se"&gt;\x00\x00&lt;/span&gt;&lt;span class="s1"&gt;(&lt;/span&gt;&lt;span class="se"&gt;\x00\x00\x00\x00&lt;/span&gt;&lt;span class="s1"&gt;@&lt;/span&gt;&lt;span class="se"&gt;\x01&lt;/span&gt;&lt;span class="s1"&gt;`&lt;/span&gt;&lt;span class="se"&gt;\xc2\n\x00\x00\x04\x08\x08&lt;/span&gt;&lt;span class="s1"&gt;'&lt;/span&gt;\
+&lt;a id="rest_code_e960815620fe4646a136025282c6c34c-4" name="rest_code_e960815620fe4646a136025282c6c34c-4" href="http://blog.povilasb.com/posts/linux-virtual-network-devices/#rest_code_e960815620fe4646a136025282c6c34c-4"&gt;&lt;/a&gt;    &lt;span class="s1"&gt;'&lt;/span&gt;&lt;span class="se"&gt;\x08\x08\x08\x00\x0f\xaa\x00&lt;/span&gt;&lt;span class="s1"&gt;{&lt;/span&gt;&lt;span class="se"&gt;\x00\x01\x00\x00\x00\x00\x00\x00\x00\x00&lt;/span&gt;&lt;span class="s1"&gt;test'&lt;/span&gt;
+&lt;a id="rest_code_e960815620fe4646a136025282c6c34c-5" name="rest_code_e960815620fe4646a136025282c6c34c-5" href="http://blog.povilasb.com/posts/linux-virtual-network-devices/#rest_code_e960815620fe4646a136025282c6c34c-5"&gt;&lt;/a&gt;&lt;span class="n"&gt;os&lt;/span&gt;&lt;span class="o"&gt;.&lt;/span&gt;&lt;span class="n"&gt;write&lt;/span&gt;&lt;span class="p"&gt;(&lt;/span&gt;&lt;span class="n"&gt;ftun&lt;/span&gt;&lt;span class="p"&gt;,&lt;/span&gt; &lt;span class="n"&gt;icmp_req&lt;/span&gt;&lt;span class="p"&gt;)&lt;/span&gt;
 &lt;/pre&gt;&lt;/div&gt;
 &lt;p&gt;By the way, we can use &lt;a class="reference external" href="https://github.com/mike01/pypacker"&gt;pypacker&lt;/a&gt; to
 construct and parse raw packets.&lt;/p&gt;
@@ -812,27 +812,27 @@ must be enabled:&lt;/p&gt;
 &lt;/ul&gt;
 &lt;p class="rubric"&gt;References&lt;/p&gt;
 &lt;aside class="footnote-list brackets"&gt;
-&lt;aside class="footnote brackets" id="f1" role="note"&gt;
+&lt;aside class="footnote brackets" id="f1" role="doc-footnote"&gt;
 &lt;span class="label"&gt;&lt;span class="fn-bracket"&gt;[&lt;/span&gt;&lt;a role="doc-backlink" href="http://blog.povilasb.com/posts/linux-virtual-network-devices/#footnote-reference-1"&gt;1&lt;/a&gt;&lt;span class="fn-bracket"&gt;]&lt;/span&gt;&lt;/span&gt;
 &lt;p&gt;&lt;a class="reference external" href="https://www.kernel.org/doc/Documentation/networking/tuntap.txt"&gt;https://www.kernel.org/doc/Documentation/networking/tuntap.txt&lt;/a&gt;&lt;/p&gt;
 &lt;/aside&gt;
-&lt;aside class="footnote brackets" id="f2" role="note"&gt;
+&lt;aside class="footnote brackets" id="f2" role="doc-footnote"&gt;
 &lt;span class="label"&gt;&lt;span class="fn-bracket"&gt;[&lt;/span&gt;&lt;a role="doc-backlink" href="http://blog.povilasb.com/posts/linux-virtual-network-devices/#footnote-reference-2"&gt;2&lt;/a&gt;&lt;span class="fn-bracket"&gt;]&lt;/span&gt;&lt;/span&gt;
 &lt;p&gt;&lt;a class="reference external" href="http://code.kryo.se/iodine/"&gt;http://code.kryo.se/iodine/&lt;/a&gt;&lt;/p&gt;
 &lt;/aside&gt;
-&lt;aside class="footnote brackets" id="f3" role="note"&gt;
+&lt;aside class="footnote brackets" id="f3" role="doc-footnote"&gt;
 &lt;span class="label"&gt;&lt;span class="fn-bracket"&gt;[&lt;/span&gt;&lt;a role="doc-backlink" href="http://blog.povilasb.com/posts/linux-virtual-network-devices/#footnote-reference-3"&gt;3&lt;/a&gt;&lt;span class="fn-bracket"&gt;]&lt;/span&gt;&lt;/span&gt;
 &lt;p&gt;&lt;a class="reference external" href="http://cs.brown.edu/courses/cs168/s11/handouts/dtun.pdf"&gt;http://cs.brown.edu/courses/cs168/s11/handouts/dtun.pdf&lt;/a&gt;&lt;/p&gt;
 &lt;/aside&gt;
-&lt;aside class="footnote brackets" id="f4" role="note"&gt;
+&lt;aside class="footnote brackets" id="f4" role="doc-footnote"&gt;
 &lt;span class="label"&gt;&lt;span class="fn-bracket"&gt;[&lt;/span&gt;4&lt;span class="fn-bracket"&gt;]&lt;/span&gt;&lt;/span&gt;
 &lt;p&gt;&lt;a class="reference external" href="http://backreference.org/2010/03/26/tuntap-interface-tutorial/"&gt;http://backreference.org/2010/03/26/tuntap-interface-tutorial/&lt;/a&gt;&lt;/p&gt;
 &lt;/aside&gt;
-&lt;aside class="footnote brackets" id="f5" role="note"&gt;
+&lt;aside class="footnote brackets" id="f5" role="doc-footnote"&gt;
 &lt;span class="label"&gt;&lt;span class="fn-bracket"&gt;[&lt;/span&gt;&lt;a role="doc-backlink" href="http://blog.povilasb.com/posts/linux-virtual-network-devices/#footnote-reference-4"&gt;5&lt;/a&gt;&lt;span class="fn-bracket"&gt;]&lt;/span&gt;&lt;/span&gt;
 &lt;p&gt;&lt;a class="reference external" href="https://github.com/montag451/pytun"&gt;https://github.com/montag451/pytun&lt;/a&gt;&lt;/p&gt;
 &lt;/aside&gt;
-&lt;aside class="footnote brackets" id="f6" role="note"&gt;
+&lt;aside class="footnote brackets" id="f6" role="doc-footnote"&gt;
 &lt;span class="label"&gt;&lt;span class="fn-bracket"&gt;[&lt;/span&gt;&lt;a role="doc-backlink" href="http://blog.povilasb.com/posts/linux-virtual-network-devices/#footnote-reference-5"&gt;6&lt;/a&gt;&lt;span class="fn-bracket"&gt;]&lt;/span&gt;&lt;/span&gt;
 &lt;p&gt;&lt;a class="reference external" href="https://github.com/Gawen/pytun"&gt;https://github.com/Gawen/pytun&lt;/a&gt;&lt;/p&gt;
 &lt;/aside&gt;
@@ -876,9 +876,9 @@ WantedBy=multi-user.target&lt;/pre&gt;
 &lt;p&gt;Next time the OS boots, bash script will be executed.&lt;/p&gt;
 &lt;/section&gt;</description><category>linux</category><category>systemd</category><guid>http://blog.povilasb.com/posts/systemd-execute-bash-script-on-start/</guid><pubDate>Thu, 10 Aug 2017 11:09:19 GMT</pubDate></item><item><title>Boyer-Moore string search</title><link>http://blog.povilasb.com/posts/boyer-moore-string-search/</link><dc:creator>Povilas Balciunas</dc:creator><description>&lt;p&gt;Boyer-Moore is a string search algorithm.
 The first time I heard about it was on FreeBSD mailing list when someone
-was explaining "why GNU grep is fast". &lt;a class="footnote-reference brackets" href="http://blog.povilasb.com/posts/boyer-moore-string-search/#f2" id="footnote-reference-1" role="doc-noteref"&gt;&lt;span class="fn-bracket"&gt;[&lt;/span&gt;2&lt;span class="fn-bracket"&gt;]&lt;/span&gt;&lt;/a&gt;
-Although, it was invented in 1977 &lt;a class="footnote-reference brackets" href="http://blog.povilasb.com/posts/boyer-moore-string-search/#f3" id="footnote-reference-2" role="doc-noteref"&gt;&lt;span class="fn-bracket"&gt;[&lt;/span&gt;3&lt;span class="fn-bracket"&gt;]&lt;/span&gt;&lt;/a&gt;, turns out this algorithm is
-considered one of the most efficient and very widely used even nowadays. &lt;a class="footnote-reference brackets" href="http://blog.povilasb.com/posts/boyer-moore-string-search/#f1" id="footnote-reference-3" role="doc-noteref"&gt;&lt;span class="fn-bracket"&gt;[&lt;/span&gt;1&lt;span class="fn-bracket"&gt;]&lt;/span&gt;&lt;/a&gt;&lt;/p&gt;
+was explaining "why GNU grep is fast". &lt;a class="brackets" href="http://blog.povilasb.com/posts/boyer-moore-string-search/#f2" id="footnote-reference-1" role="doc-noteref"&gt;&lt;span class="fn-bracket"&gt;[&lt;/span&gt;2&lt;span class="fn-bracket"&gt;]&lt;/span&gt;&lt;/a&gt;
+Although, it was invented in 1977 &lt;a class="brackets" href="http://blog.povilasb.com/posts/boyer-moore-string-search/#f3" id="footnote-reference-2" role="doc-noteref"&gt;&lt;span class="fn-bracket"&gt;[&lt;/span&gt;3&lt;span class="fn-bracket"&gt;]&lt;/span&gt;&lt;/a&gt;, turns out this algorithm is
+considered one of the most efficient and very widely used even nowadays. &lt;a class="brackets" href="http://blog.povilasb.com/posts/boyer-moore-string-search/#f1" id="footnote-reference-3" role="doc-noteref"&gt;&lt;span class="fn-bracket"&gt;[&lt;/span&gt;1&lt;span class="fn-bracket"&gt;]&lt;/span&gt;&lt;/a&gt;&lt;/p&gt;
 &lt;p&gt;So I thought I have to at least take a brief overview of this classic algorithm.&lt;/p&gt;
 &lt;section id="overview"&gt;
 &lt;h2&gt;Overview&lt;/h2&gt;
@@ -901,7 +901,7 @@ cases which might make it a little cofusing.&lt;/p&gt;
 &lt;section id="bad-character-heuristic"&gt;
 &lt;h2&gt;Bad character heuristic&lt;/h2&gt;
 &lt;p&gt;It states that when text does not match the pattern at a given position, we
-can shift the pattern right until it does. &lt;a class="footnote-reference brackets" href="http://blog.povilasb.com/posts/boyer-moore-string-search/#f4" id="footnote-reference-4" role="doc-noteref"&gt;&lt;span class="fn-bracket"&gt;[&lt;/span&gt;4&lt;span class="fn-bracket"&gt;]&lt;/span&gt;&lt;/a&gt;&lt;/p&gt;
+can shift the pattern right until it does. &lt;a class="brackets" href="http://blog.povilasb.com/posts/boyer-moore-string-search/#f4" id="footnote-reference-4" role="doc-noteref"&gt;&lt;span class="fn-bracket"&gt;[&lt;/span&gt;4&lt;span class="fn-bracket"&gt;]&lt;/span&gt;&lt;/a&gt;&lt;/p&gt;
 &lt;pre class="literal-block"&gt;   0 1 2 3 4 5 6 7
 T: X X X A B C A C
 P:     B C A C
@@ -931,16 +931,16 @@ the pattern backwards. That would take O(n) comparisons.
 Instead we can achieve O(1) with a lookup table.
 This table is constructed once for the given pattern and it holds the last
 position for a given character.  E.g.:&lt;/p&gt;
-&lt;div class="code"&gt;&lt;pre class="code python"&gt;&lt;a id="rest_code_29d83651df1346e39ab76d30cf910d5f-1" name="rest_code_29d83651df1346e39ab76d30cf910d5f-1" href="http://blog.povilasb.com/posts/boyer-moore-string-search/#rest_code_29d83651df1346e39ab76d30cf910d5f-1"&gt;&lt;/a&gt;&lt;span class="n"&gt;pattern&lt;/span&gt; &lt;span class="o"&gt;=&lt;/span&gt; &lt;span class="s1"&gt;'abca'&lt;/span&gt;
-&lt;a id="rest_code_29d83651df1346e39ab76d30cf910d5f-2" name="rest_code_29d83651df1346e39ab76d30cf910d5f-2" href="http://blog.povilasb.com/posts/boyer-moore-string-search/#rest_code_29d83651df1346e39ab76d30cf910d5f-2"&gt;&lt;/a&gt;&lt;span class="n"&gt;table&lt;/span&gt;&lt;span class="p"&gt;[&lt;/span&gt;&lt;span class="s1"&gt;'a'&lt;/span&gt;&lt;span class="p"&gt;]&lt;/span&gt; &lt;span class="o"&gt;=&lt;/span&gt; &lt;span class="mi"&gt;3&lt;/span&gt;
-&lt;a id="rest_code_29d83651df1346e39ab76d30cf910d5f-3" name="rest_code_29d83651df1346e39ab76d30cf910d5f-3" href="http://blog.povilasb.com/posts/boyer-moore-string-search/#rest_code_29d83651df1346e39ab76d30cf910d5f-3"&gt;&lt;/a&gt;&lt;span class="n"&gt;table&lt;/span&gt;&lt;span class="p"&gt;[&lt;/span&gt;&lt;span class="s1"&gt;'b'&lt;/span&gt;&lt;span class="p"&gt;]&lt;/span&gt; &lt;span class="o"&gt;=&lt;/span&gt; &lt;span class="mi"&gt;1&lt;/span&gt;
-&lt;a id="rest_code_29d83651df1346e39ab76d30cf910d5f-4" name="rest_code_29d83651df1346e39ab76d30cf910d5f-4" href="http://blog.povilasb.com/posts/boyer-moore-string-search/#rest_code_29d83651df1346e39ab76d30cf910d5f-4"&gt;&lt;/a&gt;&lt;span class="n"&gt;table&lt;/span&gt;&lt;span class="p"&gt;[&lt;/span&gt;&lt;span class="s1"&gt;'c'&lt;/span&gt;&lt;span class="p"&gt;]&lt;/span&gt; &lt;span class="o"&gt;=&lt;/span&gt; &lt;span class="mi"&gt;2&lt;/span&gt;
+&lt;div class="code"&gt;&lt;pre class="code python"&gt;&lt;a id="rest_code_52df93956d3a4a0fab2da2ca60c8458a-1" name="rest_code_52df93956d3a4a0fab2da2ca60c8458a-1" href="http://blog.povilasb.com/posts/boyer-moore-string-search/#rest_code_52df93956d3a4a0fab2da2ca60c8458a-1"&gt;&lt;/a&gt;&lt;span class="n"&gt;pattern&lt;/span&gt; &lt;span class="o"&gt;=&lt;/span&gt; &lt;span class="s1"&gt;'abca'&lt;/span&gt;
+&lt;a id="rest_code_52df93956d3a4a0fab2da2ca60c8458a-2" name="rest_code_52df93956d3a4a0fab2da2ca60c8458a-2" href="http://blog.povilasb.com/posts/boyer-moore-string-search/#rest_code_52df93956d3a4a0fab2da2ca60c8458a-2"&gt;&lt;/a&gt;&lt;span class="n"&gt;table&lt;/span&gt;&lt;span class="p"&gt;[&lt;/span&gt;&lt;span class="s1"&gt;'a'&lt;/span&gt;&lt;span class="p"&gt;]&lt;/span&gt; &lt;span class="o"&gt;=&lt;/span&gt; &lt;span class="mi"&gt;3&lt;/span&gt;
+&lt;a id="rest_code_52df93956d3a4a0fab2da2ca60c8458a-3" name="rest_code_52df93956d3a4a0fab2da2ca60c8458a-3" href="http://blog.povilasb.com/posts/boyer-moore-string-search/#rest_code_52df93956d3a4a0fab2da2ca60c8458a-3"&gt;&lt;/a&gt;&lt;span class="n"&gt;table&lt;/span&gt;&lt;span class="p"&gt;[&lt;/span&gt;&lt;span class="s1"&gt;'b'&lt;/span&gt;&lt;span class="p"&gt;]&lt;/span&gt; &lt;span class="o"&gt;=&lt;/span&gt; &lt;span class="mi"&gt;1&lt;/span&gt;
+&lt;a id="rest_code_52df93956d3a4a0fab2da2ca60c8458a-4" name="rest_code_52df93956d3a4a0fab2da2ca60c8458a-4" href="http://blog.povilasb.com/posts/boyer-moore-string-search/#rest_code_52df93956d3a4a0fab2da2ca60c8458a-4"&gt;&lt;/a&gt;&lt;span class="n"&gt;table&lt;/span&gt;&lt;span class="p"&gt;[&lt;/span&gt;&lt;span class="s1"&gt;'c'&lt;/span&gt;&lt;span class="p"&gt;]&lt;/span&gt; &lt;span class="o"&gt;=&lt;/span&gt; &lt;span class="mi"&gt;2&lt;/span&gt;
 &lt;/pre&gt;&lt;/div&gt;
-&lt;div class="code"&gt;&lt;pre class="code python"&gt;&lt;a id="rest_code_7ec19ee5d8f04dddab0f080a00bbd7b6-1" name="rest_code_7ec19ee5d8f04dddab0f080a00bbd7b6-1" href="http://blog.povilasb.com/posts/boyer-moore-string-search/#rest_code_7ec19ee5d8f04dddab0f080a00bbd7b6-1"&gt;&lt;/a&gt;&lt;span class="k"&gt;def&lt;/span&gt; &lt;span class="nf"&gt;preproc_bad_character&lt;/span&gt;&lt;span class="p"&gt;(&lt;/span&gt;&lt;span class="n"&gt;pattern&lt;/span&gt;&lt;span class="p"&gt;:&lt;/span&gt; &lt;span class="nb"&gt;str&lt;/span&gt;&lt;span class="p"&gt;)&lt;/span&gt; &lt;span class="o"&gt;-&amp;gt;&lt;/span&gt; &lt;span class="nb"&gt;list&lt;/span&gt;&lt;span class="p"&gt;:&lt;/span&gt;
-&lt;a id="rest_code_7ec19ee5d8f04dddab0f080a00bbd7b6-2" name="rest_code_7ec19ee5d8f04dddab0f080a00bbd7b6-2" href="http://blog.povilasb.com/posts/boyer-moore-string-search/#rest_code_7ec19ee5d8f04dddab0f080a00bbd7b6-2"&gt;&lt;/a&gt;    &lt;span class="n"&gt;last_char_pos&lt;/span&gt; &lt;span class="o"&gt;=&lt;/span&gt; &lt;span class="p"&gt;[&lt;/span&gt;&lt;span class="o"&gt;-&lt;/span&gt;&lt;span class="mi"&gt;1&lt;/span&gt;&lt;span class="p"&gt;]&lt;/span&gt; &lt;span class="o"&gt;*&lt;/span&gt; &lt;span class="mi"&gt;256&lt;/span&gt;
-&lt;a id="rest_code_7ec19ee5d8f04dddab0f080a00bbd7b6-3" name="rest_code_7ec19ee5d8f04dddab0f080a00bbd7b6-3" href="http://blog.povilasb.com/posts/boyer-moore-string-search/#rest_code_7ec19ee5d8f04dddab0f080a00bbd7b6-3"&gt;&lt;/a&gt;    &lt;span class="k"&gt;for&lt;/span&gt; &lt;span class="n"&gt;i&lt;/span&gt;&lt;span class="p"&gt;,&lt;/span&gt; &lt;span class="n"&gt;c&lt;/span&gt; &lt;span class="ow"&gt;in&lt;/span&gt; &lt;span class="nb"&gt;enumerate&lt;/span&gt;&lt;span class="p"&gt;(&lt;/span&gt;&lt;span class="n"&gt;pattern&lt;/span&gt;&lt;span class="p"&gt;):&lt;/span&gt;
-&lt;a id="rest_code_7ec19ee5d8f04dddab0f080a00bbd7b6-4" name="rest_code_7ec19ee5d8f04dddab0f080a00bbd7b6-4" href="http://blog.povilasb.com/posts/boyer-moore-string-search/#rest_code_7ec19ee5d8f04dddab0f080a00bbd7b6-4"&gt;&lt;/a&gt;        &lt;span class="n"&gt;last_char_pos&lt;/span&gt;&lt;span class="p"&gt;[&lt;/span&gt;&lt;span class="nb"&gt;ord&lt;/span&gt;&lt;span class="p"&gt;(&lt;/span&gt;&lt;span class="n"&gt;c&lt;/span&gt;&lt;span class="p"&gt;)]&lt;/span&gt; &lt;span class="o"&gt;=&lt;/span&gt; &lt;span class="n"&gt;i&lt;/span&gt;
-&lt;a id="rest_code_7ec19ee5d8f04dddab0f080a00bbd7b6-5" name="rest_code_7ec19ee5d8f04dddab0f080a00bbd7b6-5" href="http://blog.povilasb.com/posts/boyer-moore-string-search/#rest_code_7ec19ee5d8f04dddab0f080a00bbd7b6-5"&gt;&lt;/a&gt;    &lt;span class="k"&gt;return&lt;/span&gt; &lt;span class="n"&gt;last_char_pos&lt;/span&gt;
+&lt;div class="code"&gt;&lt;pre class="code python"&gt;&lt;a id="rest_code_ac41ceb6bae744f6b31930f62f11991f-1" name="rest_code_ac41ceb6bae744f6b31930f62f11991f-1" href="http://blog.povilasb.com/posts/boyer-moore-string-search/#rest_code_ac41ceb6bae744f6b31930f62f11991f-1"&gt;&lt;/a&gt;&lt;span class="k"&gt;def&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nf"&gt;preproc_bad_character&lt;/span&gt;&lt;span class="p"&gt;(&lt;/span&gt;&lt;span class="n"&gt;pattern&lt;/span&gt;&lt;span class="p"&gt;:&lt;/span&gt; &lt;span class="nb"&gt;str&lt;/span&gt;&lt;span class="p"&gt;)&lt;/span&gt; &lt;span class="o"&gt;-&amp;gt;&lt;/span&gt; &lt;span class="nb"&gt;list&lt;/span&gt;&lt;span class="p"&gt;:&lt;/span&gt;
+&lt;a id="rest_code_ac41ceb6bae744f6b31930f62f11991f-2" name="rest_code_ac41ceb6bae744f6b31930f62f11991f-2" href="http://blog.povilasb.com/posts/boyer-moore-string-search/#rest_code_ac41ceb6bae744f6b31930f62f11991f-2"&gt;&lt;/a&gt;    &lt;span class="n"&gt;last_char_pos&lt;/span&gt; &lt;span class="o"&gt;=&lt;/span&gt; &lt;span class="p"&gt;[&lt;/span&gt;&lt;span class="o"&gt;-&lt;/span&gt;&lt;span class="mi"&gt;1&lt;/span&gt;&lt;span class="p"&gt;]&lt;/span&gt; &lt;span class="o"&gt;*&lt;/span&gt; &lt;span class="mi"&gt;256&lt;/span&gt;
+&lt;a id="rest_code_ac41ceb6bae744f6b31930f62f11991f-3" name="rest_code_ac41ceb6bae744f6b31930f62f11991f-3" href="http://blog.povilasb.com/posts/boyer-moore-string-search/#rest_code_ac41ceb6bae744f6b31930f62f11991f-3"&gt;&lt;/a&gt;    &lt;span class="k"&gt;for&lt;/span&gt; &lt;span class="n"&gt;i&lt;/span&gt;&lt;span class="p"&gt;,&lt;/span&gt; &lt;span class="n"&gt;c&lt;/span&gt; &lt;span class="ow"&gt;in&lt;/span&gt; &lt;span class="nb"&gt;enumerate&lt;/span&gt;&lt;span class="p"&gt;(&lt;/span&gt;&lt;span class="n"&gt;pattern&lt;/span&gt;&lt;span class="p"&gt;):&lt;/span&gt;
+&lt;a id="rest_code_ac41ceb6bae744f6b31930f62f11991f-4" name="rest_code_ac41ceb6bae744f6b31930f62f11991f-4" href="http://blog.povilasb.com/posts/boyer-moore-string-search/#rest_code_ac41ceb6bae744f6b31930f62f11991f-4"&gt;&lt;/a&gt;        &lt;span class="n"&gt;last_char_pos&lt;/span&gt;&lt;span class="p"&gt;[&lt;/span&gt;&lt;span class="nb"&gt;ord&lt;/span&gt;&lt;span class="p"&gt;(&lt;/span&gt;&lt;span class="n"&gt;c&lt;/span&gt;&lt;span class="p"&gt;)]&lt;/span&gt; &lt;span class="o"&gt;=&lt;/span&gt; &lt;span class="n"&gt;i&lt;/span&gt;
+&lt;a id="rest_code_ac41ceb6bae744f6b31930f62f11991f-5" name="rest_code_ac41ceb6bae744f6b31930f62f11991f-5" href="http://blog.povilasb.com/posts/boyer-moore-string-search/#rest_code_ac41ceb6bae744f6b31930f62f11991f-5"&gt;&lt;/a&gt;    &lt;span class="k"&gt;return&lt;/span&gt; &lt;span class="n"&gt;last_char_pos&lt;/span&gt;
 &lt;/pre&gt;&lt;/div&gt;
 &lt;/section&gt;
 &lt;/section&gt;
@@ -980,79 +980,35 @@ P:             D A B C&lt;/pre&gt;
 &lt;/li&gt;
 &lt;/ol&gt;
 &lt;p&gt;This heuristic also has a preprocessing step to construct a lookup table.
-The algorithm is a bit more complicated and better explained in &lt;a class="footnote-reference brackets" href="http://blog.povilasb.com/posts/boyer-moore-string-search/#f6" id="footnote-reference-5" role="doc-noteref"&gt;&lt;span class="fn-bracket"&gt;[&lt;/span&gt;6&lt;span class="fn-bracket"&gt;]&lt;/span&gt;&lt;/a&gt; &lt;a class="footnote-reference brackets" href="http://blog.povilasb.com/posts/boyer-moore-string-search/#f5" id="footnote-reference-6" role="doc-noteref"&gt;&lt;span class="fn-bracket"&gt;[&lt;/span&gt;5&lt;span class="fn-bracket"&gt;]&lt;/span&gt;&lt;/a&gt;.&lt;/p&gt;
+The algorithm is a bit more complicated and better explained in &lt;a class="brackets" href="http://blog.povilasb.com/posts/boyer-moore-string-search/#f6" id="footnote-reference-5" role="doc-noteref"&gt;&lt;span class="fn-bracket"&gt;[&lt;/span&gt;6&lt;span class="fn-bracket"&gt;]&lt;/span&gt;&lt;/a&gt; &lt;a class="brackets" href="http://blog.povilasb.com/posts/boyer-moore-string-search/#f5" id="footnote-reference-6" role="doc-noteref"&gt;&lt;span class="fn-bracket"&gt;[&lt;/span&gt;5&lt;span class="fn-bracket"&gt;]&lt;/span&gt;&lt;/a&gt;.&lt;/p&gt;
 &lt;p class="rubric"&gt;References&lt;/p&gt;
 &lt;aside class="footnote-list brackets"&gt;
-&lt;aside class="footnote brackets" id="f1" role="note"&gt;
+&lt;aside class="footnote brackets" id="f1" role="doc-footnote"&gt;
 &lt;span class="label"&gt;&lt;span class="fn-bracket"&gt;[&lt;/span&gt;&lt;a role="doc-backlink" href="http://blog.povilasb.com/posts/boyer-moore-string-search/#footnote-reference-3"&gt;1&lt;/a&gt;&lt;span class="fn-bracket"&gt;]&lt;/span&gt;&lt;/span&gt;
 &lt;p&gt;&lt;a class="reference external" href="http://www-igm.univ-mlv.fr/~lecroq/string/node14.html"&gt;http://www-igm.univ-mlv.fr/~lecroq/string/node14.html&lt;/a&gt;&lt;/p&gt;
 &lt;/aside&gt;
-&lt;aside class="footnote brackets" id="f2" role="note"&gt;
+&lt;aside class="footnote brackets" id="f2" role="doc-footnote"&gt;
 &lt;span class="label"&gt;&lt;span class="fn-bracket"&gt;[&lt;/span&gt;&lt;a role="doc-backlink" href="http://blog.povilasb.com/posts/boyer-moore-string-search/#footnote-reference-1"&gt;2&lt;/a&gt;&lt;span class="fn-bracket"&gt;]&lt;/span&gt;&lt;/span&gt;
 &lt;p&gt;&lt;a class="reference external" href="https://lists.freebsd.org/pipermail/freebsd-current/2010-August/019310.html"&gt;https://lists.freebsd.org/pipermail/freebsd-current/2010-August/019310.html&lt;/a&gt;&lt;/p&gt;
 &lt;/aside&gt;
-&lt;aside class="footnote brackets" id="f3" role="note"&gt;
+&lt;aside class="footnote brackets" id="f3" role="doc-footnote"&gt;
 &lt;span class="label"&gt;&lt;span class="fn-bracket"&gt;[&lt;/span&gt;&lt;a role="doc-backlink" href="http://blog.povilasb.com/posts/boyer-moore-string-search/#footnote-reference-2"&gt;3&lt;/a&gt;&lt;span class="fn-bracket"&gt;]&lt;/span&gt;&lt;/span&gt;
 &lt;p&gt;&lt;a class="reference external" href="https://en.wikipedia.org/wiki/Boyer%E2%80%93Moore_string_search_algorithm"&gt;https://en.wikipedia.org/wiki/Boyer%E2%80%93Moore_string_search_algorithm&lt;/a&gt;&lt;/p&gt;
 &lt;/aside&gt;
-&lt;aside class="footnote brackets" id="f4" role="note"&gt;
+&lt;aside class="footnote brackets" id="f4" role="doc-footnote"&gt;
 &lt;span class="label"&gt;&lt;span class="fn-bracket"&gt;[&lt;/span&gt;&lt;a role="doc-backlink" href="http://blog.povilasb.com/posts/boyer-moore-string-search/#footnote-reference-4"&gt;4&lt;/a&gt;&lt;span class="fn-bracket"&gt;]&lt;/span&gt;&lt;/span&gt;
 &lt;p&gt;&lt;a class="reference external" href="http://www.geeksforgeeks.org/pattern-searching-set-7-boyer-moore-algorithm-bad-character-heuristic/"&gt;http://www.geeksforgeeks.org/pattern-searching-set-7-boyer-moore-algorithm-bad-character-heuristic/&lt;/a&gt;&lt;/p&gt;
 &lt;/aside&gt;
-&lt;aside class="footnote brackets" id="f5" role="note"&gt;
+&lt;aside class="footnote brackets" id="f5" role="doc-footnote"&gt;
 &lt;span class="label"&gt;&lt;span class="fn-bracket"&gt;[&lt;/span&gt;&lt;a role="doc-backlink" href="http://blog.povilasb.com/posts/boyer-moore-string-search/#footnote-reference-6"&gt;5&lt;/a&gt;&lt;span class="fn-bracket"&gt;]&lt;/span&gt;&lt;/span&gt;
 &lt;p&gt;&lt;a class="reference external" href="http://www.inf.fh-flensburg.de/lang/algorithmen/pattern/bmen.htm"&gt;http://www.inf.fh-flensburg.de/lang/algorithmen/pattern/bmen.htm&lt;/a&gt;&lt;/p&gt;
 &lt;/aside&gt;
-&lt;aside class="footnote brackets" id="f6" role="note"&gt;
+&lt;aside class="footnote brackets" id="f6" role="doc-footnote"&gt;
 &lt;span class="label"&gt;&lt;span class="fn-bracket"&gt;[&lt;/span&gt;&lt;a role="doc-backlink" href="http://blog.povilasb.com/posts/boyer-moore-string-search/#footnote-reference-5"&gt;6&lt;/a&gt;&lt;span class="fn-bracket"&gt;]&lt;/span&gt;&lt;/span&gt;
 &lt;p&gt;&lt;a class="reference external" href="http://www.geeksforgeeks.org/boyer-moore-algorithm-good-suffix-heuristic/"&gt;http://www.geeksforgeeks.org/boyer-moore-algorithm-good-suffix-heuristic/&lt;/a&gt;&lt;/p&gt;
 &lt;/aside&gt;
 &lt;/aside&gt;
-&lt;/section&gt;</description><category>algorithms</category><category>string-search</category><guid>http://blog.povilasb.com/posts/boyer-moore-string-search/</guid><pubDate>Thu, 10 Aug 2017 07:05:28 GMT</pubDate></item><item><title>Oat flour pancakes</title><link>http://blog.povilasb.com/posts/oat-flour-pancakes/</link><dc:creator>Povilas Balciunas</dc:creator><description>&lt;p&gt;I simply love to eat pancakes on Sunday mornings. Usually I'd go for wheat
-flour. Many people say gluten inside wheat makes you gain weight.
-Although, it might not be scientificaly proven. &lt;a class="footnote-reference brackets" href="http://blog.povilasb.com/posts/oat-flour-pancakes/#f1" id="footnote-reference-1" role="doc-noteref"&gt;&lt;span class="fn-bracket"&gt;[&lt;/span&gt;1&lt;span class="fn-bracket"&gt;]&lt;/span&gt;&lt;/a&gt;
-Anyways, I find oat flour pancakes to be less filling, thus I feal more
-energetic after eating them.&lt;/p&gt;
-&lt;section id="ingredients"&gt;
-&lt;h2&gt;Ingredients&lt;/h2&gt;
-&lt;ul class="simple"&gt;
-&lt;li&gt;&lt;p&gt;1¾ cup freshly ground oat flour&lt;/p&gt;&lt;/li&gt;
-&lt;li&gt;&lt;p&gt;4 teaspoon sugar&lt;/p&gt;&lt;/li&gt;
-&lt;li&gt;&lt;p&gt;1 tablespoon baking powder&lt;/p&gt;&lt;/li&gt;
-&lt;li&gt;&lt;p&gt;¼ teaspoon salt&lt;/p&gt;&lt;/li&gt;
-&lt;li&gt;&lt;p&gt;1 cup milk&lt;/p&gt;&lt;/li&gt;
-&lt;li&gt;&lt;p&gt;1½ tablespoons sunflower oil&lt;/p&gt;&lt;/li&gt;
-&lt;li&gt;&lt;p&gt;2 large eggs&lt;/p&gt;&lt;/li&gt;
-&lt;li&gt;&lt;p&gt;2 drops of vanilla extract (optional)&lt;/p&gt;&lt;/li&gt;
-&lt;/ul&gt;
-&lt;/section&gt;
-&lt;section id="instructions"&gt;
-&lt;h2&gt;Instructions&lt;/h2&gt;
-&lt;ol class="arabic simple"&gt;
-&lt;li&gt;&lt;p&gt;Grind the oats inside the food processor. &lt;a class="footnote-reference brackets" href="http://blog.povilasb.com/posts/oat-flour-pancakes/#f3" id="footnote-reference-2" role="doc-noteref"&gt;&lt;span class="fn-bracket"&gt;[&lt;/span&gt;3&lt;span class="fn-bracket"&gt;]&lt;/span&gt;&lt;/a&gt;&lt;/p&gt;&lt;/li&gt;
-&lt;li&gt;&lt;p&gt;Add all wet ingredients to a mixing bowl and whisk together.&lt;/p&gt;&lt;/li&gt;
-&lt;li&gt;&lt;p&gt;Add all dry ingredients and whisk together.&lt;/p&gt;&lt;/li&gt;
-&lt;li&gt;&lt;p&gt;Pre-heat the pan to 66% of the maximum stove heat.&lt;/p&gt;&lt;/li&gt;
-&lt;li&gt;&lt;p&gt;Lightly oil the pan.&lt;/p&gt;&lt;/li&gt;
-&lt;li&gt;&lt;p&gt;Put 2 tablespoons of mixture onto the pan to form a pancake.&lt;/p&gt;&lt;/li&gt;
-&lt;li&gt;&lt;p&gt;Cook one side until the mixture changes color then flip over.&lt;/p&gt;&lt;/li&gt;
-&lt;/ol&gt;
-&lt;p class="rubric"&gt;References&lt;/p&gt;
-&lt;aside class="footnote-list brackets"&gt;
-&lt;aside class="footnote brackets" id="f1" role="note"&gt;
-&lt;span class="label"&gt;&lt;span class="fn-bracket"&gt;[&lt;/span&gt;&lt;a role="doc-backlink" href="http://blog.povilasb.com/posts/oat-flour-pancakes/#footnote-reference-1"&gt;1&lt;/a&gt;&lt;span class="fn-bracket"&gt;]&lt;/span&gt;&lt;/span&gt;
-&lt;p&gt;&lt;a class="reference external" href="https://www.jillianmichaels.com/blog/food-and-nutrition/myth-if-you-want-slim-down-go-gluten-free"&gt;https://www.jillianmichaels.com/blog/food-and-nutrition/myth-if-you-want-slim-down-go-gluten-free&lt;/a&gt;&lt;/p&gt;
-&lt;/aside&gt;
-&lt;aside class="footnote brackets" id="f2" role="note"&gt;
-&lt;span class="label"&gt;&lt;span class="fn-bracket"&gt;[&lt;/span&gt;2&lt;span class="fn-bracket"&gt;]&lt;/span&gt;&lt;/span&gt;
-&lt;p&gt;&lt;a class="reference external" href="http://www.foodprepper.com/oat-flour-pancakes-old-fashioned.php"&gt;http://www.foodprepper.com/oat-flour-pancakes-old-fashioned.php&lt;/a&gt;&lt;/p&gt;
-&lt;/aside&gt;
-&lt;aside class="footnote brackets" id="f3" role="note"&gt;
-&lt;span class="label"&gt;&lt;span class="fn-bracket"&gt;[&lt;/span&gt;&lt;a role="doc-backlink" href="http://blog.povilasb.com/posts/oat-flour-pancakes/#footnote-reference-2"&gt;3&lt;/a&gt;&lt;span class="fn-bracket"&gt;]&lt;/span&gt;&lt;/span&gt;
-&lt;p&gt;&lt;a class="reference external" href="http://www.momables.com/how-to-make-oat-flour/"&gt;http://www.momables.com/how-to-make-oat-flour/&lt;/a&gt;&lt;/p&gt;
-&lt;/aside&gt;
-&lt;/aside&gt;
-&lt;/section&gt;</description><category>food</category><category>recipes</category><guid>http://blog.povilasb.com/posts/oat-flour-pancakes/</guid><pubDate>Sun, 06 Aug 2017 08:01:25 GMT</pubDate></item><item><title>Notes on UTF-8</title><link>http://blog.povilasb.com/posts/notes-on-utf-8/</link><dc:creator>Povilas Balciunas</dc:creator><description>&lt;p&gt;UTF-8 is the most popular, to my mind, character encoding invented by
+&lt;/section&gt;</description><category>algorithms</category><category>string-search</category><guid>http://blog.povilasb.com/posts/boyer-moore-string-search/</guid><pubDate>Thu, 10 Aug 2017 07:05:28 GMT</pubDate></item><item><title>Notes on UTF-8</title><link>http://blog.povilasb.com/posts/notes-on-utf-8/</link><dc:creator>Povilas Balciunas</dc:creator><description>&lt;p&gt;UTF-8 is the most popular, to my mind, character encoding invented by
 Ken Thomson (co-inventor of Unix and Go language) and Rob Pike (co-inventor
 of Go language).
 If you use Rust and Python, strings are encoded in UTF-8 by default.
@@ -1082,10 +1038,10 @@ used as metadata. This table sums up the encoding format:&lt;/p&gt;
 &lt;p&gt;Let's take character &lt;cite&gt;č&lt;/cite&gt; and encode it to UTF-8. It's encoded with 2 bytes
 &lt;cite&gt;0xC48D&lt;/cite&gt; and the character code is &lt;cite&gt;0x10D&lt;/cite&gt;.
 We can test this with Rust:&lt;/p&gt;
-&lt;div class="code"&gt;&lt;pre class="code rust"&gt;&lt;a id="rest_code_b2f928940fa6465c9150892f5ce3f2f4-1" name="rest_code_b2f928940fa6465c9150892f5ce3f2f4-1" href="http://blog.povilasb.com/posts/notes-on-utf-8/#rest_code_b2f928940fa6465c9150892f5ce3f2f4-1"&gt;&lt;/a&gt;&lt;span class="kd"&gt;let&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="n"&gt;chars&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="o"&gt;=&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="fm"&gt;vec!&lt;/span&gt;&lt;span class="p"&gt;[&lt;/span&gt;&lt;span class="mh"&gt;0xC4&lt;/span&gt;&lt;span class="p"&gt;,&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="mh"&gt;0x8D&lt;/span&gt;&lt;span class="p"&gt;];&lt;/span&gt;&lt;span class="w"&gt;&lt;/span&gt;
-&lt;a id="rest_code_b2f928940fa6465c9150892f5ce3f2f4-2" name="rest_code_b2f928940fa6465c9150892f5ce3f2f4-2" href="http://blog.povilasb.com/posts/notes-on-utf-8/#rest_code_b2f928940fa6465c9150892f5ce3f2f4-2"&gt;&lt;/a&gt;&lt;span class="k"&gt;for&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="n"&gt;c&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="k"&gt;in&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nb"&gt;String&lt;/span&gt;::&lt;span class="n"&gt;from_utf8&lt;/span&gt;&lt;span class="p"&gt;(&lt;/span&gt;&lt;span class="n"&gt;chars&lt;/span&gt;&lt;span class="p"&gt;).&lt;/span&gt;&lt;span class="n"&gt;unwrap&lt;/span&gt;&lt;span class="p"&gt;().&lt;/span&gt;&lt;span class="n"&gt;chars&lt;/span&gt;&lt;span class="p"&gt;()&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="p"&gt;{&lt;/span&gt;&lt;span class="w"&gt;&lt;/span&gt;
-&lt;a id="rest_code_b2f928940fa6465c9150892f5ce3f2f4-3" name="rest_code_b2f928940fa6465c9150892f5ce3f2f4-3" href="http://blog.povilasb.com/posts/notes-on-utf-8/#rest_code_b2f928940fa6465c9150892f5ce3f2f4-3"&gt;&lt;/a&gt;&lt;span class="w"&gt;    &lt;/span&gt;&lt;span class="fm"&gt;println!&lt;/span&gt;&lt;span class="p"&gt;(&lt;/span&gt;&lt;span class="s"&gt;"{} 0x{:X}"&lt;/span&gt;&lt;span class="p"&gt;,&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="n"&gt;c&lt;/span&gt;&lt;span class="p"&gt;,&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="n"&gt;c&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="k"&gt;as&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="kt"&gt;u32&lt;/span&gt;&lt;span class="p"&gt;);&lt;/span&gt;&lt;span class="w"&gt;&lt;/span&gt;
-&lt;a id="rest_code_b2f928940fa6465c9150892f5ce3f2f4-4" name="rest_code_b2f928940fa6465c9150892f5ce3f2f4-4" href="http://blog.povilasb.com/posts/notes-on-utf-8/#rest_code_b2f928940fa6465c9150892f5ce3f2f4-4"&gt;&lt;/a&gt;&lt;span class="p"&gt;}&lt;/span&gt;&lt;span class="w"&gt;&lt;/span&gt;
+&lt;div class="code"&gt;&lt;pre class="code rust"&gt;&lt;a id="rest_code_a6b82c023c2e40ad9ab4a2c5c52dace5-1" name="rest_code_a6b82c023c2e40ad9ab4a2c5c52dace5-1" href="http://blog.povilasb.com/posts/notes-on-utf-8/#rest_code_a6b82c023c2e40ad9ab4a2c5c52dace5-1"&gt;&lt;/a&gt;&lt;span class="kd"&gt;let&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="n"&gt;chars&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="o"&gt;=&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="fm"&gt;vec!&lt;/span&gt;&lt;span class="p"&gt;[&lt;/span&gt;&lt;span class="mh"&gt;0xC4&lt;/span&gt;&lt;span class="p"&gt;,&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="mh"&gt;0x8D&lt;/span&gt;&lt;span class="p"&gt;];&lt;/span&gt;
+&lt;a id="rest_code_a6b82c023c2e40ad9ab4a2c5c52dace5-2" name="rest_code_a6b82c023c2e40ad9ab4a2c5c52dace5-2" href="http://blog.povilasb.com/posts/notes-on-utf-8/#rest_code_a6b82c023c2e40ad9ab4a2c5c52dace5-2"&gt;&lt;/a&gt;&lt;span class="k"&gt;for&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="n"&gt;c&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="k"&gt;in&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nb"&gt;String&lt;/span&gt;&lt;span class="p"&gt;::&lt;/span&gt;&lt;span class="n"&gt;from_utf8&lt;/span&gt;&lt;span class="p"&gt;(&lt;/span&gt;&lt;span class="n"&gt;chars&lt;/span&gt;&lt;span class="p"&gt;).&lt;/span&gt;&lt;span class="n"&gt;unwrap&lt;/span&gt;&lt;span class="p"&gt;().&lt;/span&gt;&lt;span class="n"&gt;chars&lt;/span&gt;&lt;span class="p"&gt;()&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="p"&gt;{&lt;/span&gt;
+&lt;a id="rest_code_a6b82c023c2e40ad9ab4a2c5c52dace5-3" name="rest_code_a6b82c023c2e40ad9ab4a2c5c52dace5-3" href="http://blog.povilasb.com/posts/notes-on-utf-8/#rest_code_a6b82c023c2e40ad9ab4a2c5c52dace5-3"&gt;&lt;/a&gt;&lt;span class="w"&gt;    &lt;/span&gt;&lt;span class="fm"&gt;println!&lt;/span&gt;&lt;span class="p"&gt;(&lt;/span&gt;&lt;span class="s"&gt;"{} 0x{:X}"&lt;/span&gt;&lt;span class="p"&gt;,&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="n"&gt;c&lt;/span&gt;&lt;span class="p"&gt;,&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="n"&gt;c&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="k"&gt;as&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="kt"&gt;u32&lt;/span&gt;&lt;span class="p"&gt;);&lt;/span&gt;
+&lt;a id="rest_code_a6b82c023c2e40ad9ab4a2c5c52dace5-4" name="rest_code_a6b82c023c2e40ad9ab4a2c5c52dace5-4" href="http://blog.povilasb.com/posts/notes-on-utf-8/#rest_code_a6b82c023c2e40ad9ab4a2c5c52dace5-4"&gt;&lt;/a&gt;&lt;span class="p"&gt;}&lt;/span&gt;
 &lt;/pre&gt;&lt;/div&gt;
 &lt;p&gt;The output is:&lt;/p&gt;
 &lt;pre class="literal-block"&gt;č 0x10D&lt;/pre&gt;
@@ -1119,9 +1075,9 @@ A quick google search revealed already existing library:
 &lt;p&gt;&lt;cite&gt;oktal/result&lt;/cite&gt; is a single file header only library. Thus it seemed like it
 would be easy to integrate into my kernel.
 The tricky thing is that it depends on couple of standard libraries:&lt;/p&gt;
-&lt;div class="code"&gt;&lt;pre class="code cpp"&gt;&lt;a id="rest_code_feb7cc8acb1b458db0080650b517011f-1" name="rest_code_feb7cc8acb1b458db0080650b517011f-1" href="http://blog.povilasb.com/posts/using-libc%2B%2B-for-os-kernel-development/#rest_code_feb7cc8acb1b458db0080650b517011f-1"&gt;&lt;/a&gt;&lt;span class="cp"&gt;#include&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="cpf"&gt;&amp;lt;iostream&amp;gt;&lt;/span&gt;&lt;span class="cp"&gt;&lt;/span&gt;
-&lt;a id="rest_code_feb7cc8acb1b458db0080650b517011f-2" name="rest_code_feb7cc8acb1b458db0080650b517011f-2" href="http://blog.povilasb.com/posts/using-libc%2B%2B-for-os-kernel-development/#rest_code_feb7cc8acb1b458db0080650b517011f-2"&gt;&lt;/a&gt;&lt;span class="cp"&gt;#include&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="cpf"&gt;&amp;lt;functional&amp;gt;&lt;/span&gt;&lt;span class="cp"&gt;&lt;/span&gt;
-&lt;a id="rest_code_feb7cc8acb1b458db0080650b517011f-3" name="rest_code_feb7cc8acb1b458db0080650b517011f-3" href="http://blog.povilasb.com/posts/using-libc%2B%2B-for-os-kernel-development/#rest_code_feb7cc8acb1b458db0080650b517011f-3"&gt;&lt;/a&gt;&lt;span class="cp"&gt;#include&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="cpf"&gt;&amp;lt;type_traits&amp;gt;&lt;/span&gt;&lt;span class="cp"&gt;&lt;/span&gt;
+&lt;div class="code"&gt;&lt;pre class="code cpp"&gt;&lt;a id="rest_code_1391d5ed25584756a4f672875cd5dcb4-1" name="rest_code_1391d5ed25584756a4f672875cd5dcb4-1" href="http://blog.povilasb.com/posts/using-libc%2B%2B-for-os-kernel-development/#rest_code_1391d5ed25584756a4f672875cd5dcb4-1"&gt;&lt;/a&gt;&lt;span class="cp"&gt;#include&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="cpf"&gt;&amp;lt;iostream&amp;gt;&lt;/span&gt;
+&lt;a id="rest_code_1391d5ed25584756a4f672875cd5dcb4-2" name="rest_code_1391d5ed25584756a4f672875cd5dcb4-2" href="http://blog.povilasb.com/posts/using-libc%2B%2B-for-os-kernel-development/#rest_code_1391d5ed25584756a4f672875cd5dcb4-2"&gt;&lt;/a&gt;&lt;span class="cp"&gt;#include&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="cpf"&gt;&amp;lt;functional&amp;gt;&lt;/span&gt;
+&lt;a id="rest_code_1391d5ed25584756a4f672875cd5dcb4-3" name="rest_code_1391d5ed25584756a4f672875cd5dcb4-3" href="http://blog.povilasb.com/posts/using-libc%2B%2B-for-os-kernel-development/#rest_code_1391d5ed25584756a4f672875cd5dcb4-3"&gt;&lt;/a&gt;&lt;span class="cp"&gt;#include&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="cpf"&gt;&amp;lt;type_traits&amp;gt;&lt;/span&gt;
 &lt;/pre&gt;&lt;/div&gt;
 &lt;p&gt;So I thought why not porting the necessary libraries from libc++.&lt;/p&gt;
 &lt;section id="libc"&gt;
@@ -1157,10 +1113,10 @@ From this point it seemed just too much work to continue.&lt;/p&gt;
 &lt;section id="system-predefined-macros"&gt;
 &lt;h2&gt;System predefined macros&lt;/h2&gt;
 &lt;p&gt;&lt;cite&gt;__config&lt;/cite&gt; in libc++ has such code:&lt;/p&gt;
-&lt;div class="code"&gt;&lt;pre class="code cpp"&gt;&lt;a id="rest_code_b9414b8dc50f4027a78e62c6f63e609d-1" name="rest_code_b9414b8dc50f4027a78e62c6f63e609d-1" href="http://blog.povilasb.com/posts/using-libc%2B%2B-for-os-kernel-development/#rest_code_b9414b8dc50f4027a78e62c6f63e609d-1"&gt;&lt;/a&gt;&lt;span class="c1"&gt;// Need to detect which libc we're using if we're on Linux.&lt;/span&gt;
-&lt;a id="rest_code_b9414b8dc50f4027a78e62c6f63e609d-2" name="rest_code_b9414b8dc50f4027a78e62c6f63e609d-2" href="http://blog.povilasb.com/posts/using-libc%2B%2B-for-os-kernel-development/#rest_code_b9414b8dc50f4027a78e62c6f63e609d-2"&gt;&lt;/a&gt;&lt;span class="cp"&gt;#if defined(__linux__)&lt;/span&gt;
-&lt;a id="rest_code_b9414b8dc50f4027a78e62c6f63e609d-3" name="rest_code_b9414b8dc50f4027a78e62c6f63e609d-3" href="http://blog.povilasb.com/posts/using-libc%2B%2B-for-os-kernel-development/#rest_code_b9414b8dc50f4027a78e62c6f63e609d-3"&gt;&lt;/a&gt;&lt;span class="cp"&gt;#include&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="cpf"&gt;&amp;lt;features.h&amp;gt;&lt;/span&gt;&lt;span class="cp"&gt;&lt;/span&gt;
-&lt;a id="rest_code_b9414b8dc50f4027a78e62c6f63e609d-4" name="rest_code_b9414b8dc50f4027a78e62c6f63e609d-4" href="http://blog.povilasb.com/posts/using-libc%2B%2B-for-os-kernel-development/#rest_code_b9414b8dc50f4027a78e62c6f63e609d-4"&gt;&lt;/a&gt;&lt;span class="cp"&gt;#endif &lt;/span&gt;&lt;span class="c1"&gt;// defined(__linux__)&lt;/span&gt;
+&lt;div class="code"&gt;&lt;pre class="code cpp"&gt;&lt;a id="rest_code_2a0edeb599d24efd977aa8af09512524-1" name="rest_code_2a0edeb599d24efd977aa8af09512524-1" href="http://blog.povilasb.com/posts/using-libc%2B%2B-for-os-kernel-development/#rest_code_2a0edeb599d24efd977aa8af09512524-1"&gt;&lt;/a&gt;&lt;span class="c1"&gt;// Need to detect which libc we're using if we're on Linux.&lt;/span&gt;
+&lt;a id="rest_code_2a0edeb599d24efd977aa8af09512524-2" name="rest_code_2a0edeb599d24efd977aa8af09512524-2" href="http://blog.povilasb.com/posts/using-libc%2B%2B-for-os-kernel-development/#rest_code_2a0edeb599d24efd977aa8af09512524-2"&gt;&lt;/a&gt;&lt;span class="cp"&gt;#if defined(__linux__)&lt;/span&gt;
+&lt;a id="rest_code_2a0edeb599d24efd977aa8af09512524-3" name="rest_code_2a0edeb599d24efd977aa8af09512524-3" href="http://blog.povilasb.com/posts/using-libc%2B%2B-for-os-kernel-development/#rest_code_2a0edeb599d24efd977aa8af09512524-3"&gt;&lt;/a&gt;&lt;span class="cp"&gt;#include&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="cpf"&gt;&amp;lt;features.h&amp;gt;&lt;/span&gt;
+&lt;a id="rest_code_2a0edeb599d24efd977aa8af09512524-4" name="rest_code_2a0edeb599d24efd977aa8af09512524-4" href="http://blog.povilasb.com/posts/using-libc%2B%2B-for-os-kernel-development/#rest_code_2a0edeb599d24efd977aa8af09512524-4"&gt;&lt;/a&gt;&lt;span class="cp"&gt;#endif &lt;/span&gt;&lt;span class="c1"&gt;// defined(__linux__)&lt;/span&gt;
 &lt;/pre&gt;&lt;/div&gt;
 &lt;p&gt;&lt;cite&gt;__linux__&lt;/cite&gt; is a predefined compiler macro which in this case enables
 &lt;cite&gt;features.h&lt;/cite&gt; include, if you're compiling a Linux program.
@@ -1184,21 +1140,21 @@ system. Thus I want to undefine &lt;cite&gt;__linux__&lt;/cite&gt;, &lt;cite&gt;
 &lt;h3&gt;Undefining macros&lt;/h3&gt;
 &lt;p&gt;I think superior method to solve macro issues is to create a cross
 compiler. E.g. Redox OS has taken this path with it's &lt;a class="reference external" href="https://github.com/redox-os/gcc/commit/37820fd5d9a7c9037a4a1be0816610cbd00ae59d#diff-dbff4af31a2e5a58eeb80832dead0b95R19"&gt;gcc port&lt;/a&gt;:&lt;/p&gt;
-&lt;div class="code"&gt;&lt;pre class="code cpp"&gt;&lt;a id="rest_code_d84a7b536cf146ee98778c05d49ec249-1" name="rest_code_d84a7b536cf146ee98778c05d49ec249-1" href="http://blog.povilasb.com/posts/using-libc%2B%2B-for-os-kernel-development/#rest_code_d84a7b536cf146ee98778c05d49ec249-1"&gt;&lt;/a&gt;&lt;span class="cp"&gt;#define TARGET_OS_CPP_BUILTINS()      \&lt;/span&gt;
-&lt;a id="rest_code_d84a7b536cf146ee98778c05d49ec249-2" name="rest_code_d84a7b536cf146ee98778c05d49ec249-2" href="http://blog.povilasb.com/posts/using-libc%2B%2B-for-os-kernel-development/#rest_code_d84a7b536cf146ee98778c05d49ec249-2"&gt;&lt;/a&gt;&lt;span class="cp"&gt;   do {                                \&lt;/span&gt;
-&lt;a id="rest_code_d84a7b536cf146ee98778c05d49ec249-3" name="rest_code_d84a7b536cf146ee98778c05d49ec249-3" href="http://blog.povilasb.com/posts/using-libc%2B%2B-for-os-kernel-development/#rest_code_d84a7b536cf146ee98778c05d49ec249-3"&gt;&lt;/a&gt;&lt;span class="cp"&gt;     builtin_define ("__redox__");      \&lt;/span&gt;
-&lt;a id="rest_code_d84a7b536cf146ee98778c05d49ec249-4" name="rest_code_d84a7b536cf146ee98778c05d49ec249-4" href="http://blog.povilasb.com/posts/using-libc%2B%2B-for-os-kernel-development/#rest_code_d84a7b536cf146ee98778c05d49ec249-4"&gt;&lt;/a&gt;&lt;span class="cp"&gt;     builtin_define ("__unix__");      \&lt;/span&gt;
-&lt;a id="rest_code_d84a7b536cf146ee98778c05d49ec249-5" name="rest_code_d84a7b536cf146ee98778c05d49ec249-5" href="http://blog.povilasb.com/posts/using-libc%2B%2B-for-os-kernel-development/#rest_code_d84a7b536cf146ee98778c05d49ec249-5"&gt;&lt;/a&gt;&lt;span class="cp"&gt;     builtin_assert ("system=redox");   \&lt;/span&gt;
-&lt;a id="rest_code_d84a7b536cf146ee98778c05d49ec249-6" name="rest_code_d84a7b536cf146ee98778c05d49ec249-6" href="http://blog.povilasb.com/posts/using-libc%2B%2B-for-os-kernel-development/#rest_code_d84a7b536cf146ee98778c05d49ec249-6"&gt;&lt;/a&gt;&lt;span class="cp"&gt;     builtin_assert ("system=unix");   \&lt;/span&gt;
-&lt;a id="rest_code_d84a7b536cf146ee98778c05d49ec249-7" name="rest_code_d84a7b536cf146ee98778c05d49ec249-7" href="http://blog.povilasb.com/posts/using-libc%2B%2B-for-os-kernel-development/#rest_code_d84a7b536cf146ee98778c05d49ec249-7"&gt;&lt;/a&gt;&lt;span class="cp"&gt;     builtin_assert ("system=posix");   \&lt;/span&gt;
-&lt;a id="rest_code_d84a7b536cf146ee98778c05d49ec249-8" name="rest_code_d84a7b536cf146ee98778c05d49ec249-8" href="http://blog.povilasb.com/posts/using-libc%2B%2B-for-os-kernel-development/#rest_code_d84a7b536cf146ee98778c05d49ec249-8"&gt;&lt;/a&gt;&lt;span class="cp"&gt;   } while(0);&lt;/span&gt;
+&lt;div class="code"&gt;&lt;pre class="code cpp"&gt;&lt;a id="rest_code_48639687173a427c94d85f999eb2cc38-1" name="rest_code_48639687173a427c94d85f999eb2cc38-1" href="http://blog.povilasb.com/posts/using-libc%2B%2B-for-os-kernel-development/#rest_code_48639687173a427c94d85f999eb2cc38-1"&gt;&lt;/a&gt;&lt;span class="cp"&gt;#define TARGET_OS_CPP_BUILTINS()      \&lt;/span&gt;
+&lt;a id="rest_code_48639687173a427c94d85f999eb2cc38-2" name="rest_code_48639687173a427c94d85f999eb2cc38-2" href="http://blog.povilasb.com/posts/using-libc%2B%2B-for-os-kernel-development/#rest_code_48639687173a427c94d85f999eb2cc38-2"&gt;&lt;/a&gt;&lt;span class="cp"&gt;   do {                                \&lt;/span&gt;
+&lt;a id="rest_code_48639687173a427c94d85f999eb2cc38-3" name="rest_code_48639687173a427c94d85f999eb2cc38-3" href="http://blog.povilasb.com/posts/using-libc%2B%2B-for-os-kernel-development/#rest_code_48639687173a427c94d85f999eb2cc38-3"&gt;&lt;/a&gt;&lt;span class="cp"&gt;     builtin_define ("__redox__");      \&lt;/span&gt;
+&lt;a id="rest_code_48639687173a427c94d85f999eb2cc38-4" name="rest_code_48639687173a427c94d85f999eb2cc38-4" href="http://blog.povilasb.com/posts/using-libc%2B%2B-for-os-kernel-development/#rest_code_48639687173a427c94d85f999eb2cc38-4"&gt;&lt;/a&gt;&lt;span class="cp"&gt;     builtin_define ("__unix__");      \&lt;/span&gt;
+&lt;a id="rest_code_48639687173a427c94d85f999eb2cc38-5" name="rest_code_48639687173a427c94d85f999eb2cc38-5" href="http://blog.povilasb.com/posts/using-libc%2B%2B-for-os-kernel-development/#rest_code_48639687173a427c94d85f999eb2cc38-5"&gt;&lt;/a&gt;&lt;span class="cp"&gt;     builtin_assert ("system=redox");   \&lt;/span&gt;
+&lt;a id="rest_code_48639687173a427c94d85f999eb2cc38-6" name="rest_code_48639687173a427c94d85f999eb2cc38-6" href="http://blog.povilasb.com/posts/using-libc%2B%2B-for-os-kernel-development/#rest_code_48639687173a427c94d85f999eb2cc38-6"&gt;&lt;/a&gt;&lt;span class="cp"&gt;     builtin_assert ("system=unix");   \&lt;/span&gt;
+&lt;a id="rest_code_48639687173a427c94d85f999eb2cc38-7" name="rest_code_48639687173a427c94d85f999eb2cc38-7" href="http://blog.povilasb.com/posts/using-libc%2B%2B-for-os-kernel-development/#rest_code_48639687173a427c94d85f999eb2cc38-7"&gt;&lt;/a&gt;&lt;span class="cp"&gt;     builtin_assert ("system=posix");   \&lt;/span&gt;
+&lt;a id="rest_code_48639687173a427c94d85f999eb2cc38-8" name="rest_code_48639687173a427c94d85f999eb2cc38-8" href="http://blog.povilasb.com/posts/using-libc%2B%2B-for-os-kernel-development/#rest_code_48639687173a427c94d85f999eb2cc38-8"&gt;&lt;/a&gt;&lt;span class="cp"&gt;   } while(0);&lt;/span&gt;
 &lt;/pre&gt;&lt;/div&gt;
 &lt;p&gt;Unfortunately, cross compiler is too much work for my project.&lt;/p&gt;
 &lt;p&gt;The other way to workaround macro issues is to use &lt;cite&gt;#undef&lt;/cite&gt; directive:&lt;/p&gt;
-&lt;div class="code"&gt;&lt;pre class="code cpp"&gt;&lt;a id="rest_code_5d4e7d448ca942149c5c33c1b1a6b038-1" name="rest_code_5d4e7d448ca942149c5c33c1b1a6b038-1" href="http://blog.povilasb.com/posts/using-libc%2B%2B-for-os-kernel-development/#rest_code_5d4e7d448ca942149c5c33c1b1a6b038-1"&gt;&lt;/a&gt;&lt;span class="cp"&gt;#undef __linux__&lt;/span&gt;
-&lt;a id="rest_code_5d4e7d448ca942149c5c33c1b1a6b038-2" name="rest_code_5d4e7d448ca942149c5c33c1b1a6b038-2" href="http://blog.povilasb.com/posts/using-libc%2B%2B-for-os-kernel-development/#rest_code_5d4e7d448ca942149c5c33c1b1a6b038-2"&gt;&lt;/a&gt;&lt;span class="cp"&gt;#if defined(__linux__)&lt;/span&gt;
-&lt;a id="rest_code_5d4e7d448ca942149c5c33c1b1a6b038-3" name="rest_code_5d4e7d448ca942149c5c33c1b1a6b038-3" href="http://blog.povilasb.com/posts/using-libc%2B%2B-for-os-kernel-development/#rest_code_5d4e7d448ca942149c5c33c1b1a6b038-3"&gt;&lt;/a&gt;&lt;span class="cp"&gt;#include&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="cpf"&gt;&amp;lt;features.h&amp;gt;&lt;/span&gt;&lt;span class="cp"&gt;&lt;/span&gt;
-&lt;a id="rest_code_5d4e7d448ca942149c5c33c1b1a6b038-4" name="rest_code_5d4e7d448ca942149c5c33c1b1a6b038-4" href="http://blog.povilasb.com/posts/using-libc%2B%2B-for-os-kernel-development/#rest_code_5d4e7d448ca942149c5c33c1b1a6b038-4"&gt;&lt;/a&gt;&lt;span class="cp"&gt;#endif &lt;/span&gt;&lt;span class="c1"&gt;// defined(__linux__)&lt;/span&gt;
+&lt;div class="code"&gt;&lt;pre class="code cpp"&gt;&lt;a id="rest_code_273b108bbd5f4343a34988c6eabd239a-1" name="rest_code_273b108bbd5f4343a34988c6eabd239a-1" href="http://blog.povilasb.com/posts/using-libc%2B%2B-for-os-kernel-development/#rest_code_273b108bbd5f4343a34988c6eabd239a-1"&gt;&lt;/a&gt;&lt;span class="cp"&gt;#undef __linux__&lt;/span&gt;
+&lt;a id="rest_code_273b108bbd5f4343a34988c6eabd239a-2" name="rest_code_273b108bbd5f4343a34988c6eabd239a-2" href="http://blog.povilasb.com/posts/using-libc%2B%2B-for-os-kernel-development/#rest_code_273b108bbd5f4343a34988c6eabd239a-2"&gt;&lt;/a&gt;&lt;span class="cp"&gt;#if defined(__linux__)&lt;/span&gt;
+&lt;a id="rest_code_273b108bbd5f4343a34988c6eabd239a-3" name="rest_code_273b108bbd5f4343a34988c6eabd239a-3" href="http://blog.povilasb.com/posts/using-libc%2B%2B-for-os-kernel-development/#rest_code_273b108bbd5f4343a34988c6eabd239a-3"&gt;&lt;/a&gt;&lt;span class="cp"&gt;#include&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="cpf"&gt;&amp;lt;features.h&amp;gt;&lt;/span&gt;
+&lt;a id="rest_code_273b108bbd5f4343a34988c6eabd239a-4" name="rest_code_273b108bbd5f4343a34988c6eabd239a-4" href="http://blog.povilasb.com/posts/using-libc%2B%2B-for-os-kernel-development/#rest_code_273b108bbd5f4343a34988c6eabd239a-4"&gt;&lt;/a&gt;&lt;span class="cp"&gt;#endif &lt;/span&gt;&lt;span class="c1"&gt;// defined(__linux__)&lt;/span&gt;
 &lt;/pre&gt;&lt;/div&gt;
 &lt;p&gt;This was the change I made to &lt;cite&gt;__config&lt;/cite&gt;.&lt;/p&gt;
 &lt;/section&gt;
@@ -1213,4 +1169,175 @@ exceptions.&lt;/p&gt;
 &lt;p&gt;P.S. &lt;a class="reference external" href="https://github.com/electronicarts/EASTL"&gt;https://github.com/electronicarts/EASTL&lt;/a&gt; is STL implementation from
 Electronic Arts. It provides the ability to disable exceptions.
 Unfortunately, in such case no alternative error handling is provided.&lt;/p&gt;
-&lt;/section&gt;</description><category>c++</category><category>libc++</category><category>osdev</category><guid>http://blog.povilasb.com/posts/using-libc%2B%2B-for-os-kernel-development/</guid><pubDate>Tue, 11 Jul 2017 09:38:11 GMT</pubDate></item></channel></rss>
+&lt;/section&gt;</description><category>c++</category><category>libc++</category><category>osdev</category><guid>http://blog.povilasb.com/posts/using-libc%2B%2B-for-os-kernel-development/</guid><pubDate>Tue, 11 Jul 2017 09:38:11 GMT</pubDate></item><item><title>What I have learned from resurrecting my operating system</title><link>http://blog.povilasb.com/posts/what-i-have-learned-from-resurrecting-my-operating-system/</link><dc:creator>Povilas Balciunas</dc:creator><description>&lt;p&gt;Back at school in 2011 when I was still studying software engineering,
+I implemented a &lt;a class="reference external" href="https://github.com/povilasb/simple-os"&gt;simple operating system&lt;/a&gt;
+for i386 architecture.  When I wrote it, I did not have too much experience
+with makefiles, automated tests, builds, etc. Thus the project does not look
+too nice.
+For a long time I was eager to refactor some parts, port to C++, maybe use
+llvm and some of nice C++ features to better organize the code.
+Fortunately, I wish I could use C++11 or above, maybe even implement 64bit
+support and run it on arm architecture :)&lt;/p&gt;
+&lt;p&gt;I just spent a week figuring out how to compile and run the OS.
+And eventually I've learned some new things. Some of it I knew, but forgot,
+some if it was completely new to me :)&lt;/p&gt;
+&lt;section id="qemu"&gt;
+&lt;h2&gt;QEMU&lt;/h2&gt;
+&lt;p&gt;When I was implementing the OS, I used &lt;a class="reference external" href="https://en.wikipedia.org/wiki/Bochs"&gt;bochs&lt;/a&gt; to test it.
+But this time &lt;a class="reference external" href="http://www.qemu.org/"&gt;QEMU&lt;/a&gt; seemed more attractive to me.&lt;/p&gt;
+&lt;p&gt;I can run QEMU with floppy disk image:&lt;/p&gt;
+&lt;pre class="literal-block"&gt;$ qemu-system-i386 -fda sos.img&lt;/pre&gt;
+&lt;p&gt;Alternatively I can tell QEMU to emulate usb disk:&lt;/p&gt;
+&lt;pre class="literal-block"&gt;$ qemu-system-i386 -usb -usbdevice disk:sos.img
+$ qemu-system-i386 -usb -usbdevice host:$vendor_id:$product_id&lt;/pre&gt;
+&lt;p&gt;I've learned that if I press &lt;cite&gt;ctrl+alt+shift+2&lt;/cite&gt; when OS is running inside QEMU,
+it will open console which allows me to control the emulated machine.&lt;/p&gt;
+&lt;p&gt;I can dump physical memory at given address:&lt;/p&gt;
+&lt;pre class="literal-block"&gt;xp /10xb 0x7E00&lt;/pre&gt;
+&lt;ul class="simple"&gt;
+&lt;li&gt;&lt;p&gt;10 - number of items to display&lt;/p&gt;&lt;/li&gt;
+&lt;li&gt;&lt;p&gt;x - print numbers in hex format&lt;/p&gt;&lt;/li&gt;
+&lt;li&gt;&lt;p&gt;b - item size is one byte&lt;/p&gt;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;I can scroll console with &lt;cite&gt;ctrl+page up/down&lt;/cite&gt;.&lt;/p&gt;
+&lt;/section&gt;
+&lt;section id="assembly"&gt;
+&lt;h2&gt;Assembly&lt;/h2&gt;
+&lt;p&gt;My simple OS has a small handcrafter bootloader written in assembly language.
+I use &lt;a class="reference external" href="https://en.wikipedia.org/wiki/Netwide_Assembler"&gt;nasm&lt;/a&gt; to produce
+machine code.&lt;/p&gt;
+&lt;p&gt;I can produce raw binaries with nasm:&lt;/p&gt;
+&lt;pre class="literal-block"&gt;$ nasm -f bin boot.asm -o boot.bin&lt;/pre&gt;
+&lt;p&gt;To disassemble I use &lt;cite&gt;objdump&lt;/cite&gt;:&lt;/p&gt;
+&lt;pre class="literal-block"&gt;$ objdump -D -b binary -m i386 -M intel boot.bin&lt;/pre&gt;
+&lt;p&gt;where:&lt;/p&gt;
+&lt;ul class="simple"&gt;
+&lt;li&gt;&lt;p&gt;&lt;cite&gt;-D&lt;/cite&gt; means disassemble all segments&lt;/p&gt;&lt;/li&gt;
+&lt;li&gt;&lt;p&gt;&lt;cite&gt;-b binary&lt;/cite&gt; specifies file format&lt;/p&gt;&lt;/li&gt;
+&lt;li&gt;&lt;p&gt;&lt;cite&gt;-m i386&lt;/cite&gt; specifies architecture&lt;/p&gt;&lt;/li&gt;
+&lt;li&gt;&lt;p&gt;&lt;cite&gt;-M intel&lt;/cite&gt; specifies assembly language syntax&lt;/p&gt;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;Also, it was new to me that nasm has &lt;a class="reference external" href="https://www.tortall.net/projects/yasm/manual/html/nasm-local-label.html"&gt;local labels&lt;/a&gt;.
+Meaning you can have multiple labels with the same name.
+Local labels must go after regular labels and start with a period:&lt;/p&gt;
+&lt;div class="code"&gt;&lt;pre class="code asm"&gt;&lt;a id="rest_code_68f113fe90d14f61924652521deb4cfd-1" name="rest_code_68f113fe90d14f61924652521deb4cfd-1" href="http://blog.povilasb.com/posts/what-i-have-learned-from-resurrecting-my-operating-system/#rest_code_68f113fe90d14f61924652521deb4cfd-1"&gt;&lt;/a&gt;&lt;span class="nf"&gt;label1&lt;/span&gt;&lt;span class="w"&gt;  &lt;/span&gt;&lt;span class="c1"&gt;; some code&lt;/span&gt;
+&lt;a id="rest_code_68f113fe90d14f61924652521deb4cfd-2" name="rest_code_68f113fe90d14f61924652521deb4cfd-2" href="http://blog.povilasb.com/posts/what-i-have-learned-from-resurrecting-my-operating-system/#rest_code_68f113fe90d14f61924652521deb4cfd-2"&gt;&lt;/a&gt;&lt;span class="na"&gt;.loop&lt;/span&gt;&lt;span class="w"&gt;   &lt;/span&gt;&lt;span class="c1"&gt;; some more code&lt;/span&gt;
+&lt;a id="rest_code_68f113fe90d14f61924652521deb4cfd-3" name="rest_code_68f113fe90d14f61924652521deb4cfd-3" href="http://blog.povilasb.com/posts/what-i-have-learned-from-resurrecting-my-operating-system/#rest_code_68f113fe90d14f61924652521deb4cfd-3"&gt;&lt;/a&gt;&lt;span class="w"&gt;        &lt;/span&gt;&lt;span class="nf"&gt;jne&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="no"&gt;.loop&lt;/span&gt;
+&lt;a id="rest_code_68f113fe90d14f61924652521deb4cfd-4" name="rest_code_68f113fe90d14f61924652521deb4cfd-4" href="http://blog.povilasb.com/posts/what-i-have-learned-from-resurrecting-my-operating-system/#rest_code_68f113fe90d14f61924652521deb4cfd-4"&gt;&lt;/a&gt;&lt;span class="w"&gt;        &lt;/span&gt;&lt;span class="nf"&gt;ret&lt;/span&gt;
+&lt;a id="rest_code_68f113fe90d14f61924652521deb4cfd-5" name="rest_code_68f113fe90d14f61924652521deb4cfd-5" href="http://blog.povilasb.com/posts/what-i-have-learned-from-resurrecting-my-operating-system/#rest_code_68f113fe90d14f61924652521deb4cfd-5"&gt;&lt;/a&gt;&lt;span class="nf"&gt;label2&lt;/span&gt;&lt;span class="w"&gt;  &lt;/span&gt;&lt;span class="c1"&gt;; some code&lt;/span&gt;
+&lt;a id="rest_code_68f113fe90d14f61924652521deb4cfd-6" name="rest_code_68f113fe90d14f61924652521deb4cfd-6" href="http://blog.povilasb.com/posts/what-i-have-learned-from-resurrecting-my-operating-system/#rest_code_68f113fe90d14f61924652521deb4cfd-6"&gt;&lt;/a&gt;&lt;span class="na"&gt;.loop&lt;/span&gt;&lt;span class="w"&gt;   &lt;/span&gt;&lt;span class="c1"&gt;; some more code&lt;/span&gt;
+&lt;a id="rest_code_68f113fe90d14f61924652521deb4cfd-7" name="rest_code_68f113fe90d14f61924652521deb4cfd-7" href="http://blog.povilasb.com/posts/what-i-have-learned-from-resurrecting-my-operating-system/#rest_code_68f113fe90d14f61924652521deb4cfd-7"&gt;&lt;/a&gt;&lt;span class="w"&gt;        &lt;/span&gt;&lt;span class="nf"&gt;jne&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="no"&gt;.loop&lt;/span&gt;
+&lt;a id="rest_code_68f113fe90d14f61924652521deb4cfd-8" name="rest_code_68f113fe90d14f61924652521deb4cfd-8" href="http://blog.povilasb.com/posts/what-i-have-learned-from-resurrecting-my-operating-system/#rest_code_68f113fe90d14f61924652521deb4cfd-8"&gt;&lt;/a&gt;&lt;span class="w"&gt;        &lt;/span&gt;&lt;span class="nf"&gt;ret&lt;/span&gt;
+&lt;/pre&gt;&lt;/div&gt;
+&lt;/section&gt;
+&lt;section id="os-loading"&gt;
+&lt;h2&gt;OS loading&lt;/h2&gt;
+&lt;p&gt;When computer starts, BIOS loads the first sector (512 bytes) of a bootable
+device.
+My bootloader (at least first stage) has to fit into those 512 bytes.
+Then it is able to read some more data: other parts of bootloader or kernel.&lt;/p&gt;
+&lt;p&gt;BIOS provides basic functionality to read some data from floppy or USB disk.
+In real mode BIOS emulates USB as floppy. Thus reading from USB is identical
+to reading from floppy.&lt;/p&gt;
+&lt;p&gt;There are two functions to read data from disk:&lt;/p&gt;
+&lt;ul class="simple"&gt;
+&lt;li&gt;&lt;p&gt;&lt;a class="reference external" href="https://en.wikipedia.org/wiki/INT_13H#INT_13h_AH.3D02h:_Read_Sectors_From_Drive"&gt;int 0x13, ah=0x2&lt;/a&gt;&lt;/p&gt;&lt;/li&gt;
+&lt;li&gt;&lt;p&gt;&lt;a class="reference external" href="https://en.wikipedia.org/wiki/INT_13H#INT_13h_AH.3D42h:_Extended_Read_Sectors_From_Drive"&gt;int 0x13, ah=0x42&lt;/a&gt;&lt;/p&gt;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;The difference is that &lt;cite&gt;ah=0x2&lt;/cite&gt; is older and uses CHS (Cylinder, Head, Sector)
+addressing. Whereas &lt;cite&gt;ah=0x42&lt;/cite&gt; uses linear addressing.
+Personally, I prefer &lt;cite&gt;ah=0x42&lt;/cite&gt;, because it's more intuitive to me.
+And it's use looks more or less like this:&lt;/p&gt;
+&lt;div class="code"&gt;&lt;pre class="code asm"&gt;&lt;a id="rest_code_d4794f0d0433417c94d4f1bfc5c83370-1" name="rest_code_d4794f0d0433417c94d4f1bfc5c83370-1" href="http://blog.povilasb.com/posts/what-i-have-learned-from-resurrecting-my-operating-system/#rest_code_d4794f0d0433417c94d4f1bfc5c83370-1"&gt;&lt;/a&gt;&lt;span class="nf"&gt;boot_disk&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="no"&gt;db&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="mi"&gt;0x80&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="c1"&gt;; disk number&lt;/span&gt;
+&lt;a id="rest_code_d4794f0d0433417c94d4f1bfc5c83370-2" name="rest_code_d4794f0d0433417c94d4f1bfc5c83370-2" href="http://blog.povilasb.com/posts/what-i-have-learned-from-resurrecting-my-operating-system/#rest_code_d4794f0d0433417c94d4f1bfc5c83370-2"&gt;&lt;/a&gt;&lt;span class="nl"&gt;dapack:&lt;/span&gt;
+&lt;a id="rest_code_d4794f0d0433417c94d4f1bfc5c83370-3" name="rest_code_d4794f0d0433417c94d4f1bfc5c83370-3" href="http://blog.povilasb.com/posts/what-i-have-learned-from-resurrecting-my-operating-system/#rest_code_d4794f0d0433417c94d4f1bfc5c83370-3"&gt;&lt;/a&gt;&lt;span class="w"&gt;        &lt;/span&gt;&lt;span class="nf"&gt;db&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="mi"&gt;0x10&lt;/span&gt;
+&lt;a id="rest_code_d4794f0d0433417c94d4f1bfc5c83370-4" name="rest_code_d4794f0d0433417c94d4f1bfc5c83370-4" href="http://blog.povilasb.com/posts/what-i-have-learned-from-resurrecting-my-operating-system/#rest_code_d4794f0d0433417c94d4f1bfc5c83370-4"&gt;&lt;/a&gt;&lt;span class="w"&gt;        &lt;/span&gt;&lt;span class="nf"&gt;db&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="mi"&gt;0&lt;/span&gt;
+&lt;a id="rest_code_d4794f0d0433417c94d4f1bfc5c83370-5" name="rest_code_d4794f0d0433417c94d4f1bfc5c83370-5" href="http://blog.povilasb.com/posts/what-i-have-learned-from-resurrecting-my-operating-system/#rest_code_d4794f0d0433417c94d4f1bfc5c83370-5"&gt;&lt;/a&gt;&lt;span class="nl"&gt;.count:&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nf"&gt;dw&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="mi"&gt;0&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="c1"&gt;; int 13 resets this to # of blocks actually read/written&lt;/span&gt;
+&lt;a id="rest_code_d4794f0d0433417c94d4f1bfc5c83370-6" name="rest_code_d4794f0d0433417c94d4f1bfc5c83370-6" href="http://blog.povilasb.com/posts/what-i-have-learned-from-resurrecting-my-operating-system/#rest_code_d4794f0d0433417c94d4f1bfc5c83370-6"&gt;&lt;/a&gt;&lt;span class="nl"&gt;.buf:&lt;/span&gt;&lt;span class="w"&gt;   &lt;/span&gt;&lt;span class="nf"&gt;dw&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="mi"&gt;0&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="c1"&gt;; memory buffer destination address&lt;/span&gt;
+&lt;a id="rest_code_d4794f0d0433417c94d4f1bfc5c83370-7" name="rest_code_d4794f0d0433417c94d4f1bfc5c83370-7" href="http://blog.povilasb.com/posts/what-i-have-learned-from-resurrecting-my-operating-system/#rest_code_d4794f0d0433417c94d4f1bfc5c83370-7"&gt;&lt;/a&gt;&lt;span class="nl"&gt;.seg:&lt;/span&gt;&lt;span class="w"&gt;   &lt;/span&gt;&lt;span class="nf"&gt;dw&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="mi"&gt;0&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="c1"&gt;; in memory page zero&lt;/span&gt;
+&lt;a id="rest_code_d4794f0d0433417c94d4f1bfc5c83370-8" name="rest_code_d4794f0d0433417c94d4f1bfc5c83370-8" href="http://blog.povilasb.com/posts/what-i-have-learned-from-resurrecting-my-operating-system/#rest_code_d4794f0d0433417c94d4f1bfc5c83370-8"&gt;&lt;/a&gt;&lt;span class="nl"&gt;.addr:&lt;/span&gt;&lt;span class="w"&gt;  &lt;/span&gt;&lt;span class="nf"&gt;dq&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="mi"&gt;1&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="c1"&gt;; skip 1st disk sector which is bootloader, which is loaded by BIOS&lt;/span&gt;
+&lt;a id="rest_code_d4794f0d0433417c94d4f1bfc5c83370-9" name="rest_code_d4794f0d0433417c94d4f1bfc5c83370-9" href="http://blog.povilasb.com/posts/what-i-have-learned-from-resurrecting-my-operating-system/#rest_code_d4794f0d0433417c94d4f1bfc5c83370-9"&gt;&lt;/a&gt;
+&lt;a id="rest_code_d4794f0d0433417c94d4f1bfc5c83370-10" name="rest_code_d4794f0d0433417c94d4f1bfc5c83370-10" href="http://blog.povilasb.com/posts/what-i-have-learned-from-resurrecting-my-operating-system/#rest_code_d4794f0d0433417c94d4f1bfc5c83370-10"&gt;&lt;/a&gt;&lt;span class="nf"&gt;mov&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="no"&gt;ax&lt;/span&gt;&lt;span class="p"&gt;,&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="mi"&gt;127&lt;/span&gt;
+&lt;a id="rest_code_d4794f0d0433417c94d4f1bfc5c83370-11" name="rest_code_d4794f0d0433417c94d4f1bfc5c83370-11" href="http://blog.povilasb.com/posts/what-i-have-learned-from-resurrecting-my-operating-system/#rest_code_d4794f0d0433417c94d4f1bfc5c83370-11"&gt;&lt;/a&gt;&lt;span class="nf"&gt;mov&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="p"&gt;[&lt;/span&gt;&lt;span class="no"&gt;dapack.count&lt;/span&gt;&lt;span class="p"&gt;],&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="no"&gt;ax&lt;/span&gt;
+&lt;a id="rest_code_d4794f0d0433417c94d4f1bfc5c83370-12" name="rest_code_d4794f0d0433417c94d4f1bfc5c83370-12" href="http://blog.povilasb.com/posts/what-i-have-learned-from-resurrecting-my-operating-system/#rest_code_d4794f0d0433417c94d4f1bfc5c83370-12"&gt;&lt;/a&gt;&lt;span class="nf"&gt;mov&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="no"&gt;ax&lt;/span&gt;&lt;span class="p"&gt;,&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="mi"&gt;0x7E00&lt;/span&gt;
+&lt;a id="rest_code_d4794f0d0433417c94d4f1bfc5c83370-13" name="rest_code_d4794f0d0433417c94d4f1bfc5c83370-13" href="http://blog.povilasb.com/posts/what-i-have-learned-from-resurrecting-my-operating-system/#rest_code_d4794f0d0433417c94d4f1bfc5c83370-13"&gt;&lt;/a&gt;&lt;span class="nf"&gt;mov&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="p"&gt;[&lt;/span&gt;&lt;span class="no"&gt;dapack.buf&lt;/span&gt;&lt;span class="p"&gt;],&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="no"&gt;ax&lt;/span&gt;
+&lt;a id="rest_code_d4794f0d0433417c94d4f1bfc5c83370-14" name="rest_code_d4794f0d0433417c94d4f1bfc5c83370-14" href="http://blog.povilasb.com/posts/what-i-have-learned-from-resurrecting-my-operating-system/#rest_code_d4794f0d0433417c94d4f1bfc5c83370-14"&gt;&lt;/a&gt;
+&lt;a id="rest_code_d4794f0d0433417c94d4f1bfc5c83370-15" name="rest_code_d4794f0d0433417c94d4f1bfc5c83370-15" href="http://blog.povilasb.com/posts/what-i-have-learned-from-resurrecting-my-operating-system/#rest_code_d4794f0d0433417c94d4f1bfc5c83370-15"&gt;&lt;/a&gt;&lt;span class="nf"&gt;mov&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="no"&gt;dl&lt;/span&gt;&lt;span class="p"&gt;,&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="p"&gt;[&lt;/span&gt;&lt;span class="no"&gt;boot_disk&lt;/span&gt;&lt;span class="p"&gt;]&lt;/span&gt;
+&lt;a id="rest_code_d4794f0d0433417c94d4f1bfc5c83370-16" name="rest_code_d4794f0d0433417c94d4f1bfc5c83370-16" href="http://blog.povilasb.com/posts/what-i-have-learned-from-resurrecting-my-operating-system/#rest_code_d4794f0d0433417c94d4f1bfc5c83370-16"&gt;&lt;/a&gt;&lt;span class="nf"&gt;mov&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="no"&gt;si&lt;/span&gt;&lt;span class="p"&gt;,&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="no"&gt;dapack&lt;/span&gt;
+&lt;a id="rest_code_d4794f0d0433417c94d4f1bfc5c83370-17" name="rest_code_d4794f0d0433417c94d4f1bfc5c83370-17" href="http://blog.povilasb.com/posts/what-i-have-learned-from-resurrecting-my-operating-system/#rest_code_d4794f0d0433417c94d4f1bfc5c83370-17"&gt;&lt;/a&gt;&lt;span class="nf"&gt;mov&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="no"&gt;ah&lt;/span&gt;&lt;span class="p"&gt;,&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="mi"&gt;0x42&lt;/span&gt;
+&lt;a id="rest_code_d4794f0d0433417c94d4f1bfc5c83370-18" name="rest_code_d4794f0d0433417c94d4f1bfc5c83370-18" href="http://blog.povilasb.com/posts/what-i-have-learned-from-resurrecting-my-operating-system/#rest_code_d4794f0d0433417c94d4f1bfc5c83370-18"&gt;&lt;/a&gt;&lt;span class="nf"&gt;int&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="mi"&gt;0x13&lt;/span&gt;
+&lt;/pre&gt;&lt;/div&gt;
+&lt;/section&gt;
+&lt;section id="memory-paging"&gt;
+&lt;h2&gt;Memory paging&lt;/h2&gt;
+&lt;p&gt;When I was finally able to boot the OS, all I saw was page faults.
+I had completely forgotten how i386 paging works, except that page size
+usually is 4096 bytes :)&lt;/p&gt;
+&lt;section id="mmu"&gt;
+&lt;h3&gt;MMU&lt;/h3&gt;
+&lt;p&gt;In protected mode MMU (Memory Management Unit) translates the virtual address
+the running process is trying to access into physical address. MMU consults
+CR3 register and two tables: page directory and page table:&lt;/p&gt;
+&lt;pre class="literal-block"&gt;                               Page Tables                  Pages
+                             +--------------+           +--------------+
+                             |              |---------&amp;gt; |              |
+                             +--------------+           |              |
+                             |              |-----+     |              |
+                             +--------------+     |     |              |
+                      +----&amp;gt; |              |     |     |              |
+ Page Directory       |      +--------------+     |     +--------------+
++--------------+      |                           |
+|              |------+      +--------------+     |     +--------------+
++--------------+             |              |     +----&amp;gt;|              |
+|              |------+      +--------------+           |              |
++--------------+      |      |              |           |              |
+|              |      |      +--------------+           |              |
++--------------+      +----&amp;gt; |              |           |              |
+                             +--------------+           +--------------+&lt;/pre&gt;
+&lt;p&gt;I had completely forgotten about control registers.
+Basically &lt;a class="reference external" href="https://en.wikipedia.org/wiki/Control_register#CR3"&gt;CR3&lt;/a&gt; is
+a 32bit register that holds the address of page directory.&lt;/p&gt;
+&lt;p&gt;MMU algorithm:&lt;/p&gt;
+&lt;pre class="literal-block"&gt;page_directory_addr = CR3
+page_table_addr = page_directory_addr[virtual_addr[31:22]]
+page_addr = page_table[virtual_addr[21:12]]
+physical_addr = page_addr[virtual_addr[11:0]]&lt;/pre&gt;
+&lt;/section&gt;
+&lt;section id="context-swithing"&gt;
+&lt;h3&gt;Context swithing&lt;/h3&gt;
+&lt;p&gt;When it was pretty much clear how paging works, it was easier to investigate
+page faults.
+After playing around for some time, it was clear that context switching
+was causing the page faults. So I started to refresh my knowledge how pages
+are refreshed for running processes.&lt;/p&gt;
+&lt;p&gt;Kernel holds physical addresses of every page a process owns. Virtual memory
+for every process starts a 0x0. So what task scheduler does, when it switches
+the processes, it alters the &lt;cite&gt;Page Tables&lt;/cite&gt; entries to point to new pages.
+Turns out everything was ok with this procedure.&lt;/p&gt;
+&lt;p&gt;The BUG was that, when new pages were linked, MMU would not start using
+them immediately because of &lt;a class="reference external" href="https://en.wikipedia.org/wiki/Translation_lookaside_buffer"&gt;TLB&lt;/a&gt;.
+I did not know about TLB before, but basically it's a cache of virtual to
+physical address mappings.
+Flushing TLB is pretty easy. I only have to update CR3 register:&lt;/p&gt;
+&lt;div class="code"&gt;&lt;pre class="code c"&gt;&lt;a id="rest_code_21f9c5fe35744780a6f1c90b59372989-1" name="rest_code_21f9c5fe35744780a6f1c90b59372989-1" href="http://blog.povilasb.com/posts/what-i-have-learned-from-resurrecting-my-operating-system/#rest_code_21f9c5fe35744780a6f1c90b59372989-1"&gt;&lt;/a&gt;&lt;span class="kt"&gt;void&lt;/span&gt;
+&lt;a id="rest_code_21f9c5fe35744780a6f1c90b59372989-2" name="rest_code_21f9c5fe35744780a6f1c90b59372989-2" href="http://blog.povilasb.com/posts/what-i-have-learned-from-resurrecting-my-operating-system/#rest_code_21f9c5fe35744780a6f1c90b59372989-2"&gt;&lt;/a&gt;&lt;span class="nf"&gt;set_page_directory&lt;/span&gt;&lt;span class="p"&gt;(&lt;/span&gt;&lt;span class="n"&gt;PageDirectory&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="o"&gt;*&lt;/span&gt;&lt;span class="n"&gt;page_dir&lt;/span&gt;&lt;span class="p"&gt;)&lt;/span&gt;
+&lt;a id="rest_code_21f9c5fe35744780a6f1c90b59372989-3" name="rest_code_21f9c5fe35744780a6f1c90b59372989-3" href="http://blog.povilasb.com/posts/what-i-have-learned-from-resurrecting-my-operating-system/#rest_code_21f9c5fe35744780a6f1c90b59372989-3"&gt;&lt;/a&gt;&lt;span class="p"&gt;{&lt;/span&gt;
+&lt;a id="rest_code_21f9c5fe35744780a6f1c90b59372989-4" name="rest_code_21f9c5fe35744780a6f1c90b59372989-4" href="http://blog.povilasb.com/posts/what-i-have-learned-from-resurrecting-my-operating-system/#rest_code_21f9c5fe35744780a6f1c90b59372989-4"&gt;&lt;/a&gt;&lt;span class="w"&gt;    &lt;/span&gt;&lt;span class="k"&gt;asm&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="k"&gt;volatile&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="p"&gt;(&lt;/span&gt;&lt;span class="s"&gt;"mov %0, %%eax;"&lt;/span&gt;
+&lt;a id="rest_code_21f9c5fe35744780a6f1c90b59372989-5" name="rest_code_21f9c5fe35744780a6f1c90b59372989-5" href="http://blog.povilasb.com/posts/what-i-have-learned-from-resurrecting-my-operating-system/#rest_code_21f9c5fe35744780a6f1c90b59372989-5"&gt;&lt;/a&gt;&lt;span class="w"&gt;        &lt;/span&gt;&lt;span class="s"&gt;"mov %%eax, %%cr3"&lt;/span&gt;
+&lt;a id="rest_code_21f9c5fe35744780a6f1c90b59372989-6" name="rest_code_21f9c5fe35744780a6f1c90b59372989-6" href="http://blog.povilasb.com/posts/what-i-have-learned-from-resurrecting-my-operating-system/#rest_code_21f9c5fe35744780a6f1c90b59372989-6"&gt;&lt;/a&gt;&lt;span class="w"&gt;        &lt;/span&gt;&lt;span class="o"&gt;:&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="o"&gt;:&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="s"&gt;"r"&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="p"&gt;(&lt;/span&gt;&lt;span class="n"&gt;page_dir&lt;/span&gt;&lt;span class="p"&gt;)&lt;/span&gt;
+&lt;a id="rest_code_21f9c5fe35744780a6f1c90b59372989-7" name="rest_code_21f9c5fe35744780a6f1c90b59372989-7" href="http://blog.povilasb.com/posts/what-i-have-learned-from-resurrecting-my-operating-system/#rest_code_21f9c5fe35744780a6f1c90b59372989-7"&gt;&lt;/a&gt;&lt;span class="w"&gt;        &lt;/span&gt;&lt;span class="o"&gt;:&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="s"&gt;"eax"&lt;/span&gt;
+&lt;a id="rest_code_21f9c5fe35744780a6f1c90b59372989-8" name="rest_code_21f9c5fe35744780a6f1c90b59372989-8" href="http://blog.povilasb.com/posts/what-i-have-learned-from-resurrecting-my-operating-system/#rest_code_21f9c5fe35744780a6f1c90b59372989-8"&gt;&lt;/a&gt;&lt;span class="w"&gt;        &lt;/span&gt;&lt;span class="p"&gt;);&lt;/span&gt;
+&lt;a id="rest_code_21f9c5fe35744780a6f1c90b59372989-9" name="rest_code_21f9c5fe35744780a6f1c90b59372989-9" href="http://blog.povilasb.com/posts/what-i-have-learned-from-resurrecting-my-operating-system/#rest_code_21f9c5fe35744780a6f1c90b59372989-9"&gt;&lt;/a&gt;&lt;span class="p"&gt;}&lt;/span&gt;
+&lt;/pre&gt;&lt;/div&gt;
+&lt;p&gt;So, I updated OS task scheduler to update CR3 every time context switch
+happened. And that fixed the page faults.
+After that the OS ran smoothly, just like 6 years ago :)&lt;/p&gt;
+&lt;/section&gt;
+&lt;/section&gt;
+&lt;section id="summary"&gt;
+&lt;h2&gt;Summary&lt;/h2&gt;
+&lt;p&gt;I'm happy I spent 5 days on this. I've learned some QEMU, nasm, objdump
+features, refreshed my knowledge of i386 boot process and memory management.
+And now I have a working environment that empowers me to play with real
+devices, misc CPU instructions, test some OS design ideas, etc.&lt;/p&gt;
+&lt;/section&gt;</description><category>assembly</category><category>c</category><category>osdev</category><category>qemu</category><guid>http://blog.povilasb.com/posts/what-i-have-learned-from-resurrecting-my-operating-system/</guid><pubDate>Wed, 28 Jun 2017 12:30:37 GMT</pubDate></item></channel></rss>

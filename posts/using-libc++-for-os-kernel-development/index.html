@@ -1,17 +1,17 @@
 <!DOCTYPE html>
-<html prefix="
-og: http://ogp.me/ns# article: http://ogp.me/ns/article#
-" lang="en">
+<html \ prefix="
+        og: http://ogp.me/ns# article: http://ogp.me/ns/article#
+    " vocab="http://ogp.me/ns" lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width">
 <title>Using libc++ for OS kernel development | Povilas Blog</title>
 <link href="../../assets/css/all-nocdn.css" rel="stylesheet" type="text/css">
-<meta name="theme-color" content="#5670d4">
+<meta name="theme-color" content="#17548b">
 <meta name="generator" content="Nikola (getnikola.com)">
 <link rel="alternate" type="application/rss+xml" title="RSS" hreflang="en" href="../../rss.xml">
 <link rel="canonical" href="http://blog.povilasb.com/posts/using-libc%2B%2B-for-os-kernel-development/">
-<!--[if lt IE 9]><script src="../../assets/js/html5.js"></script><![endif]--><meta name="author" content="Povilas Balciunas">
+<!--[if lt IE 9]><script src="../../assets/js/html5shiv-printshiv.min.js"></script><![endif]--><meta name="author" content="Povilas Balciunas">
 <link rel="prev" href="../what-i-have-learned-from-resurrecting-my-operating-system/" title="What I have learned from resurrecting my operating system" type="text/html">
 <link rel="next" href="../notes-on-utf-8/" title="Notes on UTF-8" type="text/html">
 <meta property="og:site_name" content="Povilas Blog">
@@ -29,53 +29,23 @@ One always">
 <meta property="article:tag" content="osdev">
 </head>
 <body>
-<a href="#content" class="sr-only sr-only-focusable">Skip to main content</a>
+    <a href="#content" class="sr-only sr-only-focusable">Skip to main content</a>
+    <div id="container">
+        <header id="header"><a class="site-title" href="../../" rel="home">
+Povilas Blog    </a>
 
-<!-- Menubar -->
+    <nav id="menu" aria-label="Main navigation"><ul>
+<li><a href="../../archive.html">Archive</a></li>
+        <li><a href="../../categories/">Tags</a></li>
+        <li><a href="../../rss.xml">RSS feed</a></li>
 
-<nav class="navbar navbar-expand-md static-top mb-4
-navbar-dark
-bg-dark
-"><div class="container">
-<!-- This keeps the margins nice -->
-        <a class="navbar-brand" href="../../">
+            
+            
+            
+        </ul></nav><button id="theme-toggle" type="button" aria-label="Dark theme" aria-pressed="false" hidden>
+        <svg class="moon-icon" viewbox="0 0 24 24" aria-hidden="true"><path d="M20.5 15.1A8.8 8.8 0 0 1 8.9 3.5a9 9 0 1 0 11.6 11.6Z"></path></svg><svg class="sun-icon" viewbox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4m0-14.2-1.4 1.4M6.3 17.7l-1.4 1.4"></path></svg></button>
 
-            <span id="blog-title">Povilas Blog</span>
-        </a>
-        <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#bs-navbar" aria-controls="bs-navbar" aria-expanded="false" aria-label="Toggle navigation">
-            <span class="navbar-toggler-icon"></span>
-        </button>
-
-        <div class="collapse navbar-collapse" id="bs-navbar">
-            <ul class="navbar-nav mr-auto">
-<li class="nav-item">
-<a href="../../archive.html" class="nav-link">Archive</a>
-                </li>
-<li class="nav-item">
-<a href="../../categories/" class="nav-link">Tags</a>
-                </li>
-<li class="nav-item">
-<a href="../../rss.xml" class="nav-link">RSS feed</a>
-
-                
-            </li>
-</ul>
-<ul class="navbar-nav navbar-right">
-<li class="nav-item">
-    <a href="../using-libc%2B%2B-for-os-kernel-development/index.rst" id="sourcelink" class="nav-link">Source</a>
-    </li>
-
-                
-            </ul>
-</div>
-<!-- /.navbar-collapse -->
-    </div>
-<!-- /.container -->
-</nav><!-- End of Menubar --><div class="container" id="content" role="main">
-    <div class="body-content">
-        <!--Body content-->
-        
-<article class="post-text h-entry hentry postpage" itemscope="itemscope" itemtype="http://schema.org/Article"><header><h1 class="p-name entry-title" itemprop="headline name"><a href="../using-libc%2B%2B-for-os-kernel-development/" class="u-url">Using libc++ for OS kernel development</a></h1>
+</header><script src="../../assets/js/theme.js" defer></script><main id="content"><article class="post-text h-entry hentry postpage" itemscope="itemscope" itemtype="http://schema.org/Article"><header><h1 class="p-name entry-title" itemprop="headline name"><a href="../using-libc%2B%2B-for-os-kernel-development/" class="u-url">Using libc++ for OS kernel development</a></h1>
 
         <div class="metadata">
             <p class="byline author vcard p-author h-card"><span class="byline-name fn p-name" itemprop="author">
@@ -85,10 +55,7 @@ bg-dark
             <a href="../using-libc%2B%2B-for-os-kernel-development/" rel="bookmark">
             <time class="published dt-published" datetime="2017-07-11T12:38:11+03:00" itemprop="datePublished" title="2017-07-11 12:38">2017-07-11 12:38</time></a>
             </p>
-                <p class="commentline">    
-
-                    </p>
-<p class="sourceline"><a href="../using-libc%2B%2B-for-os-kernel-development/index.rst" class="sourcelink">Source</a></p>
+                    <p class="sourceline"><a href="../using-libc%2B%2B-for-os-kernel-development/index.rst" class="sourcelink">Source</a></p>
 
         </div>
         
@@ -111,9 +78,9 @@ A quick google search revealed already existing library:
 <p><cite>oktal/result</cite> is a single file header only library. Thus it seemed like it
 would be easy to integrate into my kernel.
 The tricky thing is that it depends on couple of standard libraries:</p>
-<div class="code"><pre class="code cpp"><a id="rest_code_feb7cc8acb1b458db0080650b517011f-1" name="rest_code_feb7cc8acb1b458db0080650b517011f-1" href="../using-libc%2B%2B-for-os-kernel-development/#rest_code_feb7cc8acb1b458db0080650b517011f-1"></a><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;iostream&gt;</span><span class="cp"></span>
-<a id="rest_code_feb7cc8acb1b458db0080650b517011f-2" name="rest_code_feb7cc8acb1b458db0080650b517011f-2" href="../using-libc%2B%2B-for-os-kernel-development/#rest_code_feb7cc8acb1b458db0080650b517011f-2"></a><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;functional&gt;</span><span class="cp"></span>
-<a id="rest_code_feb7cc8acb1b458db0080650b517011f-3" name="rest_code_feb7cc8acb1b458db0080650b517011f-3" href="../using-libc%2B%2B-for-os-kernel-development/#rest_code_feb7cc8acb1b458db0080650b517011f-3"></a><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;type_traits&gt;</span><span class="cp"></span>
+<div class="code"><pre class="code cpp"><a id="rest_code_1391d5ed25584756a4f672875cd5dcb4-1" name="rest_code_1391d5ed25584756a4f672875cd5dcb4-1" href="../using-libc%2B%2B-for-os-kernel-development/#rest_code_1391d5ed25584756a4f672875cd5dcb4-1"></a><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;iostream&gt;</span>
+<a id="rest_code_1391d5ed25584756a4f672875cd5dcb4-2" name="rest_code_1391d5ed25584756a4f672875cd5dcb4-2" href="../using-libc%2B%2B-for-os-kernel-development/#rest_code_1391d5ed25584756a4f672875cd5dcb4-2"></a><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;functional&gt;</span>
+<a id="rest_code_1391d5ed25584756a4f672875cd5dcb4-3" name="rest_code_1391d5ed25584756a4f672875cd5dcb4-3" href="../using-libc%2B%2B-for-os-kernel-development/#rest_code_1391d5ed25584756a4f672875cd5dcb4-3"></a><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;type_traits&gt;</span>
 </pre></div>
 <p>So I thought why not porting the necessary libraries from libc++.</p>
 <section id="libc"><h2>libc++</h2>
@@ -146,10 +113,10 @@ in my kernel environment.
 From this point it seemed just too much work to continue.</p>
 </section><section id="system-predefined-macros"><h2>System predefined macros</h2>
 <p><cite>__config</cite> in libc++ has such code:</p>
-<div class="code"><pre class="code cpp"><a id="rest_code_b9414b8dc50f4027a78e62c6f63e609d-1" name="rest_code_b9414b8dc50f4027a78e62c6f63e609d-1" href="../using-libc%2B%2B-for-os-kernel-development/#rest_code_b9414b8dc50f4027a78e62c6f63e609d-1"></a><span class="c1">// Need to detect which libc we're using if we're on Linux.</span>
-<a id="rest_code_b9414b8dc50f4027a78e62c6f63e609d-2" name="rest_code_b9414b8dc50f4027a78e62c6f63e609d-2" href="../using-libc%2B%2B-for-os-kernel-development/#rest_code_b9414b8dc50f4027a78e62c6f63e609d-2"></a><span class="cp">#if defined(__linux__)</span>
-<a id="rest_code_b9414b8dc50f4027a78e62c6f63e609d-3" name="rest_code_b9414b8dc50f4027a78e62c6f63e609d-3" href="../using-libc%2B%2B-for-os-kernel-development/#rest_code_b9414b8dc50f4027a78e62c6f63e609d-3"></a><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;features.h&gt;</span><span class="cp"></span>
-<a id="rest_code_b9414b8dc50f4027a78e62c6f63e609d-4" name="rest_code_b9414b8dc50f4027a78e62c6f63e609d-4" href="../using-libc%2B%2B-for-os-kernel-development/#rest_code_b9414b8dc50f4027a78e62c6f63e609d-4"></a><span class="cp">#endif </span><span class="c1">// defined(__linux__)</span>
+<div class="code"><pre class="code cpp"><a id="rest_code_2a0edeb599d24efd977aa8af09512524-1" name="rest_code_2a0edeb599d24efd977aa8af09512524-1" href="../using-libc%2B%2B-for-os-kernel-development/#rest_code_2a0edeb599d24efd977aa8af09512524-1"></a><span class="c1">// Need to detect which libc we're using if we're on Linux.</span>
+<a id="rest_code_2a0edeb599d24efd977aa8af09512524-2" name="rest_code_2a0edeb599d24efd977aa8af09512524-2" href="../using-libc%2B%2B-for-os-kernel-development/#rest_code_2a0edeb599d24efd977aa8af09512524-2"></a><span class="cp">#if defined(__linux__)</span>
+<a id="rest_code_2a0edeb599d24efd977aa8af09512524-3" name="rest_code_2a0edeb599d24efd977aa8af09512524-3" href="../using-libc%2B%2B-for-os-kernel-development/#rest_code_2a0edeb599d24efd977aa8af09512524-3"></a><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;features.h&gt;</span>
+<a id="rest_code_2a0edeb599d24efd977aa8af09512524-4" name="rest_code_2a0edeb599d24efd977aa8af09512524-4" href="../using-libc%2B%2B-for-os-kernel-development/#rest_code_2a0edeb599d24efd977aa8af09512524-4"></a><span class="cp">#endif </span><span class="c1">// defined(__linux__)</span>
 </pre></div>
 <p><cite>__linux__</cite> is a predefined compiler macro which in this case enables
 <cite>features.h</cite> include, if you're compiling a Linux program.
@@ -172,21 +139,21 @@ system. Thus I want to undefine <cite>__linux__</cite>, <cite>__linux</cite>, et
 <section id="undefining-macros"><h3>Undefining macros</h3>
 <p>I think superior method to solve macro issues is to create a cross
 compiler. E.g. Redox OS has taken this path with it's <a class="reference external" href="https://github.com/redox-os/gcc/commit/37820fd5d9a7c9037a4a1be0816610cbd00ae59d#diff-dbff4af31a2e5a58eeb80832dead0b95R19">gcc port</a>:</p>
-<div class="code"><pre class="code cpp"><a id="rest_code_d84a7b536cf146ee98778c05d49ec249-1" name="rest_code_d84a7b536cf146ee98778c05d49ec249-1" href="../using-libc%2B%2B-for-os-kernel-development/#rest_code_d84a7b536cf146ee98778c05d49ec249-1"></a><span class="cp">#define TARGET_OS_CPP_BUILTINS()      \</span>
-<a id="rest_code_d84a7b536cf146ee98778c05d49ec249-2" name="rest_code_d84a7b536cf146ee98778c05d49ec249-2" href="../using-libc%2B%2B-for-os-kernel-development/#rest_code_d84a7b536cf146ee98778c05d49ec249-2"></a><span class="cp">   do {                                \</span>
-<a id="rest_code_d84a7b536cf146ee98778c05d49ec249-3" name="rest_code_d84a7b536cf146ee98778c05d49ec249-3" href="../using-libc%2B%2B-for-os-kernel-development/#rest_code_d84a7b536cf146ee98778c05d49ec249-3"></a><span class="cp">     builtin_define ("__redox__");      \</span>
-<a id="rest_code_d84a7b536cf146ee98778c05d49ec249-4" name="rest_code_d84a7b536cf146ee98778c05d49ec249-4" href="../using-libc%2B%2B-for-os-kernel-development/#rest_code_d84a7b536cf146ee98778c05d49ec249-4"></a><span class="cp">     builtin_define ("__unix__");      \</span>
-<a id="rest_code_d84a7b536cf146ee98778c05d49ec249-5" name="rest_code_d84a7b536cf146ee98778c05d49ec249-5" href="../using-libc%2B%2B-for-os-kernel-development/#rest_code_d84a7b536cf146ee98778c05d49ec249-5"></a><span class="cp">     builtin_assert ("system=redox");   \</span>
-<a id="rest_code_d84a7b536cf146ee98778c05d49ec249-6" name="rest_code_d84a7b536cf146ee98778c05d49ec249-6" href="../using-libc%2B%2B-for-os-kernel-development/#rest_code_d84a7b536cf146ee98778c05d49ec249-6"></a><span class="cp">     builtin_assert ("system=unix");   \</span>
-<a id="rest_code_d84a7b536cf146ee98778c05d49ec249-7" name="rest_code_d84a7b536cf146ee98778c05d49ec249-7" href="../using-libc%2B%2B-for-os-kernel-development/#rest_code_d84a7b536cf146ee98778c05d49ec249-7"></a><span class="cp">     builtin_assert ("system=posix");   \</span>
-<a id="rest_code_d84a7b536cf146ee98778c05d49ec249-8" name="rest_code_d84a7b536cf146ee98778c05d49ec249-8" href="../using-libc%2B%2B-for-os-kernel-development/#rest_code_d84a7b536cf146ee98778c05d49ec249-8"></a><span class="cp">   } while(0);</span>
+<div class="code"><pre class="code cpp"><a id="rest_code_48639687173a427c94d85f999eb2cc38-1" name="rest_code_48639687173a427c94d85f999eb2cc38-1" href="../using-libc%2B%2B-for-os-kernel-development/#rest_code_48639687173a427c94d85f999eb2cc38-1"></a><span class="cp">#define TARGET_OS_CPP_BUILTINS()      \</span>
+<a id="rest_code_48639687173a427c94d85f999eb2cc38-2" name="rest_code_48639687173a427c94d85f999eb2cc38-2" href="../using-libc%2B%2B-for-os-kernel-development/#rest_code_48639687173a427c94d85f999eb2cc38-2"></a><span class="cp">   do {                                \</span>
+<a id="rest_code_48639687173a427c94d85f999eb2cc38-3" name="rest_code_48639687173a427c94d85f999eb2cc38-3" href="../using-libc%2B%2B-for-os-kernel-development/#rest_code_48639687173a427c94d85f999eb2cc38-3"></a><span class="cp">     builtin_define ("__redox__");      \</span>
+<a id="rest_code_48639687173a427c94d85f999eb2cc38-4" name="rest_code_48639687173a427c94d85f999eb2cc38-4" href="../using-libc%2B%2B-for-os-kernel-development/#rest_code_48639687173a427c94d85f999eb2cc38-4"></a><span class="cp">     builtin_define ("__unix__");      \</span>
+<a id="rest_code_48639687173a427c94d85f999eb2cc38-5" name="rest_code_48639687173a427c94d85f999eb2cc38-5" href="../using-libc%2B%2B-for-os-kernel-development/#rest_code_48639687173a427c94d85f999eb2cc38-5"></a><span class="cp">     builtin_assert ("system=redox");   \</span>
+<a id="rest_code_48639687173a427c94d85f999eb2cc38-6" name="rest_code_48639687173a427c94d85f999eb2cc38-6" href="../using-libc%2B%2B-for-os-kernel-development/#rest_code_48639687173a427c94d85f999eb2cc38-6"></a><span class="cp">     builtin_assert ("system=unix");   \</span>
+<a id="rest_code_48639687173a427c94d85f999eb2cc38-7" name="rest_code_48639687173a427c94d85f999eb2cc38-7" href="../using-libc%2B%2B-for-os-kernel-development/#rest_code_48639687173a427c94d85f999eb2cc38-7"></a><span class="cp">     builtin_assert ("system=posix");   \</span>
+<a id="rest_code_48639687173a427c94d85f999eb2cc38-8" name="rest_code_48639687173a427c94d85f999eb2cc38-8" href="../using-libc%2B%2B-for-os-kernel-development/#rest_code_48639687173a427c94d85f999eb2cc38-8"></a><span class="cp">   } while(0);</span>
 </pre></div>
 <p>Unfortunately, cross compiler is too much work for my project.</p>
 <p>The other way to workaround macro issues is to use <cite>#undef</cite> directive:</p>
-<div class="code"><pre class="code cpp"><a id="rest_code_5d4e7d448ca942149c5c33c1b1a6b038-1" name="rest_code_5d4e7d448ca942149c5c33c1b1a6b038-1" href="../using-libc%2B%2B-for-os-kernel-development/#rest_code_5d4e7d448ca942149c5c33c1b1a6b038-1"></a><span class="cp">#undef __linux__</span>
-<a id="rest_code_5d4e7d448ca942149c5c33c1b1a6b038-2" name="rest_code_5d4e7d448ca942149c5c33c1b1a6b038-2" href="../using-libc%2B%2B-for-os-kernel-development/#rest_code_5d4e7d448ca942149c5c33c1b1a6b038-2"></a><span class="cp">#if defined(__linux__)</span>
-<a id="rest_code_5d4e7d448ca942149c5c33c1b1a6b038-3" name="rest_code_5d4e7d448ca942149c5c33c1b1a6b038-3" href="../using-libc%2B%2B-for-os-kernel-development/#rest_code_5d4e7d448ca942149c5c33c1b1a6b038-3"></a><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;features.h&gt;</span><span class="cp"></span>
-<a id="rest_code_5d4e7d448ca942149c5c33c1b1a6b038-4" name="rest_code_5d4e7d448ca942149c5c33c1b1a6b038-4" href="../using-libc%2B%2B-for-os-kernel-development/#rest_code_5d4e7d448ca942149c5c33c1b1a6b038-4"></a><span class="cp">#endif </span><span class="c1">// defined(__linux__)</span>
+<div class="code"><pre class="code cpp"><a id="rest_code_273b108bbd5f4343a34988c6eabd239a-1" name="rest_code_273b108bbd5f4343a34988c6eabd239a-1" href="../using-libc%2B%2B-for-os-kernel-development/#rest_code_273b108bbd5f4343a34988c6eabd239a-1"></a><span class="cp">#undef __linux__</span>
+<a id="rest_code_273b108bbd5f4343a34988c6eabd239a-2" name="rest_code_273b108bbd5f4343a34988c6eabd239a-2" href="../using-libc%2B%2B-for-os-kernel-development/#rest_code_273b108bbd5f4343a34988c6eabd239a-2"></a><span class="cp">#if defined(__linux__)</span>
+<a id="rest_code_273b108bbd5f4343a34988c6eabd239a-3" name="rest_code_273b108bbd5f4343a34988c6eabd239a-3" href="../using-libc%2B%2B-for-os-kernel-development/#rest_code_273b108bbd5f4343a34988c6eabd239a-3"></a><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;features.h&gt;</span>
+<a id="rest_code_273b108bbd5f4343a34988c6eabd239a-4" name="rest_code_273b108bbd5f4343a34988c6eabd239a-4" href="../using-libc%2B%2B-for-os-kernel-development/#rest_code_273b108bbd5f4343a34988c6eabd239a-4"></a><span class="cp">#endif </span><span class="c1">// defined(__linux__)</span>
 </pre></div>
 <p>This was the change I made to <cite>__config</cite>.</p>
 </section></section><section id="conclusions"><h2>Conclusions</h2>
@@ -212,18 +179,12 @@ Unfortunately, in such case no alternative error handling is provided.</p>
             <li class="next">
                 <a href="../notes-on-utf-8/" rel="next" title="Notes on UTF-8">Next post</a>
             </li>
-        </ul></nav></aside><section class="comments hidden-print"><h2>Comments</h2>
-            
-
-        </section></article><!--End of body content--><footer id="footer">
-            Contents © 2022         <a href="mailto:balciunas90@gmail.com">Povilas Balciunas</a> - Powered by         <a href="https://getnikola.com" rel="nofollow">Nikola</a>         
+        </ul></nav></aside></article></main><footer id="footer"><p>Contents © 2027         <a href="mailto:balciunas90@gmail.com">Povilas Balciunas</a> - Powered by         <a href="https://getnikola.com" rel="nofollow">Nikola</a>         </p>
             
         </footer>
 </div>
-</div>
-
-        <script src="../../assets/js/all-nocdn.js"></script><script>
-    baguetteBox.run('div#content', {
+                <script src="../../assets/js/all-nocdn.js"></script><script>
+    baguetteBox.run('main#content', {
         ignoreClass: 'islink',
         captions: function(element){var i=element.getElementsByTagName('img')[0];return i===undefined?'':i.alt;}});
     </script>

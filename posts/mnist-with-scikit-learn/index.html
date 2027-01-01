@@ -1,17 +1,17 @@
 <!DOCTYPE html>
-<html prefix="
-og: http://ogp.me/ns# article: http://ogp.me/ns/article#
-" lang="en">
+<html \ prefix="
+        og: http://ogp.me/ns# article: http://ogp.me/ns/article#
+    " vocab="http://ogp.me/ns" lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width">
 <title>MNIST with scikit-learn | Povilas Blog</title>
 <link href="../../assets/css/all-nocdn.css" rel="stylesheet" type="text/css">
-<meta name="theme-color" content="#5670d4">
+<meta name="theme-color" content="#17548b">
 <meta name="generator" content="Nikola (getnikola.com)">
 <link rel="alternate" type="application/rss+xml" title="RSS" hreflang="en" href="../../rss.xml">
 <link rel="canonical" href="http://blog.povilasb.com/posts/mnist-with-scikit-learn/">
-<!--[if lt IE 9]><script src="../../assets/js/html5.js"></script><![endif]--><meta name="author" content="Povilas Balciunas">
+<!--[if lt IE 9]><script src="../../assets/js/html5shiv-printshiv.min.js"></script><![endif]--><meta name="author" content="Povilas Balciunas">
 <link rel="prev" href="../opportunistic-tls-with-python-asyncio/" title="Opportunistic TLS with python asyncio" type="text/html">
 <link rel="next" href="../python-asyncio-vs-nginx-performance/" title="Python asyncio vs nginx performance" type="text/html">
 <meta property="og:site_name" content="Povilas Blog">
@@ -30,53 +30,23 @@ from sklearn.metrics impor">
 <meta property="article:tag" content="scikit-learn">
 </head>
 <body>
-<a href="#content" class="sr-only sr-only-focusable">Skip to main content</a>
+    <a href="#content" class="sr-only sr-only-focusable">Skip to main content</a>
+    <div id="container">
+        <header id="header"><a class="site-title" href="../../" rel="home">
+Povilas Blog    </a>
 
-<!-- Menubar -->
+    <nav id="menu" aria-label="Main navigation"><ul>
+<li><a href="../../archive.html">Archive</a></li>
+        <li><a href="../../categories/">Tags</a></li>
+        <li><a href="../../rss.xml">RSS feed</a></li>
 
-<nav class="navbar navbar-expand-md static-top mb-4
-navbar-dark
-bg-dark
-"><div class="container">
-<!-- This keeps the margins nice -->
-        <a class="navbar-brand" href="../../">
+            
+            
+            
+        </ul></nav><button id="theme-toggle" type="button" aria-label="Dark theme" aria-pressed="false" hidden>
+        <svg class="moon-icon" viewbox="0 0 24 24" aria-hidden="true"><path d="M20.5 15.1A8.8 8.8 0 0 1 8.9 3.5a9 9 0 1 0 11.6 11.6Z"></path></svg><svg class="sun-icon" viewbox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4m0-14.2-1.4 1.4M6.3 17.7l-1.4 1.4"></path></svg></button>
 
-            <span id="blog-title">Povilas Blog</span>
-        </a>
-        <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#bs-navbar" aria-controls="bs-navbar" aria-expanded="false" aria-label="Toggle navigation">
-            <span class="navbar-toggler-icon"></span>
-        </button>
-
-        <div class="collapse navbar-collapse" id="bs-navbar">
-            <ul class="navbar-nav mr-auto">
-<li class="nav-item">
-<a href="../../archive.html" class="nav-link">Archive</a>
-                </li>
-<li class="nav-item">
-<a href="../../categories/" class="nav-link">Tags</a>
-                </li>
-<li class="nav-item">
-<a href="../../rss.xml" class="nav-link">RSS feed</a>
-
-                
-            </li>
-</ul>
-<ul class="navbar-nav navbar-right">
-<li class="nav-item">
-    <a href="index.rst" id="sourcelink" class="nav-link">Source</a>
-    </li>
-
-                
-            </ul>
-</div>
-<!-- /.navbar-collapse -->
-    </div>
-<!-- /.container -->
-</nav><!-- End of Menubar --><div class="container" id="content" role="main">
-    <div class="body-content">
-        <!--Body content-->
-        
-<article class="post-text h-entry hentry postpage" itemscope="itemscope" itemtype="http://schema.org/Article"><header><h1 class="p-name entry-title" itemprop="headline name"><a href="." class="u-url">MNIST with scikit-learn</a></h1>
+</header><script src="../../assets/js/theme.js" defer></script><main id="content"><article class="post-text h-entry hentry postpage" itemscope="itemscope" itemtype="http://schema.org/Article"><header><h1 class="p-name entry-title" itemprop="headline name"><a href="." class="u-url">MNIST with scikit-learn</a></h1>
 
         <div class="metadata">
             <p class="byline author vcard p-author h-card"><span class="byline-name fn p-name" itemprop="author">
@@ -86,29 +56,26 @@ bg-dark
             <a href="." rel="bookmark">
             <time class="published dt-published" datetime="2017-02-20T21:19:15+02:00" itemprop="datePublished" title="2017-02-20 21:19">2017-02-20 21:19</time></a>
             </p>
-                <p class="commentline">    
-
-                    </p>
-<p class="sourceline"><a href="index.rst" class="sourcelink">Source</a></p>
+                    <p class="sourceline"><a href="index.rst" class="sourcelink">Source</a></p>
 
         </div>
         
     </header><div class="e-content entry-content" itemprop="articleBody text">
     <p>Solving <a class="reference external" href="http://yann.lecun.com/exdb/mnist/">MNIST</a> with <a class="reference external" href="http://scikit-learn.org/">scikit-learn</a> is easy.</p>
-<div class="code"><pre class="code python"><a id="rest_code_e91578da48aa4a23b03ca33a4c2b430a-1" name="rest_code_e91578da48aa4a23b03ca33a4c2b430a-1" href="#rest_code_e91578da48aa4a23b03ca33a4c2b430a-1"></a><span class="kn">from</span> <span class="nn">sklearn</span> <span class="kn">import</span> <span class="n">datasets</span>
-<a id="rest_code_e91578da48aa4a23b03ca33a4c2b430a-2" name="rest_code_e91578da48aa4a23b03ca33a4c2b430a-2" href="#rest_code_e91578da48aa4a23b03ca33a4c2b430a-2"></a><span class="kn">from</span> <span class="nn">sklearn.neighbors</span> <span class="kn">import</span> <span class="n">KNeighborsClassifier</span>
-<a id="rest_code_e91578da48aa4a23b03ca33a4c2b430a-3" name="rest_code_e91578da48aa4a23b03ca33a4c2b430a-3" href="#rest_code_e91578da48aa4a23b03ca33a4c2b430a-3"></a><span class="kn">from</span> <span class="nn">sklearn.model_selection</span> <span class="kn">import</span> <span class="n">train_test_split</span>
-<a id="rest_code_e91578da48aa4a23b03ca33a4c2b430a-4" name="rest_code_e91578da48aa4a23b03ca33a4c2b430a-4" href="#rest_code_e91578da48aa4a23b03ca33a4c2b430a-4"></a><span class="kn">from</span> <span class="nn">sklearn.metrics</span> <span class="kn">import</span> <span class="n">accuracy_score</span>
-<a id="rest_code_e91578da48aa4a23b03ca33a4c2b430a-5" name="rest_code_e91578da48aa4a23b03ca33a4c2b430a-5" href="#rest_code_e91578da48aa4a23b03ca33a4c2b430a-5"></a>
-<a id="rest_code_e91578da48aa4a23b03ca33a4c2b430a-6" name="rest_code_e91578da48aa4a23b03ca33a4c2b430a-6" href="#rest_code_e91578da48aa4a23b03ca33a4c2b430a-6"></a><span class="n">mnist</span> <span class="o">=</span> <span class="n">datasets</span><span class="o">.</span><span class="n">fetch_mldata</span><span class="p">(</span><span class="s1">'MNIST original'</span><span class="p">,</span> <span class="n">data_home</span><span class="o">=</span><span class="s1">'data'</span><span class="p">)</span>
-<a id="rest_code_e91578da48aa4a23b03ca33a4c2b430a-7" name="rest_code_e91578da48aa4a23b03ca33a4c2b430a-7" href="#rest_code_e91578da48aa4a23b03ca33a4c2b430a-7"></a><span class="n">train_data</span><span class="p">,</span> <span class="n">test_data</span><span class="p">,</span> <span class="n">train_labels</span><span class="p">,</span> <span class="n">test_labels</span> <span class="o">=</span> <span class="n">train_test_split</span><span class="p">(</span>
-<a id="rest_code_e91578da48aa4a23b03ca33a4c2b430a-8" name="rest_code_e91578da48aa4a23b03ca33a4c2b430a-8" href="#rest_code_e91578da48aa4a23b03ca33a4c2b430a-8"></a>    <span class="n">mnist</span><span class="o">.</span><span class="n">data</span><span class="p">,</span> <span class="n">mnist</span><span class="o">.</span><span class="n">target</span><span class="p">)</span>
-<a id="rest_code_e91578da48aa4a23b03ca33a4c2b430a-9" name="rest_code_e91578da48aa4a23b03ca33a4c2b430a-9" href="#rest_code_e91578da48aa4a23b03ca33a4c2b430a-9"></a>
-<a id="rest_code_e91578da48aa4a23b03ca33a4c2b430a-10" name="rest_code_e91578da48aa4a23b03ca33a4c2b430a-10" href="#rest_code_e91578da48aa4a23b03ca33a4c2b430a-10"></a><span class="n">clf</span> <span class="o">=</span> <span class="n">KNeighborsClassifier</span><span class="p">()</span>
-<a id="rest_code_e91578da48aa4a23b03ca33a4c2b430a-11" name="rest_code_e91578da48aa4a23b03ca33a4c2b430a-11" href="#rest_code_e91578da48aa4a23b03ca33a4c2b430a-11"></a><span class="n">clf</span><span class="o">.</span><span class="n">fit</span><span class="p">(</span><span class="n">train_data</span><span class="p">,</span> <span class="n">train_labels</span><span class="p">)</span>
-<a id="rest_code_e91578da48aa4a23b03ca33a4c2b430a-12" name="rest_code_e91578da48aa4a23b03ca33a4c2b430a-12" href="#rest_code_e91578da48aa4a23b03ca33a4c2b430a-12"></a>
-<a id="rest_code_e91578da48aa4a23b03ca33a4c2b430a-13" name="rest_code_e91578da48aa4a23b03ca33a4c2b430a-13" href="#rest_code_e91578da48aa4a23b03ca33a4c2b430a-13"></a><span class="n">predicted_labels</span> <span class="o">=</span> <span class="n">clf</span><span class="o">.</span><span class="n">predict</span><span class="p">(</span><span class="n">test_data</span><span class="p">)</span>
-<a id="rest_code_e91578da48aa4a23b03ca33a4c2b430a-14" name="rest_code_e91578da48aa4a23b03ca33a4c2b430a-14" href="#rest_code_e91578da48aa4a23b03ca33a4c2b430a-14"></a><span class="nb">print</span><span class="p">(</span><span class="s1">'Prediction accuracy:'</span><span class="p">,</span> <span class="n">accuracy_score</span><span class="p">(</span><span class="n">test_labels</span><span class="p">,</span> <span class="n">predicted_labels</span><span class="p">))</span>
+<div class="code"><pre class="code python"><a id="rest_code_3cca3450b69a41b689454363488b4cdc-1" name="rest_code_3cca3450b69a41b689454363488b4cdc-1" href="#rest_code_3cca3450b69a41b689454363488b4cdc-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">sklearn</span><span class="w"> </span><span class="kn">import</span> <span class="n">datasets</span>
+<a id="rest_code_3cca3450b69a41b689454363488b4cdc-2" name="rest_code_3cca3450b69a41b689454363488b4cdc-2" href="#rest_code_3cca3450b69a41b689454363488b4cdc-2"></a><span class="kn">from</span><span class="w"> </span><span class="nn">sklearn.neighbors</span><span class="w"> </span><span class="kn">import</span> <span class="n">KNeighborsClassifier</span>
+<a id="rest_code_3cca3450b69a41b689454363488b4cdc-3" name="rest_code_3cca3450b69a41b689454363488b4cdc-3" href="#rest_code_3cca3450b69a41b689454363488b4cdc-3"></a><span class="kn">from</span><span class="w"> </span><span class="nn">sklearn.model_selection</span><span class="w"> </span><span class="kn">import</span> <span class="n">train_test_split</span>
+<a id="rest_code_3cca3450b69a41b689454363488b4cdc-4" name="rest_code_3cca3450b69a41b689454363488b4cdc-4" href="#rest_code_3cca3450b69a41b689454363488b4cdc-4"></a><span class="kn">from</span><span class="w"> </span><span class="nn">sklearn.metrics</span><span class="w"> </span><span class="kn">import</span> <span class="n">accuracy_score</span>
+<a id="rest_code_3cca3450b69a41b689454363488b4cdc-5" name="rest_code_3cca3450b69a41b689454363488b4cdc-5" href="#rest_code_3cca3450b69a41b689454363488b4cdc-5"></a>
+<a id="rest_code_3cca3450b69a41b689454363488b4cdc-6" name="rest_code_3cca3450b69a41b689454363488b4cdc-6" href="#rest_code_3cca3450b69a41b689454363488b4cdc-6"></a><span class="n">mnist</span> <span class="o">=</span> <span class="n">datasets</span><span class="o">.</span><span class="n">fetch_mldata</span><span class="p">(</span><span class="s1">'MNIST original'</span><span class="p">,</span> <span class="n">data_home</span><span class="o">=</span><span class="s1">'data'</span><span class="p">)</span>
+<a id="rest_code_3cca3450b69a41b689454363488b4cdc-7" name="rest_code_3cca3450b69a41b689454363488b4cdc-7" href="#rest_code_3cca3450b69a41b689454363488b4cdc-7"></a><span class="n">train_data</span><span class="p">,</span> <span class="n">test_data</span><span class="p">,</span> <span class="n">train_labels</span><span class="p">,</span> <span class="n">test_labels</span> <span class="o">=</span> <span class="n">train_test_split</span><span class="p">(</span>
+<a id="rest_code_3cca3450b69a41b689454363488b4cdc-8" name="rest_code_3cca3450b69a41b689454363488b4cdc-8" href="#rest_code_3cca3450b69a41b689454363488b4cdc-8"></a>    <span class="n">mnist</span><span class="o">.</span><span class="n">data</span><span class="p">,</span> <span class="n">mnist</span><span class="o">.</span><span class="n">target</span><span class="p">)</span>
+<a id="rest_code_3cca3450b69a41b689454363488b4cdc-9" name="rest_code_3cca3450b69a41b689454363488b4cdc-9" href="#rest_code_3cca3450b69a41b689454363488b4cdc-9"></a>
+<a id="rest_code_3cca3450b69a41b689454363488b4cdc-10" name="rest_code_3cca3450b69a41b689454363488b4cdc-10" href="#rest_code_3cca3450b69a41b689454363488b4cdc-10"></a><span class="n">clf</span> <span class="o">=</span> <span class="n">KNeighborsClassifier</span><span class="p">()</span>
+<a id="rest_code_3cca3450b69a41b689454363488b4cdc-11" name="rest_code_3cca3450b69a41b689454363488b4cdc-11" href="#rest_code_3cca3450b69a41b689454363488b4cdc-11"></a><span class="n">clf</span><span class="o">.</span><span class="n">fit</span><span class="p">(</span><span class="n">train_data</span><span class="p">,</span> <span class="n">train_labels</span><span class="p">)</span>
+<a id="rest_code_3cca3450b69a41b689454363488b4cdc-12" name="rest_code_3cca3450b69a41b689454363488b4cdc-12" href="#rest_code_3cca3450b69a41b689454363488b4cdc-12"></a>
+<a id="rest_code_3cca3450b69a41b689454363488b4cdc-13" name="rest_code_3cca3450b69a41b689454363488b4cdc-13" href="#rest_code_3cca3450b69a41b689454363488b4cdc-13"></a><span class="n">predicted_labels</span> <span class="o">=</span> <span class="n">clf</span><span class="o">.</span><span class="n">predict</span><span class="p">(</span><span class="n">test_data</span><span class="p">)</span>
+<a id="rest_code_3cca3450b69a41b689454363488b4cdc-14" name="rest_code_3cca3450b69a41b689454363488b4cdc-14" href="#rest_code_3cca3450b69a41b689454363488b4cdc-14"></a><span class="nb">print</span><span class="p">(</span><span class="s1">'Prediction accuracy:'</span><span class="p">,</span> <span class="n">accuracy_score</span><span class="p">(</span><span class="n">test_labels</span><span class="p">,</span> <span class="n">predicted_labels</span><span class="p">))</span>
 </pre></div>
 <p>I get 97% accuracy which is great for such a simple implementation.</p>
 <p>With <cite>train_test_split()</cite> I split the data into training and testing segments.
@@ -117,16 +84,16 @@ could be used too (<a class="reference external" href="http://brianfarris.me/sta
 <section id="reusability"><h2>Reusability</h2>
 <p><cite>clf.fit()</cite> takes some time to train the classifier.
 But we can store the trained classifier on disk and reuse it multiple times:</p>
-<div class="code"><pre class="code python"><a id="rest_code_34497f195d3f480aa2bafd0b138735b6-1" name="rest_code_34497f195d3f480aa2bafd0b138735b6-1" href="#rest_code_34497f195d3f480aa2bafd0b138735b6-1"></a><span class="kn">from</span> <span class="nn">sklearn.externals</span> <span class="kn">import</span> <span class="n">joblib</span>
-<a id="rest_code_34497f195d3f480aa2bafd0b138735b6-2" name="rest_code_34497f195d3f480aa2bafd0b138735b6-2" href="#rest_code_34497f195d3f480aa2bafd0b138735b6-2"></a>
-<a id="rest_code_34497f195d3f480aa2bafd0b138735b6-3" name="rest_code_34497f195d3f480aa2bafd0b138735b6-3" href="#rest_code_34497f195d3f480aa2bafd0b138735b6-3"></a><span class="n">clf</span> <span class="o">=</span> <span class="n">KNeighborsClassifier</span><span class="p">()</span>
-<a id="rest_code_34497f195d3f480aa2bafd0b138735b6-4" name="rest_code_34497f195d3f480aa2bafd0b138735b6-4" href="#rest_code_34497f195d3f480aa2bafd0b138735b6-4"></a><span class="n">clf</span><span class="o">.</span><span class="n">fit</span><span class="p">(</span><span class="n">train_data</span><span class="p">,</span> <span class="n">train_labels</span><span class="p">)</span>
-<a id="rest_code_34497f195d3f480aa2bafd0b138735b6-5" name="rest_code_34497f195d3f480aa2bafd0b138735b6-5" href="#rest_code_34497f195d3f480aa2bafd0b138735b6-5"></a><span class="n">joblib</span><span class="o">.</span><span class="n">dump</span><span class="p">(</span><span class="n">clf</span><span class="p">,</span> <span class="s1">'classifier_model.pkl'</span><span class="p">)</span>
-<a id="rest_code_34497f195d3f480aa2bafd0b138735b6-6" name="rest_code_34497f195d3f480aa2bafd0b138735b6-6" href="#rest_code_34497f195d3f480aa2bafd0b138735b6-6"></a>
-<a id="rest_code_34497f195d3f480aa2bafd0b138735b6-7" name="rest_code_34497f195d3f480aa2bafd0b138735b6-7" href="#rest_code_34497f195d3f480aa2bafd0b138735b6-7"></a><span class="c1"># ...</span>
-<a id="rest_code_34497f195d3f480aa2bafd0b138735b6-8" name="rest_code_34497f195d3f480aa2bafd0b138735b6-8" href="#rest_code_34497f195d3f480aa2bafd0b138735b6-8"></a>
-<a id="rest_code_34497f195d3f480aa2bafd0b138735b6-9" name="rest_code_34497f195d3f480aa2bafd0b138735b6-9" href="#rest_code_34497f195d3f480aa2bafd0b138735b6-9"></a><span class="n">clf</span> <span class="o">=</span> <span class="n">joblib</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="s1">'classifier_model.pkl'</span><span class="p">)</span>
-<a id="rest_code_34497f195d3f480aa2bafd0b138735b6-10" name="rest_code_34497f195d3f480aa2bafd0b138735b6-10" href="#rest_code_34497f195d3f480aa2bafd0b138735b6-10"></a><span class="n">predicted_labels</span> <span class="o">=</span> <span class="n">clf</span><span class="o">.</span><span class="n">predict</span><span class="p">(</span><span class="n">test_data</span><span class="p">)</span>
+<div class="code"><pre class="code python"><a id="rest_code_a6690a32c4684e4e97787ba86f9f3a5b-1" name="rest_code_a6690a32c4684e4e97787ba86f9f3a5b-1" href="#rest_code_a6690a32c4684e4e97787ba86f9f3a5b-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">sklearn.externals</span><span class="w"> </span><span class="kn">import</span> <span class="n">joblib</span>
+<a id="rest_code_a6690a32c4684e4e97787ba86f9f3a5b-2" name="rest_code_a6690a32c4684e4e97787ba86f9f3a5b-2" href="#rest_code_a6690a32c4684e4e97787ba86f9f3a5b-2"></a>
+<a id="rest_code_a6690a32c4684e4e97787ba86f9f3a5b-3" name="rest_code_a6690a32c4684e4e97787ba86f9f3a5b-3" href="#rest_code_a6690a32c4684e4e97787ba86f9f3a5b-3"></a><span class="n">clf</span> <span class="o">=</span> <span class="n">KNeighborsClassifier</span><span class="p">()</span>
+<a id="rest_code_a6690a32c4684e4e97787ba86f9f3a5b-4" name="rest_code_a6690a32c4684e4e97787ba86f9f3a5b-4" href="#rest_code_a6690a32c4684e4e97787ba86f9f3a5b-4"></a><span class="n">clf</span><span class="o">.</span><span class="n">fit</span><span class="p">(</span><span class="n">train_data</span><span class="p">,</span> <span class="n">train_labels</span><span class="p">)</span>
+<a id="rest_code_a6690a32c4684e4e97787ba86f9f3a5b-5" name="rest_code_a6690a32c4684e4e97787ba86f9f3a5b-5" href="#rest_code_a6690a32c4684e4e97787ba86f9f3a5b-5"></a><span class="n">joblib</span><span class="o">.</span><span class="n">dump</span><span class="p">(</span><span class="n">clf</span><span class="p">,</span> <span class="s1">'classifier_model.pkl'</span><span class="p">)</span>
+<a id="rest_code_a6690a32c4684e4e97787ba86f9f3a5b-6" name="rest_code_a6690a32c4684e4e97787ba86f9f3a5b-6" href="#rest_code_a6690a32c4684e4e97787ba86f9f3a5b-6"></a>
+<a id="rest_code_a6690a32c4684e4e97787ba86f9f3a5b-7" name="rest_code_a6690a32c4684e4e97787ba86f9f3a5b-7" href="#rest_code_a6690a32c4684e4e97787ba86f9f3a5b-7"></a><span class="c1"># ...</span>
+<a id="rest_code_a6690a32c4684e4e97787ba86f9f3a5b-8" name="rest_code_a6690a32c4684e4e97787ba86f9f3a5b-8" href="#rest_code_a6690a32c4684e4e97787ba86f9f3a5b-8"></a>
+<a id="rest_code_a6690a32c4684e4e97787ba86f9f3a5b-9" name="rest_code_a6690a32c4684e4e97787ba86f9f3a5b-9" href="#rest_code_a6690a32c4684e4e97787ba86f9f3a5b-9"></a><span class="n">clf</span> <span class="o">=</span> <span class="n">joblib</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="s1">'classifier_model.pkl'</span><span class="p">)</span>
+<a id="rest_code_a6690a32c4684e4e97787ba86f9f3a5b-10" name="rest_code_a6690a32c4684e4e97787ba86f9f3a5b-10" href="#rest_code_a6690a32c4684e4e97787ba86f9f3a5b-10"></a><span class="n">predicted_labels</span> <span class="o">=</span> <span class="n">clf</span><span class="o">.</span><span class="n">predict</span><span class="p">(</span><span class="n">test_data</span><span class="p">)</span>
 </pre></div>
 <p>The serialized classifier takes up to 520 MB on disk.</p>
 </section>
@@ -144,18 +111,12 @@ But we can store the trained classifier on disk and reuse it multiple times:</p>
             <li class="next">
                 <a href="../python-asyncio-vs-nginx-performance/" rel="next" title="Python asyncio vs nginx performance">Next post</a>
             </li>
-        </ul></nav></aside><section class="comments hidden-print"><h2>Comments</h2>
-            
-
-        </section></article><!--End of body content--><footer id="footer">
-            Contents © 2022         <a href="mailto:balciunas90@gmail.com">Povilas Balciunas</a> - Powered by         <a href="https://getnikola.com" rel="nofollow">Nikola</a>         
+        </ul></nav></aside></article></main><footer id="footer"><p>Contents © 2027         <a href="mailto:balciunas90@gmail.com">Povilas Balciunas</a> - Powered by         <a href="https://getnikola.com" rel="nofollow">Nikola</a>         </p>
             
         </footer>
 </div>
-</div>
-
-        <script src="../../assets/js/all-nocdn.js"></script><script>
-    baguetteBox.run('div#content', {
+                <script src="../../assets/js/all-nocdn.js"></script><script>
+    baguetteBox.run('main#content', {
         ignoreClass: 'islink',
         captions: function(element){var i=element.getElementsByTagName('img')[0];return i===undefined?'':i.alt;}});
     </script>

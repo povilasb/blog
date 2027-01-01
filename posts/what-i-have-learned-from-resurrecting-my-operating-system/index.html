@@ -1,17 +1,17 @@
 <!DOCTYPE html>
-<html prefix="
-og: http://ogp.me/ns# article: http://ogp.me/ns/article#
-" lang="en">
+<html \ prefix="
+        og: http://ogp.me/ns# article: http://ogp.me/ns/article#
+    " vocab="http://ogp.me/ns" lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width">
 <title>What I have learned from resurrecting my operating system | Povilas Blog</title>
 <link href="../../assets/css/all-nocdn.css" rel="stylesheet" type="text/css">
-<meta name="theme-color" content="#5670d4">
+<meta name="theme-color" content="#17548b">
 <meta name="generator" content="Nikola (getnikola.com)">
 <link rel="alternate" type="application/rss+xml" title="RSS" hreflang="en" href="../../rss.xml">
 <link rel="canonical" href="http://blog.povilasb.com/posts/what-i-have-learned-from-resurrecting-my-operating-system/">
-<!--[if lt IE 9]><script src="../../assets/js/html5.js"></script><![endif]--><meta name="author" content="Povilas Balciunas">
+<!--[if lt IE 9]><script src="../../assets/js/html5shiv-printshiv.min.js"></script><![endif]--><meta name="author" content="Povilas Balciunas">
 <link rel="prev" href="../compiling-programs-for-redoxos/" title="Compiling programs for RedoxOS" type="text/html">
 <link rel="next" href="../using-libc%2B%2B-for-os-kernel-development/" title="Using libc++ for OS kernel development" type="text/html">
 <meta property="og:site_name" content="Povilas Blog">
@@ -29,53 +29,23 @@ with makefile">
 <meta property="article:tag" content="qemu">
 </head>
 <body>
-<a href="#content" class="sr-only sr-only-focusable">Skip to main content</a>
+    <a href="#content" class="sr-only sr-only-focusable">Skip to main content</a>
+    <div id="container">
+        <header id="header"><a class="site-title" href="../../" rel="home">
+Povilas Blog    </a>
 
-<!-- Menubar -->
+    <nav id="menu" aria-label="Main navigation"><ul>
+<li><a href="../../archive.html">Archive</a></li>
+        <li><a href="../../categories/">Tags</a></li>
+        <li><a href="../../rss.xml">RSS feed</a></li>
 
-<nav class="navbar navbar-expand-md static-top mb-4
-navbar-dark
-bg-dark
-"><div class="container">
-<!-- This keeps the margins nice -->
-        <a class="navbar-brand" href="../../">
+            
+            
+            
+        </ul></nav><button id="theme-toggle" type="button" aria-label="Dark theme" aria-pressed="false" hidden>
+        <svg class="moon-icon" viewbox="0 0 24 24" aria-hidden="true"><path d="M20.5 15.1A8.8 8.8 0 0 1 8.9 3.5a9 9 0 1 0 11.6 11.6Z"></path></svg><svg class="sun-icon" viewbox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4m0-14.2-1.4 1.4M6.3 17.7l-1.4 1.4"></path></svg></button>
 
-            <span id="blog-title">Povilas Blog</span>
-        </a>
-        <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#bs-navbar" aria-controls="bs-navbar" aria-expanded="false" aria-label="Toggle navigation">
-            <span class="navbar-toggler-icon"></span>
-        </button>
-
-        <div class="collapse navbar-collapse" id="bs-navbar">
-            <ul class="navbar-nav mr-auto">
-<li class="nav-item">
-<a href="../../archive.html" class="nav-link">Archive</a>
-                </li>
-<li class="nav-item">
-<a href="../../categories/" class="nav-link">Tags</a>
-                </li>
-<li class="nav-item">
-<a href="../../rss.xml" class="nav-link">RSS feed</a>
-
-                
-            </li>
-</ul>
-<ul class="navbar-nav navbar-right">
-<li class="nav-item">
-    <a href="index.rst" id="sourcelink" class="nav-link">Source</a>
-    </li>
-
-                
-            </ul>
-</div>
-<!-- /.navbar-collapse -->
-    </div>
-<!-- /.container -->
-</nav><!-- End of Menubar --><div class="container" id="content" role="main">
-    <div class="body-content">
-        <!--Body content-->
-        
-<article class="post-text h-entry hentry postpage" itemscope="itemscope" itemtype="http://schema.org/Article"><header><h1 class="p-name entry-title" itemprop="headline name"><a href="." class="u-url">What I have learned from resurrecting my operating system</a></h1>
+</header><script src="../../assets/js/theme.js" defer></script><main id="content"><article class="post-text h-entry hentry postpage" itemscope="itemscope" itemtype="http://schema.org/Article"><header><h1 class="p-name entry-title" itemprop="headline name"><a href="." class="u-url">What I have learned from resurrecting my operating system</a></h1>
 
         <div class="metadata">
             <p class="byline author vcard p-author h-card"><span class="byline-name fn p-name" itemprop="author">
@@ -85,10 +55,7 @@ bg-dark
             <a href="." rel="bookmark">
             <time class="published dt-published" datetime="2017-06-28T15:30:37+03:00" itemprop="datePublished" title="2017-06-28 15:30">2017-06-28 15:30</time></a>
             </p>
-                <p class="commentline">    
-
-                    </p>
-<p class="sourceline"><a href="index.rst" class="sourcelink">Source</a></p>
+                    <p class="sourceline"><a href="index.rst" class="sourcelink">Source</a></p>
 
         </div>
         
@@ -141,14 +108,14 @@ machine code.</p>
 <p>Also, it was new to me that nasm has <a class="reference external" href="https://www.tortall.net/projects/yasm/manual/html/nasm-local-label.html">local labels</a>.
 Meaning you can have multiple labels with the same name.
 Local labels must go after regular labels and start with a period:</p>
-<div class="code"><pre class="code asm"><a id="rest_code_914ecf071d5f4779b198b834c35b978a-1" name="rest_code_914ecf071d5f4779b198b834c35b978a-1" href="#rest_code_914ecf071d5f4779b198b834c35b978a-1"></a><span class="nf">label1</span><span class="w">  </span><span class="c1">; some code</span>
-<a id="rest_code_914ecf071d5f4779b198b834c35b978a-2" name="rest_code_914ecf071d5f4779b198b834c35b978a-2" href="#rest_code_914ecf071d5f4779b198b834c35b978a-2"></a><span class="na">.loop</span><span class="w">   </span><span class="c1">; some more code</span>
-<a id="rest_code_914ecf071d5f4779b198b834c35b978a-3" name="rest_code_914ecf071d5f4779b198b834c35b978a-3" href="#rest_code_914ecf071d5f4779b198b834c35b978a-3"></a><span class="w">        </span><span class="nf">jne</span><span class="w"> </span><span class="no">.loop</span><span class="w"></span>
-<a id="rest_code_914ecf071d5f4779b198b834c35b978a-4" name="rest_code_914ecf071d5f4779b198b834c35b978a-4" href="#rest_code_914ecf071d5f4779b198b834c35b978a-4"></a><span class="w">        </span><span class="nf">ret</span><span class="w"></span>
-<a id="rest_code_914ecf071d5f4779b198b834c35b978a-5" name="rest_code_914ecf071d5f4779b198b834c35b978a-5" href="#rest_code_914ecf071d5f4779b198b834c35b978a-5"></a><span class="nf">label2</span><span class="w">  </span><span class="c1">; some code</span>
-<a id="rest_code_914ecf071d5f4779b198b834c35b978a-6" name="rest_code_914ecf071d5f4779b198b834c35b978a-6" href="#rest_code_914ecf071d5f4779b198b834c35b978a-6"></a><span class="na">.loop</span><span class="w">   </span><span class="c1">; some more code</span>
-<a id="rest_code_914ecf071d5f4779b198b834c35b978a-7" name="rest_code_914ecf071d5f4779b198b834c35b978a-7" href="#rest_code_914ecf071d5f4779b198b834c35b978a-7"></a><span class="w">        </span><span class="nf">jne</span><span class="w"> </span><span class="no">.loop</span><span class="w"></span>
-<a id="rest_code_914ecf071d5f4779b198b834c35b978a-8" name="rest_code_914ecf071d5f4779b198b834c35b978a-8" href="#rest_code_914ecf071d5f4779b198b834c35b978a-8"></a><span class="w">        </span><span class="nf">ret</span><span class="w"></span>
+<div class="code"><pre class="code asm"><a id="rest_code_68f113fe90d14f61924652521deb4cfd-1" name="rest_code_68f113fe90d14f61924652521deb4cfd-1" href="#rest_code_68f113fe90d14f61924652521deb4cfd-1"></a><span class="nf">label1</span><span class="w">  </span><span class="c1">; some code</span>
+<a id="rest_code_68f113fe90d14f61924652521deb4cfd-2" name="rest_code_68f113fe90d14f61924652521deb4cfd-2" href="#rest_code_68f113fe90d14f61924652521deb4cfd-2"></a><span class="na">.loop</span><span class="w">   </span><span class="c1">; some more code</span>
+<a id="rest_code_68f113fe90d14f61924652521deb4cfd-3" name="rest_code_68f113fe90d14f61924652521deb4cfd-3" href="#rest_code_68f113fe90d14f61924652521deb4cfd-3"></a><span class="w">        </span><span class="nf">jne</span><span class="w"> </span><span class="no">.loop</span>
+<a id="rest_code_68f113fe90d14f61924652521deb4cfd-4" name="rest_code_68f113fe90d14f61924652521deb4cfd-4" href="#rest_code_68f113fe90d14f61924652521deb4cfd-4"></a><span class="w">        </span><span class="nf">ret</span>
+<a id="rest_code_68f113fe90d14f61924652521deb4cfd-5" name="rest_code_68f113fe90d14f61924652521deb4cfd-5" href="#rest_code_68f113fe90d14f61924652521deb4cfd-5"></a><span class="nf">label2</span><span class="w">  </span><span class="c1">; some code</span>
+<a id="rest_code_68f113fe90d14f61924652521deb4cfd-6" name="rest_code_68f113fe90d14f61924652521deb4cfd-6" href="#rest_code_68f113fe90d14f61924652521deb4cfd-6"></a><span class="na">.loop</span><span class="w">   </span><span class="c1">; some more code</span>
+<a id="rest_code_68f113fe90d14f61924652521deb4cfd-7" name="rest_code_68f113fe90d14f61924652521deb4cfd-7" href="#rest_code_68f113fe90d14f61924652521deb4cfd-7"></a><span class="w">        </span><span class="nf">jne</span><span class="w"> </span><span class="no">.loop</span>
+<a id="rest_code_68f113fe90d14f61924652521deb4cfd-8" name="rest_code_68f113fe90d14f61924652521deb4cfd-8" href="#rest_code_68f113fe90d14f61924652521deb4cfd-8"></a><span class="w">        </span><span class="nf">ret</span>
 </pre></div>
 </section><section id="os-loading"><h2>OS loading</h2>
 <p>When computer starts, BIOS loads the first sector (512 bytes) of a bootable
@@ -167,24 +134,24 @@ to reading from floppy.</p>
 addressing. Whereas <cite>ah=0x42</cite> uses linear addressing.
 Personally, I prefer <cite>ah=0x42</cite>, because it's more intuitive to me.
 And it's use looks more or less like this:</p>
-<div class="code"><pre class="code asm"><a id="rest_code_261e87cd926d4d9f950b5b42badf396c-1" name="rest_code_261e87cd926d4d9f950b5b42badf396c-1" href="#rest_code_261e87cd926d4d9f950b5b42badf396c-1"></a><span class="nf">boot_disk</span><span class="w"> </span><span class="no">db</span><span class="w"> </span><span class="mi">0x80</span><span class="w"> </span><span class="c1">; disk number</span>
-<a id="rest_code_261e87cd926d4d9f950b5b42badf396c-2" name="rest_code_261e87cd926d4d9f950b5b42badf396c-2" href="#rest_code_261e87cd926d4d9f950b5b42badf396c-2"></a><span class="nl">dapack:</span><span class="w"></span>
-<a id="rest_code_261e87cd926d4d9f950b5b42badf396c-3" name="rest_code_261e87cd926d4d9f950b5b42badf396c-3" href="#rest_code_261e87cd926d4d9f950b5b42badf396c-3"></a><span class="w">        </span><span class="nf">db</span><span class="w"> </span><span class="mi">0x10</span><span class="w"></span>
-<a id="rest_code_261e87cd926d4d9f950b5b42badf396c-4" name="rest_code_261e87cd926d4d9f950b5b42badf396c-4" href="#rest_code_261e87cd926d4d9f950b5b42badf396c-4"></a><span class="w">        </span><span class="nf">db</span><span class="w"> </span><span class="mi">0</span><span class="w"></span>
-<a id="rest_code_261e87cd926d4d9f950b5b42badf396c-5" name="rest_code_261e87cd926d4d9f950b5b42badf396c-5" href="#rest_code_261e87cd926d4d9f950b5b42badf396c-5"></a><span class="nl">.count:</span><span class="w"> </span><span class="nf">dw</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="c1">; int 13 resets this to # of blocks actually read/written</span>
-<a id="rest_code_261e87cd926d4d9f950b5b42badf396c-6" name="rest_code_261e87cd926d4d9f950b5b42badf396c-6" href="#rest_code_261e87cd926d4d9f950b5b42badf396c-6"></a><span class="nl">.buf:</span><span class="w">   </span><span class="nf">dw</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="c1">; memory buffer destination address</span>
-<a id="rest_code_261e87cd926d4d9f950b5b42badf396c-7" name="rest_code_261e87cd926d4d9f950b5b42badf396c-7" href="#rest_code_261e87cd926d4d9f950b5b42badf396c-7"></a><span class="nl">.seg:</span><span class="w">   </span><span class="nf">dw</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="c1">; in memory page zero</span>
-<a id="rest_code_261e87cd926d4d9f950b5b42badf396c-8" name="rest_code_261e87cd926d4d9f950b5b42badf396c-8" href="#rest_code_261e87cd926d4d9f950b5b42badf396c-8"></a><span class="nl">.addr:</span><span class="w">  </span><span class="nf">dq</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="c1">; skip 1st disk sector which is bootloader, which is loaded by BIOS</span>
-<a id="rest_code_261e87cd926d4d9f950b5b42badf396c-9" name="rest_code_261e87cd926d4d9f950b5b42badf396c-9" href="#rest_code_261e87cd926d4d9f950b5b42badf396c-9"></a>
-<a id="rest_code_261e87cd926d4d9f950b5b42badf396c-10" name="rest_code_261e87cd926d4d9f950b5b42badf396c-10" href="#rest_code_261e87cd926d4d9f950b5b42badf396c-10"></a><span class="nf">mov</span><span class="w"> </span><span class="no">ax</span><span class="p">,</span><span class="w"> </span><span class="mi">127</span><span class="w"></span>
-<a id="rest_code_261e87cd926d4d9f950b5b42badf396c-11" name="rest_code_261e87cd926d4d9f950b5b42badf396c-11" href="#rest_code_261e87cd926d4d9f950b5b42badf396c-11"></a><span class="nf">mov</span><span class="w"> </span><span class="p">[</span><span class="no">dapack.count</span><span class="p">],</span><span class="w"> </span><span class="no">ax</span><span class="w"></span>
-<a id="rest_code_261e87cd926d4d9f950b5b42badf396c-12" name="rest_code_261e87cd926d4d9f950b5b42badf396c-12" href="#rest_code_261e87cd926d4d9f950b5b42badf396c-12"></a><span class="nf">mov</span><span class="w"> </span><span class="no">ax</span><span class="p">,</span><span class="w"> </span><span class="mi">0x7E00</span><span class="w"></span>
-<a id="rest_code_261e87cd926d4d9f950b5b42badf396c-13" name="rest_code_261e87cd926d4d9f950b5b42badf396c-13" href="#rest_code_261e87cd926d4d9f950b5b42badf396c-13"></a><span class="nf">mov</span><span class="w"> </span><span class="p">[</span><span class="no">dapack.buf</span><span class="p">],</span><span class="w"> </span><span class="no">ax</span><span class="w"></span>
-<a id="rest_code_261e87cd926d4d9f950b5b42badf396c-14" name="rest_code_261e87cd926d4d9f950b5b42badf396c-14" href="#rest_code_261e87cd926d4d9f950b5b42badf396c-14"></a>
-<a id="rest_code_261e87cd926d4d9f950b5b42badf396c-15" name="rest_code_261e87cd926d4d9f950b5b42badf396c-15" href="#rest_code_261e87cd926d4d9f950b5b42badf396c-15"></a><span class="nf">mov</span><span class="w"> </span><span class="no">dl</span><span class="p">,</span><span class="w"> </span><span class="p">[</span><span class="no">boot_disk</span><span class="p">]</span><span class="w"></span>
-<a id="rest_code_261e87cd926d4d9f950b5b42badf396c-16" name="rest_code_261e87cd926d4d9f950b5b42badf396c-16" href="#rest_code_261e87cd926d4d9f950b5b42badf396c-16"></a><span class="nf">mov</span><span class="w"> </span><span class="no">si</span><span class="p">,</span><span class="w"> </span><span class="no">dapack</span><span class="w"></span>
-<a id="rest_code_261e87cd926d4d9f950b5b42badf396c-17" name="rest_code_261e87cd926d4d9f950b5b42badf396c-17" href="#rest_code_261e87cd926d4d9f950b5b42badf396c-17"></a><span class="nf">mov</span><span class="w"> </span><span class="no">ah</span><span class="p">,</span><span class="w"> </span><span class="mi">0x42</span><span class="w"></span>
-<a id="rest_code_261e87cd926d4d9f950b5b42badf396c-18" name="rest_code_261e87cd926d4d9f950b5b42badf396c-18" href="#rest_code_261e87cd926d4d9f950b5b42badf396c-18"></a><span class="nf">int</span><span class="w"> </span><span class="mi">0x13</span><span class="w"></span>
+<div class="code"><pre class="code asm"><a id="rest_code_d4794f0d0433417c94d4f1bfc5c83370-1" name="rest_code_d4794f0d0433417c94d4f1bfc5c83370-1" href="#rest_code_d4794f0d0433417c94d4f1bfc5c83370-1"></a><span class="nf">boot_disk</span><span class="w"> </span><span class="no">db</span><span class="w"> </span><span class="mi">0x80</span><span class="w"> </span><span class="c1">; disk number</span>
+<a id="rest_code_d4794f0d0433417c94d4f1bfc5c83370-2" name="rest_code_d4794f0d0433417c94d4f1bfc5c83370-2" href="#rest_code_d4794f0d0433417c94d4f1bfc5c83370-2"></a><span class="nl">dapack:</span>
+<a id="rest_code_d4794f0d0433417c94d4f1bfc5c83370-3" name="rest_code_d4794f0d0433417c94d4f1bfc5c83370-3" href="#rest_code_d4794f0d0433417c94d4f1bfc5c83370-3"></a><span class="w">        </span><span class="nf">db</span><span class="w"> </span><span class="mi">0x10</span>
+<a id="rest_code_d4794f0d0433417c94d4f1bfc5c83370-4" name="rest_code_d4794f0d0433417c94d4f1bfc5c83370-4" href="#rest_code_d4794f0d0433417c94d4f1bfc5c83370-4"></a><span class="w">        </span><span class="nf">db</span><span class="w"> </span><span class="mi">0</span>
+<a id="rest_code_d4794f0d0433417c94d4f1bfc5c83370-5" name="rest_code_d4794f0d0433417c94d4f1bfc5c83370-5" href="#rest_code_d4794f0d0433417c94d4f1bfc5c83370-5"></a><span class="nl">.count:</span><span class="w"> </span><span class="nf">dw</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="c1">; int 13 resets this to # of blocks actually read/written</span>
+<a id="rest_code_d4794f0d0433417c94d4f1bfc5c83370-6" name="rest_code_d4794f0d0433417c94d4f1bfc5c83370-6" href="#rest_code_d4794f0d0433417c94d4f1bfc5c83370-6"></a><span class="nl">.buf:</span><span class="w">   </span><span class="nf">dw</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="c1">; memory buffer destination address</span>
+<a id="rest_code_d4794f0d0433417c94d4f1bfc5c83370-7" name="rest_code_d4794f0d0433417c94d4f1bfc5c83370-7" href="#rest_code_d4794f0d0433417c94d4f1bfc5c83370-7"></a><span class="nl">.seg:</span><span class="w">   </span><span class="nf">dw</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="c1">; in memory page zero</span>
+<a id="rest_code_d4794f0d0433417c94d4f1bfc5c83370-8" name="rest_code_d4794f0d0433417c94d4f1bfc5c83370-8" href="#rest_code_d4794f0d0433417c94d4f1bfc5c83370-8"></a><span class="nl">.addr:</span><span class="w">  </span><span class="nf">dq</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="c1">; skip 1st disk sector which is bootloader, which is loaded by BIOS</span>
+<a id="rest_code_d4794f0d0433417c94d4f1bfc5c83370-9" name="rest_code_d4794f0d0433417c94d4f1bfc5c83370-9" href="#rest_code_d4794f0d0433417c94d4f1bfc5c83370-9"></a>
+<a id="rest_code_d4794f0d0433417c94d4f1bfc5c83370-10" name="rest_code_d4794f0d0433417c94d4f1bfc5c83370-10" href="#rest_code_d4794f0d0433417c94d4f1bfc5c83370-10"></a><span class="nf">mov</span><span class="w"> </span><span class="no">ax</span><span class="p">,</span><span class="w"> </span><span class="mi">127</span>
+<a id="rest_code_d4794f0d0433417c94d4f1bfc5c83370-11" name="rest_code_d4794f0d0433417c94d4f1bfc5c83370-11" href="#rest_code_d4794f0d0433417c94d4f1bfc5c83370-11"></a><span class="nf">mov</span><span class="w"> </span><span class="p">[</span><span class="no">dapack.count</span><span class="p">],</span><span class="w"> </span><span class="no">ax</span>
+<a id="rest_code_d4794f0d0433417c94d4f1bfc5c83370-12" name="rest_code_d4794f0d0433417c94d4f1bfc5c83370-12" href="#rest_code_d4794f0d0433417c94d4f1bfc5c83370-12"></a><span class="nf">mov</span><span class="w"> </span><span class="no">ax</span><span class="p">,</span><span class="w"> </span><span class="mi">0x7E00</span>
+<a id="rest_code_d4794f0d0433417c94d4f1bfc5c83370-13" name="rest_code_d4794f0d0433417c94d4f1bfc5c83370-13" href="#rest_code_d4794f0d0433417c94d4f1bfc5c83370-13"></a><span class="nf">mov</span><span class="w"> </span><span class="p">[</span><span class="no">dapack.buf</span><span class="p">],</span><span class="w"> </span><span class="no">ax</span>
+<a id="rest_code_d4794f0d0433417c94d4f1bfc5c83370-14" name="rest_code_d4794f0d0433417c94d4f1bfc5c83370-14" href="#rest_code_d4794f0d0433417c94d4f1bfc5c83370-14"></a>
+<a id="rest_code_d4794f0d0433417c94d4f1bfc5c83370-15" name="rest_code_d4794f0d0433417c94d4f1bfc5c83370-15" href="#rest_code_d4794f0d0433417c94d4f1bfc5c83370-15"></a><span class="nf">mov</span><span class="w"> </span><span class="no">dl</span><span class="p">,</span><span class="w"> </span><span class="p">[</span><span class="no">boot_disk</span><span class="p">]</span>
+<a id="rest_code_d4794f0d0433417c94d4f1bfc5c83370-16" name="rest_code_d4794f0d0433417c94d4f1bfc5c83370-16" href="#rest_code_d4794f0d0433417c94d4f1bfc5c83370-16"></a><span class="nf">mov</span><span class="w"> </span><span class="no">si</span><span class="p">,</span><span class="w"> </span><span class="no">dapack</span>
+<a id="rest_code_d4794f0d0433417c94d4f1bfc5c83370-17" name="rest_code_d4794f0d0433417c94d4f1bfc5c83370-17" href="#rest_code_d4794f0d0433417c94d4f1bfc5c83370-17"></a><span class="nf">mov</span><span class="w"> </span><span class="no">ah</span><span class="p">,</span><span class="w"> </span><span class="mi">0x42</span>
+<a id="rest_code_d4794f0d0433417c94d4f1bfc5c83370-18" name="rest_code_d4794f0d0433417c94d4f1bfc5c83370-18" href="#rest_code_d4794f0d0433417c94d4f1bfc5c83370-18"></a><span class="nf">int</span><span class="w"> </span><span class="mi">0x13</span>
 </pre></div>
 </section><section id="memory-paging"><h2>Memory paging</h2>
 <p>When I was finally able to boot the OS, all I saw was page faults.
@@ -233,15 +200,15 @@ them immediately because of <a class="reference external" href="https://en.wikip
 I did not know about TLB before, but basically it's a cache of virtual to
 physical address mappings.
 Flushing TLB is pretty easy. I only have to update CR3 register:</p>
-<div class="code"><pre class="code c"><a id="rest_code_08d8c68df2794e0fa0121a626058ca6d-1" name="rest_code_08d8c68df2794e0fa0121a626058ca6d-1" href="#rest_code_08d8c68df2794e0fa0121a626058ca6d-1"></a><span class="kt">void</span><span class="w"></span>
-<a id="rest_code_08d8c68df2794e0fa0121a626058ca6d-2" name="rest_code_08d8c68df2794e0fa0121a626058ca6d-2" href="#rest_code_08d8c68df2794e0fa0121a626058ca6d-2"></a><span class="nf">set_page_directory</span><span class="p">(</span><span class="n">PageDirectory</span><span class="w"> </span><span class="o">*</span><span class="n">page_dir</span><span class="p">)</span><span class="w"></span>
-<a id="rest_code_08d8c68df2794e0fa0121a626058ca6d-3" name="rest_code_08d8c68df2794e0fa0121a626058ca6d-3" href="#rest_code_08d8c68df2794e0fa0121a626058ca6d-3"></a><span class="p">{</span><span class="w"></span>
-<a id="rest_code_08d8c68df2794e0fa0121a626058ca6d-4" name="rest_code_08d8c68df2794e0fa0121a626058ca6d-4" href="#rest_code_08d8c68df2794e0fa0121a626058ca6d-4"></a><span class="w">    </span><span class="k">asm</span><span class="w"> </span><span class="k">volatile</span><span class="w"> </span><span class="p">(</span><span class="s">"mov %0, %%eax;"</span><span class="w"></span>
-<a id="rest_code_08d8c68df2794e0fa0121a626058ca6d-5" name="rest_code_08d8c68df2794e0fa0121a626058ca6d-5" href="#rest_code_08d8c68df2794e0fa0121a626058ca6d-5"></a><span class="w">        </span><span class="s">"mov %%eax, %%cr3"</span><span class="w"></span>
-<a id="rest_code_08d8c68df2794e0fa0121a626058ca6d-6" name="rest_code_08d8c68df2794e0fa0121a626058ca6d-6" href="#rest_code_08d8c68df2794e0fa0121a626058ca6d-6"></a><span class="w">        </span><span class="o">:</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="s">"r"</span><span class="w"> </span><span class="p">(</span><span class="n">page_dir</span><span class="p">)</span><span class="w"></span>
-<a id="rest_code_08d8c68df2794e0fa0121a626058ca6d-7" name="rest_code_08d8c68df2794e0fa0121a626058ca6d-7" href="#rest_code_08d8c68df2794e0fa0121a626058ca6d-7"></a><span class="w">        </span><span class="o">:</span><span class="w"> </span><span class="s">"eax"</span><span class="w"></span>
-<a id="rest_code_08d8c68df2794e0fa0121a626058ca6d-8" name="rest_code_08d8c68df2794e0fa0121a626058ca6d-8" href="#rest_code_08d8c68df2794e0fa0121a626058ca6d-8"></a><span class="w">        </span><span class="p">);</span><span class="w"></span>
-<a id="rest_code_08d8c68df2794e0fa0121a626058ca6d-9" name="rest_code_08d8c68df2794e0fa0121a626058ca6d-9" href="#rest_code_08d8c68df2794e0fa0121a626058ca6d-9"></a><span class="p">}</span><span class="w"></span>
+<div class="code"><pre class="code c"><a id="rest_code_21f9c5fe35744780a6f1c90b59372989-1" name="rest_code_21f9c5fe35744780a6f1c90b59372989-1" href="#rest_code_21f9c5fe35744780a6f1c90b59372989-1"></a><span class="kt">void</span>
+<a id="rest_code_21f9c5fe35744780a6f1c90b59372989-2" name="rest_code_21f9c5fe35744780a6f1c90b59372989-2" href="#rest_code_21f9c5fe35744780a6f1c90b59372989-2"></a><span class="nf">set_page_directory</span><span class="p">(</span><span class="n">PageDirectory</span><span class="w"> </span><span class="o">*</span><span class="n">page_dir</span><span class="p">)</span>
+<a id="rest_code_21f9c5fe35744780a6f1c90b59372989-3" name="rest_code_21f9c5fe35744780a6f1c90b59372989-3" href="#rest_code_21f9c5fe35744780a6f1c90b59372989-3"></a><span class="p">{</span>
+<a id="rest_code_21f9c5fe35744780a6f1c90b59372989-4" name="rest_code_21f9c5fe35744780a6f1c90b59372989-4" href="#rest_code_21f9c5fe35744780a6f1c90b59372989-4"></a><span class="w">    </span><span class="k">asm</span><span class="w"> </span><span class="k">volatile</span><span class="w"> </span><span class="p">(</span><span class="s">"mov %0, %%eax;"</span>
+<a id="rest_code_21f9c5fe35744780a6f1c90b59372989-5" name="rest_code_21f9c5fe35744780a6f1c90b59372989-5" href="#rest_code_21f9c5fe35744780a6f1c90b59372989-5"></a><span class="w">        </span><span class="s">"mov %%eax, %%cr3"</span>
+<a id="rest_code_21f9c5fe35744780a6f1c90b59372989-6" name="rest_code_21f9c5fe35744780a6f1c90b59372989-6" href="#rest_code_21f9c5fe35744780a6f1c90b59372989-6"></a><span class="w">        </span><span class="o">:</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="s">"r"</span><span class="w"> </span><span class="p">(</span><span class="n">page_dir</span><span class="p">)</span>
+<a id="rest_code_21f9c5fe35744780a6f1c90b59372989-7" name="rest_code_21f9c5fe35744780a6f1c90b59372989-7" href="#rest_code_21f9c5fe35744780a6f1c90b59372989-7"></a><span class="w">        </span><span class="o">:</span><span class="w"> </span><span class="s">"eax"</span>
+<a id="rest_code_21f9c5fe35744780a6f1c90b59372989-8" name="rest_code_21f9c5fe35744780a6f1c90b59372989-8" href="#rest_code_21f9c5fe35744780a6f1c90b59372989-8"></a><span class="w">        </span><span class="p">);</span>
+<a id="rest_code_21f9c5fe35744780a6f1c90b59372989-9" name="rest_code_21f9c5fe35744780a6f1c90b59372989-9" href="#rest_code_21f9c5fe35744780a6f1c90b59372989-9"></a><span class="p">}</span>
 </pre></div>
 <p>So, I updated OS task scheduler to update CR3 every time context switch
 happened. And that fixed the page faults.
@@ -266,18 +233,12 @@ devices, misc CPU instructions, test some OS design ideas, etc.</p>
             <li class="next">
                 <a href="../using-libc%2B%2B-for-os-kernel-development/" rel="next" title="Using libc++ for OS kernel development">Next post</a>
             </li>
-        </ul></nav></aside><section class="comments hidden-print"><h2>Comments</h2>
-            
-
-        </section></article><!--End of body content--><footer id="footer">
-            Contents © 2022         <a href="mailto:balciunas90@gmail.com">Povilas Balciunas</a> - Powered by         <a href="https://getnikola.com" rel="nofollow">Nikola</a>         
+        </ul></nav></aside></article></main><footer id="footer"><p>Contents © 2027         <a href="mailto:balciunas90@gmail.com">Povilas Balciunas</a> - Powered by         <a href="https://getnikola.com" rel="nofollow">Nikola</a>         </p>
             
         </footer>
 </div>
-</div>
-
-        <script src="../../assets/js/all-nocdn.js"></script><script>
-    baguetteBox.run('div#content', {
+                <script src="../../assets/js/all-nocdn.js"></script><script>
+    baguetteBox.run('main#content', {
         ignoreClass: 'islink',
         captions: function(element){var i=element.getElementsByTagName('img')[0];return i===undefined?'':i.alt;}});
     </script>

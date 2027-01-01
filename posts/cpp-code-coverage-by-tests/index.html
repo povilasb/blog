@@ -1,17 +1,17 @@
 <!DOCTYPE html>
-<html prefix="
-og: http://ogp.me/ns# article: http://ogp.me/ns/article#
-" lang="en">
+<html \ prefix="
+        og: http://ogp.me/ns# article: http://ogp.me/ns/article#
+    " vocab="http://ogp.me/ns" lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width">
 <title>C++ code coverage by tests | Povilas Blog</title>
 <link href="../../assets/css/all-nocdn.css" rel="stylesheet" type="text/css">
-<meta name="theme-color" content="#5670d4">
+<meta name="theme-color" content="#17548b">
 <meta name="generator" content="Nikola (getnikola.com)">
 <link rel="alternate" type="application/rss+xml" title="RSS" hreflang="en" href="../../rss.xml">
 <link rel="canonical" href="http://blog.povilasb.com/posts/cpp-code-coverage-by-tests/">
-<!--[if lt IE 9]><script src="../../assets/js/html5.js"></script><![endif]--><meta name="author" content="Povilas Balciunas">
+<!--[if lt IE 9]><script src="../../assets/js/html5shiv-printshiv.min.js"></script><![endif]--><meta name="author" content="Povilas Balciunas">
 <link rel="prev" href="../showterm-server-installation/" title="Showterm server installation (Debian, Nginx, PostgreSQL)" type="text/html">
 <link rel="next" href="../boost-deps-analyzer/" title="Boost dependency analyzer" type="text/html">
 <meta property="og:site_name" content="Povilas Blog">
@@ -27,53 +27,23 @@ information becomes useful when">
 <meta property="article:tag" content="testing">
 </head>
 <body>
-<a href="#content" class="sr-only sr-only-focusable">Skip to main content</a>
+    <a href="#content" class="sr-only sr-only-focusable">Skip to main content</a>
+    <div id="container">
+        <header id="header"><a class="site-title" href="../../" rel="home">
+Povilas Blog    </a>
 
-<!-- Menubar -->
+    <nav id="menu" aria-label="Main navigation"><ul>
+<li><a href="../../archive.html">Archive</a></li>
+        <li><a href="../../categories/">Tags</a></li>
+        <li><a href="../../rss.xml">RSS feed</a></li>
 
-<nav class="navbar navbar-expand-md static-top mb-4
-navbar-dark
-bg-dark
-"><div class="container">
-<!-- This keeps the margins nice -->
-        <a class="navbar-brand" href="../../">
+            
+            
+            
+        </ul></nav><button id="theme-toggle" type="button" aria-label="Dark theme" aria-pressed="false" hidden>
+        <svg class="moon-icon" viewbox="0 0 24 24" aria-hidden="true"><path d="M20.5 15.1A8.8 8.8 0 0 1 8.9 3.5a9 9 0 1 0 11.6 11.6Z"></path></svg><svg class="sun-icon" viewbox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4m0-14.2-1.4 1.4M6.3 17.7l-1.4 1.4"></path></svg></button>
 
-            <span id="blog-title">Povilas Blog</span>
-        </a>
-        <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#bs-navbar" aria-controls="bs-navbar" aria-expanded="false" aria-label="Toggle navigation">
-            <span class="navbar-toggler-icon"></span>
-        </button>
-
-        <div class="collapse navbar-collapse" id="bs-navbar">
-            <ul class="navbar-nav mr-auto">
-<li class="nav-item">
-<a href="../../archive.html" class="nav-link">Archive</a>
-                </li>
-<li class="nav-item">
-<a href="../../categories/" class="nav-link">Tags</a>
-                </li>
-<li class="nav-item">
-<a href="../../rss.xml" class="nav-link">RSS feed</a>
-
-                
-            </li>
-</ul>
-<ul class="navbar-nav navbar-right">
-<li class="nav-item">
-    <a href="index.rst" id="sourcelink" class="nav-link">Source</a>
-    </li>
-
-                
-            </ul>
-</div>
-<!-- /.navbar-collapse -->
-    </div>
-<!-- /.container -->
-</nav><!-- End of Menubar --><div class="container" id="content" role="main">
-    <div class="body-content">
-        <!--Body content-->
-        
-<article class="post-text h-entry hentry postpage" itemscope="itemscope" itemtype="http://schema.org/Article"><header><h1 class="p-name entry-title" itemprop="headline name"><a href="." class="u-url">C++ code coverage by tests</a></h1>
+</header><script src="../../assets/js/theme.js" defer></script><main id="content"><article class="post-text h-entry hentry postpage" itemscope="itemscope" itemtype="http://schema.org/Article"><header><h1 class="p-name entry-title" itemprop="headline name"><a href="." class="u-url">C++ code coverage by tests</a></h1>
 
         <div class="metadata">
             <p class="byline author vcard p-author h-card"><span class="byline-name fn p-name" itemprop="author">
@@ -83,10 +53,7 @@ bg-dark
             <a href="." rel="bookmark">
             <time class="published dt-published" datetime="2014-11-04T21:52:00-02:00" itemprop="datePublished" title="2014-11-04 21:52">2014-11-04 21:52</time></a>
             </p>
-                <p class="commentline">    
-
-                    </p>
-<p class="sourceline"><a href="index.rst" class="sourcelink">Source</a></p>
+                    <p class="sourceline"><a href="index.rst" class="sourcelink">Source</a></p>
 
         </div>
         
@@ -108,11 +75,11 @@ lower chance of containing software bugs than a program with low code coverage.<
 <li><p>CMake, make</p></li>
 </ul>
 <p>These tools are all available on linux systems. On Debian:</p>
-<div class="code"><pre class="code bash"><a id="rest_code_208645b0af7f413fac43a9b8e30add54-1" name="rest_code_208645b0af7f413fac43a9b8e30add54-1" href="#rest_code_208645b0af7f413fac43a9b8e30add54-1"></a>$ sudo apt-get install g++ lcov cmake make
+<div class="code"><pre class="code bash"><a id="rest_code_ff66f6938ac244aea951fe218a360ce8-1" name="rest_code_ff66f6938ac244aea951fe218a360ce8-1" href="#rest_code_ff66f6938ac244aea951fe218a360ce8-1"></a>$<span class="w"> </span>sudo<span class="w"> </span>apt-get<span class="w"> </span>install<span class="w"> </span>g++<span class="w"> </span>lcov<span class="w"> </span>cmake<span class="w"> </span>make
 </pre></div>
 </section><section id="create-sample-project"><h3>Create sample project</h3>
 <p>You can get a sample from github:</p>
-<div class="code"><pre class="code bash"><a id="rest_code_9d318df350ed4352b51c18e173c633a0-1" name="rest_code_9d318df350ed4352b51c18e173c633a0-1" href="#rest_code_9d318df350ed4352b51c18e173c633a0-1"></a>$ git clone https://github.com/povilasb-com/cpp-code-coverage.git
+<div class="code"><pre class="code bash"><a id="rest_code_ed193c20b5814c42beabe52547df92a3-1" name="rest_code_ed193c20b5814c42beabe52547df92a3-1" href="#rest_code_ed193c20b5814c42beabe52547df92a3-1"></a>$<span class="w"> </span>git<span class="w"> </span>clone<span class="w"> </span>https://github.com/povilasb-com/cpp-code-coverage.git
 </pre></div>
 <p>We'll use the same project structure as in
 <a class="reference external" href="../cpp-googletest-intro/">C++ unit tests with googletest</a>:</p>
@@ -133,68 +100,68 @@ can get it from github.</p>
 <a class="reference external" href="../cpp-googletest-intro/">C++ unit tests with googletest</a> that I would like to
 mention:</p>
 <section id="cmakelists-txt"><h4>CMakeLists.txt</h4>
-<div class="code"><pre class="code cmake"><a id="rest_code_c6eb48c8f39b465d86718c9f33ecf658-1" name="rest_code_c6eb48c8f39b465d86718c9f33ecf658-1" href="#rest_code_c6eb48c8f39b465d86718c9f33ecf658-1"></a><span class="nb">cmake_minimum_required</span> <span class="p">(</span><span class="s">VERSION</span><span class="w"> </span><span class="s">2.6</span><span class="p">)</span>
-<a id="rest_code_c6eb48c8f39b465d86718c9f33ecf658-2" name="rest_code_c6eb48c8f39b465d86718c9f33ecf658-2" href="#rest_code_c6eb48c8f39b465d86718c9f33ecf658-2"></a><span class="nb">project</span> <span class="p">(</span><span class="s">Lib1</span><span class="w"> </span><span class="s">CXX</span><span class="p">)</span>
-<a id="rest_code_c6eb48c8f39b465d86718c9f33ecf658-3" name="rest_code_c6eb48c8f39b465d86718c9f33ecf658-3" href="#rest_code_c6eb48c8f39b465d86718c9f33ecf658-3"></a>
-<a id="rest_code_c6eb48c8f39b465d86718c9f33ecf658-4" name="rest_code_c6eb48c8f39b465d86718c9f33ecf658-4" href="#rest_code_c6eb48c8f39b465d86718c9f33ecf658-4"></a>
-<a id="rest_code_c6eb48c8f39b465d86718c9f33ecf658-5" name="rest_code_c6eb48c8f39b465d86718c9f33ecf658-5" href="#rest_code_c6eb48c8f39b465d86718c9f33ecf658-5"></a><span class="nb">set</span> <span class="p">(</span><span class="s">CMAKE_CXX_FLAGS</span><span class="w"> </span><span class="s2">"-ggdb -fprofile-arcs -ftest-coverage"</span><span class="p">)</span>
-<a id="rest_code_c6eb48c8f39b465d86718c9f33ecf658-6" name="rest_code_c6eb48c8f39b465d86718c9f33ecf658-6" href="#rest_code_c6eb48c8f39b465d86718c9f33ecf658-6"></a><span class="nb">set</span> <span class="p">(</span><span class="s">CMAKE_EXE_LINKER_FLAGS</span><span class="w"> </span><span class="s2">"-fprofile-arcs -ftest-coverage"</span><span class="p">)</span>
-<a id="rest_code_c6eb48c8f39b465d86718c9f33ecf658-7" name="rest_code_c6eb48c8f39b465d86718c9f33ecf658-7" href="#rest_code_c6eb48c8f39b465d86718c9f33ecf658-7"></a>
-<a id="rest_code_c6eb48c8f39b465d86718c9f33ecf658-8" name="rest_code_c6eb48c8f39b465d86718c9f33ecf658-8" href="#rest_code_c6eb48c8f39b465d86718c9f33ecf658-8"></a>
-<a id="rest_code_c6eb48c8f39b465d86718c9f33ecf658-9" name="rest_code_c6eb48c8f39b465d86718c9f33ecf658-9" href="#rest_code_c6eb48c8f39b465d86718c9f33ecf658-9"></a><span class="nb">set</span> <span class="p">(</span><span class="s">SRC_DIR</span><span class="w"> </span><span class="s2">"${CMAKE_CURRENT_SOURCE_DIR}/src"</span><span class="p">)</span>
-<a id="rest_code_c6eb48c8f39b465d86718c9f33ecf658-10" name="rest_code_c6eb48c8f39b465d86718c9f33ecf658-10" href="#rest_code_c6eb48c8f39b465d86718c9f33ecf658-10"></a><span class="nb">include_directories</span> <span class="p">(</span><span class="s2">"${SRC_DIR}"</span><span class="p">)</span>
-<a id="rest_code_c6eb48c8f39b465d86718c9f33ecf658-11" name="rest_code_c6eb48c8f39b465d86718c9f33ecf658-11" href="#rest_code_c6eb48c8f39b465d86718c9f33ecf658-11"></a>
-<a id="rest_code_c6eb48c8f39b465d86718c9f33ecf658-12" name="rest_code_c6eb48c8f39b465d86718c9f33ecf658-12" href="#rest_code_c6eb48c8f39b465d86718c9f33ecf658-12"></a><span class="nb">file</span> <span class="p">(</span><span class="s">GLOB_RECURSE</span><span class="w"> </span><span class="s">SRC_FILES</span><span class="w"> </span><span class="s2">"${SRC_DIR}/*.cpp"</span><span class="p">)</span>
-<a id="rest_code_c6eb48c8f39b465d86718c9f33ecf658-13" name="rest_code_c6eb48c8f39b465d86718c9f33ecf658-13" href="#rest_code_c6eb48c8f39b465d86718c9f33ecf658-13"></a>
-<a id="rest_code_c6eb48c8f39b465d86718c9f33ecf658-14" name="rest_code_c6eb48c8f39b465d86718c9f33ecf658-14" href="#rest_code_c6eb48c8f39b465d86718c9f33ecf658-14"></a>
-<a id="rest_code_c6eb48c8f39b465d86718c9f33ecf658-15" name="rest_code_c6eb48c8f39b465d86718c9f33ecf658-15" href="#rest_code_c6eb48c8f39b465d86718c9f33ecf658-15"></a><span class="c"># Compiles static lib that will be linked with tests.</span>
-<a id="rest_code_c6eb48c8f39b465d86718c9f33ecf658-16" name="rest_code_c6eb48c8f39b465d86718c9f33ecf658-16" href="#rest_code_c6eb48c8f39b465d86718c9f33ecf658-16"></a><span class="nb">set</span> <span class="p">(</span><span class="s">LIB_NAME</span><span class="w"> </span><span class="s2">"lib1"</span><span class="p">)</span>
-<a id="rest_code_c6eb48c8f39b465d86718c9f33ecf658-17" name="rest_code_c6eb48c8f39b465d86718c9f33ecf658-17" href="#rest_code_c6eb48c8f39b465d86718c9f33ecf658-17"></a><span class="nb">add_library</span> <span class="p">(</span><span class="s2">"${LIB_NAME}"</span><span class="w"> </span><span class="s">STATIC</span><span class="w"> </span><span class="o">${</span><span class="nv">SRC_FILES</span><span class="o">}</span><span class="p">)</span>
-<a id="rest_code_c6eb48c8f39b465d86718c9f33ecf658-18" name="rest_code_c6eb48c8f39b465d86718c9f33ecf658-18" href="#rest_code_c6eb48c8f39b465d86718c9f33ecf658-18"></a>
-<a id="rest_code_c6eb48c8f39b465d86718c9f33ecf658-19" name="rest_code_c6eb48c8f39b465d86718c9f33ecf658-19" href="#rest_code_c6eb48c8f39b465d86718c9f33ecf658-19"></a>
-<a id="rest_code_c6eb48c8f39b465d86718c9f33ecf658-20" name="rest_code_c6eb48c8f39b465d86718c9f33ecf658-20" href="#rest_code_c6eb48c8f39b465d86718c9f33ecf658-20"></a><span class="c"># Include googletest.</span>
-<a id="rest_code_c6eb48c8f39b465d86718c9f33ecf658-21" name="rest_code_c6eb48c8f39b465d86718c9f33ecf658-21" href="#rest_code_c6eb48c8f39b465d86718c9f33ecf658-21"></a><span class="nb">set</span> <span class="p">(</span><span class="s">GTEST_DIR</span><span class="w"> </span><span class="s2">"${CMAKE_CURRENT_SOURCE_DIR}/lib/googletest"</span><span class="p">)</span>
-<a id="rest_code_c6eb48c8f39b465d86718c9f33ecf658-22" name="rest_code_c6eb48c8f39b465d86718c9f33ecf658-22" href="#rest_code_c6eb48c8f39b465d86718c9f33ecf658-22"></a><span class="nb">add_subdirectory</span> <span class="p">(</span><span class="o">${</span><span class="nv">GTEST_DIR</span><span class="o">}</span><span class="p">)</span>
-<a id="rest_code_c6eb48c8f39b465d86718c9f33ecf658-23" name="rest_code_c6eb48c8f39b465d86718c9f33ecf658-23" href="#rest_code_c6eb48c8f39b465d86718c9f33ecf658-23"></a><span class="nb">include_directories</span> <span class="p">(</span><span class="s2">"${GTEST_DIR}/include"</span><span class="p">)</span>
-<a id="rest_code_c6eb48c8f39b465d86718c9f33ecf658-24" name="rest_code_c6eb48c8f39b465d86718c9f33ecf658-24" href="#rest_code_c6eb48c8f39b465d86718c9f33ecf658-24"></a>
-<a id="rest_code_c6eb48c8f39b465d86718c9f33ecf658-25" name="rest_code_c6eb48c8f39b465d86718c9f33ecf658-25" href="#rest_code_c6eb48c8f39b465d86718c9f33ecf658-25"></a>
-<a id="rest_code_c6eb48c8f39b465d86718c9f33ecf658-26" name="rest_code_c6eb48c8f39b465d86718c9f33ecf658-26" href="#rest_code_c6eb48c8f39b465d86718c9f33ecf658-26"></a><span class="c"># Build tests executable.</span>
-<a id="rest_code_c6eb48c8f39b465d86718c9f33ecf658-27" name="rest_code_c6eb48c8f39b465d86718c9f33ecf658-27" href="#rest_code_c6eb48c8f39b465d86718c9f33ecf658-27"></a><span class="nb">set</span> <span class="p">(</span><span class="s">TEST_EXEC</span><span class="w"> </span><span class="s2">"${LIB_NAME}_test"</span><span class="p">)</span>
-<a id="rest_code_c6eb48c8f39b465d86718c9f33ecf658-28" name="rest_code_c6eb48c8f39b465d86718c9f33ecf658-28" href="#rest_code_c6eb48c8f39b465d86718c9f33ecf658-28"></a><span class="nb">set</span> <span class="p">(</span><span class="s">TEST_SRC_DIR</span><span class="w"> </span><span class="s2">"${CMAKE_CURRENT_SOURCE_DIR}/test"</span><span class="p">)</span>
-<a id="rest_code_c6eb48c8f39b465d86718c9f33ecf658-29" name="rest_code_c6eb48c8f39b465d86718c9f33ecf658-29" href="#rest_code_c6eb48c8f39b465d86718c9f33ecf658-29"></a><span class="nb">file</span> <span class="p">(</span><span class="s">GLOB_RECURSE</span><span class="w"> </span><span class="s">TEST_SRC_FILES</span><span class="w"> </span><span class="s2">"${TEST_SRC_DIR}/*.cpp"</span><span class="p">)</span>
-<a id="rest_code_c6eb48c8f39b465d86718c9f33ecf658-30" name="rest_code_c6eb48c8f39b465d86718c9f33ecf658-30" href="#rest_code_c6eb48c8f39b465d86718c9f33ecf658-30"></a>
-<a id="rest_code_c6eb48c8f39b465d86718c9f33ecf658-31" name="rest_code_c6eb48c8f39b465d86718c9f33ecf658-31" href="#rest_code_c6eb48c8f39b465d86718c9f33ecf658-31"></a>
-<a id="rest_code_c6eb48c8f39b465d86718c9f33ecf658-32" name="rest_code_c6eb48c8f39b465d86718c9f33ecf658-32" href="#rest_code_c6eb48c8f39b465d86718c9f33ecf658-32"></a><span class="nb">add_executable</span> <span class="p">(</span><span class="s2">"${TEST_EXEC}"</span><span class="w"> </span><span class="o">${</span><span class="nv">TEST_SRC_FILES</span><span class="o">}</span><span class="p">)</span>
-<a id="rest_code_c6eb48c8f39b465d86718c9f33ecf658-33" name="rest_code_c6eb48c8f39b465d86718c9f33ecf658-33" href="#rest_code_c6eb48c8f39b465d86718c9f33ecf658-33"></a><span class="nb">target_link_libraries</span> <span class="p">(</span><span class="s2">"${TEST_EXEC}"</span><span class="w"> </span><span class="s2">"${LIB_NAME}"</span><span class="w"> </span><span class="s2">"gtest"</span><span class="w"> </span><span class="s2">"gtest_main"</span><span class="p">)</span>
+<div class="code"><pre class="code cmake"><a id="rest_code_dd00ff2402a849b08d8c4173f307525f-1" name="rest_code_dd00ff2402a849b08d8c4173f307525f-1" href="#rest_code_dd00ff2402a849b08d8c4173f307525f-1"></a><span class="nb">cmake_minimum_required</span><span class="w"> </span><span class="p">(</span><span class="s">VERSION</span><span class="w"> </span><span class="s">2.6</span><span class="p">)</span>
+<a id="rest_code_dd00ff2402a849b08d8c4173f307525f-2" name="rest_code_dd00ff2402a849b08d8c4173f307525f-2" href="#rest_code_dd00ff2402a849b08d8c4173f307525f-2"></a><span class="nb">project</span><span class="w"> </span><span class="p">(</span><span class="s">Lib1</span><span class="w"> </span><span class="s">CXX</span><span class="p">)</span>
+<a id="rest_code_dd00ff2402a849b08d8c4173f307525f-3" name="rest_code_dd00ff2402a849b08d8c4173f307525f-3" href="#rest_code_dd00ff2402a849b08d8c4173f307525f-3"></a>
+<a id="rest_code_dd00ff2402a849b08d8c4173f307525f-4" name="rest_code_dd00ff2402a849b08d8c4173f307525f-4" href="#rest_code_dd00ff2402a849b08d8c4173f307525f-4"></a>
+<a id="rest_code_dd00ff2402a849b08d8c4173f307525f-5" name="rest_code_dd00ff2402a849b08d8c4173f307525f-5" href="#rest_code_dd00ff2402a849b08d8c4173f307525f-5"></a><span class="nb">set</span><span class="w"> </span><span class="p">(</span><span class="s">CMAKE_CXX_FLAGS</span><span class="w"> </span><span class="s2">"-ggdb -fprofile-arcs -ftest-coverage"</span><span class="p">)</span>
+<a id="rest_code_dd00ff2402a849b08d8c4173f307525f-6" name="rest_code_dd00ff2402a849b08d8c4173f307525f-6" href="#rest_code_dd00ff2402a849b08d8c4173f307525f-6"></a><span class="nb">set</span><span class="w"> </span><span class="p">(</span><span class="s">CMAKE_EXE_LINKER_FLAGS</span><span class="w"> </span><span class="s2">"-fprofile-arcs -ftest-coverage"</span><span class="p">)</span>
+<a id="rest_code_dd00ff2402a849b08d8c4173f307525f-7" name="rest_code_dd00ff2402a849b08d8c4173f307525f-7" href="#rest_code_dd00ff2402a849b08d8c4173f307525f-7"></a>
+<a id="rest_code_dd00ff2402a849b08d8c4173f307525f-8" name="rest_code_dd00ff2402a849b08d8c4173f307525f-8" href="#rest_code_dd00ff2402a849b08d8c4173f307525f-8"></a>
+<a id="rest_code_dd00ff2402a849b08d8c4173f307525f-9" name="rest_code_dd00ff2402a849b08d8c4173f307525f-9" href="#rest_code_dd00ff2402a849b08d8c4173f307525f-9"></a><span class="nb">set</span><span class="w"> </span><span class="p">(</span><span class="s">SRC_DIR</span><span class="w"> </span><span class="s2">"${CMAKE_CURRENT_SOURCE_DIR}/src"</span><span class="p">)</span>
+<a id="rest_code_dd00ff2402a849b08d8c4173f307525f-10" name="rest_code_dd00ff2402a849b08d8c4173f307525f-10" href="#rest_code_dd00ff2402a849b08d8c4173f307525f-10"></a><span class="nb">include_directories</span><span class="w"> </span><span class="p">(</span><span class="s2">"${SRC_DIR}"</span><span class="p">)</span>
+<a id="rest_code_dd00ff2402a849b08d8c4173f307525f-11" name="rest_code_dd00ff2402a849b08d8c4173f307525f-11" href="#rest_code_dd00ff2402a849b08d8c4173f307525f-11"></a>
+<a id="rest_code_dd00ff2402a849b08d8c4173f307525f-12" name="rest_code_dd00ff2402a849b08d8c4173f307525f-12" href="#rest_code_dd00ff2402a849b08d8c4173f307525f-12"></a><span class="nb">file</span><span class="w"> </span><span class="p">(</span><span class="s">GLOB_RECURSE</span><span class="w"> </span><span class="s">SRC_FILES</span><span class="w"> </span><span class="s2">"${SRC_DIR}/*.cpp"</span><span class="p">)</span>
+<a id="rest_code_dd00ff2402a849b08d8c4173f307525f-13" name="rest_code_dd00ff2402a849b08d8c4173f307525f-13" href="#rest_code_dd00ff2402a849b08d8c4173f307525f-13"></a>
+<a id="rest_code_dd00ff2402a849b08d8c4173f307525f-14" name="rest_code_dd00ff2402a849b08d8c4173f307525f-14" href="#rest_code_dd00ff2402a849b08d8c4173f307525f-14"></a>
+<a id="rest_code_dd00ff2402a849b08d8c4173f307525f-15" name="rest_code_dd00ff2402a849b08d8c4173f307525f-15" href="#rest_code_dd00ff2402a849b08d8c4173f307525f-15"></a><span class="c"># Compiles static lib that will be linked with tests.</span>
+<a id="rest_code_dd00ff2402a849b08d8c4173f307525f-16" name="rest_code_dd00ff2402a849b08d8c4173f307525f-16" href="#rest_code_dd00ff2402a849b08d8c4173f307525f-16"></a><span class="nb">set</span><span class="w"> </span><span class="p">(</span><span class="s">LIB_NAME</span><span class="w"> </span><span class="s2">"lib1"</span><span class="p">)</span>
+<a id="rest_code_dd00ff2402a849b08d8c4173f307525f-17" name="rest_code_dd00ff2402a849b08d8c4173f307525f-17" href="#rest_code_dd00ff2402a849b08d8c4173f307525f-17"></a><span class="nb">add_library</span><span class="w"> </span><span class="p">(</span><span class="s2">"${LIB_NAME}"</span><span class="w"> </span><span class="s">STATIC</span><span class="w"> </span><span class="o">${</span><span class="nv">SRC_FILES</span><span class="o">}</span><span class="p">)</span>
+<a id="rest_code_dd00ff2402a849b08d8c4173f307525f-18" name="rest_code_dd00ff2402a849b08d8c4173f307525f-18" href="#rest_code_dd00ff2402a849b08d8c4173f307525f-18"></a>
+<a id="rest_code_dd00ff2402a849b08d8c4173f307525f-19" name="rest_code_dd00ff2402a849b08d8c4173f307525f-19" href="#rest_code_dd00ff2402a849b08d8c4173f307525f-19"></a>
+<a id="rest_code_dd00ff2402a849b08d8c4173f307525f-20" name="rest_code_dd00ff2402a849b08d8c4173f307525f-20" href="#rest_code_dd00ff2402a849b08d8c4173f307525f-20"></a><span class="c"># Include googletest.</span>
+<a id="rest_code_dd00ff2402a849b08d8c4173f307525f-21" name="rest_code_dd00ff2402a849b08d8c4173f307525f-21" href="#rest_code_dd00ff2402a849b08d8c4173f307525f-21"></a><span class="nb">set</span><span class="w"> </span><span class="p">(</span><span class="s">GTEST_DIR</span><span class="w"> </span><span class="s2">"${CMAKE_CURRENT_SOURCE_DIR}/lib/googletest"</span><span class="p">)</span>
+<a id="rest_code_dd00ff2402a849b08d8c4173f307525f-22" name="rest_code_dd00ff2402a849b08d8c4173f307525f-22" href="#rest_code_dd00ff2402a849b08d8c4173f307525f-22"></a><span class="nb">add_subdirectory</span><span class="w"> </span><span class="p">(</span><span class="o">${</span><span class="nv">GTEST_DIR</span><span class="o">}</span><span class="p">)</span>
+<a id="rest_code_dd00ff2402a849b08d8c4173f307525f-23" name="rest_code_dd00ff2402a849b08d8c4173f307525f-23" href="#rest_code_dd00ff2402a849b08d8c4173f307525f-23"></a><span class="nb">include_directories</span><span class="w"> </span><span class="p">(</span><span class="s2">"${GTEST_DIR}/include"</span><span class="p">)</span>
+<a id="rest_code_dd00ff2402a849b08d8c4173f307525f-24" name="rest_code_dd00ff2402a849b08d8c4173f307525f-24" href="#rest_code_dd00ff2402a849b08d8c4173f307525f-24"></a>
+<a id="rest_code_dd00ff2402a849b08d8c4173f307525f-25" name="rest_code_dd00ff2402a849b08d8c4173f307525f-25" href="#rest_code_dd00ff2402a849b08d8c4173f307525f-25"></a>
+<a id="rest_code_dd00ff2402a849b08d8c4173f307525f-26" name="rest_code_dd00ff2402a849b08d8c4173f307525f-26" href="#rest_code_dd00ff2402a849b08d8c4173f307525f-26"></a><span class="c"># Build tests executable.</span>
+<a id="rest_code_dd00ff2402a849b08d8c4173f307525f-27" name="rest_code_dd00ff2402a849b08d8c4173f307525f-27" href="#rest_code_dd00ff2402a849b08d8c4173f307525f-27"></a><span class="nb">set</span><span class="w"> </span><span class="p">(</span><span class="s">TEST_EXEC</span><span class="w"> </span><span class="s2">"${LIB_NAME}_test"</span><span class="p">)</span>
+<a id="rest_code_dd00ff2402a849b08d8c4173f307525f-28" name="rest_code_dd00ff2402a849b08d8c4173f307525f-28" href="#rest_code_dd00ff2402a849b08d8c4173f307525f-28"></a><span class="nb">set</span><span class="w"> </span><span class="p">(</span><span class="s">TEST_SRC_DIR</span><span class="w"> </span><span class="s2">"${CMAKE_CURRENT_SOURCE_DIR}/test"</span><span class="p">)</span>
+<a id="rest_code_dd00ff2402a849b08d8c4173f307525f-29" name="rest_code_dd00ff2402a849b08d8c4173f307525f-29" href="#rest_code_dd00ff2402a849b08d8c4173f307525f-29"></a><span class="nb">file</span><span class="w"> </span><span class="p">(</span><span class="s">GLOB_RECURSE</span><span class="w"> </span><span class="s">TEST_SRC_FILES</span><span class="w"> </span><span class="s2">"${TEST_SRC_DIR}/*.cpp"</span><span class="p">)</span>
+<a id="rest_code_dd00ff2402a849b08d8c4173f307525f-30" name="rest_code_dd00ff2402a849b08d8c4173f307525f-30" href="#rest_code_dd00ff2402a849b08d8c4173f307525f-30"></a>
+<a id="rest_code_dd00ff2402a849b08d8c4173f307525f-31" name="rest_code_dd00ff2402a849b08d8c4173f307525f-31" href="#rest_code_dd00ff2402a849b08d8c4173f307525f-31"></a>
+<a id="rest_code_dd00ff2402a849b08d8c4173f307525f-32" name="rest_code_dd00ff2402a849b08d8c4173f307525f-32" href="#rest_code_dd00ff2402a849b08d8c4173f307525f-32"></a><span class="nb">add_executable</span><span class="w"> </span><span class="p">(</span><span class="s2">"${TEST_EXEC}"</span><span class="w"> </span><span class="o">${</span><span class="nv">TEST_SRC_FILES</span><span class="o">}</span><span class="p">)</span>
+<a id="rest_code_dd00ff2402a849b08d8c4173f307525f-33" name="rest_code_dd00ff2402a849b08d8c4173f307525f-33" href="#rest_code_dd00ff2402a849b08d8c4173f307525f-33"></a><span class="nb">target_link_libraries</span><span class="w"> </span><span class="p">(</span><span class="s2">"${TEST_EXEC}"</span><span class="w"> </span><span class="s2">"${LIB_NAME}"</span><span class="w"> </span><span class="s2">"gtest"</span><span class="w"> </span><span class="s2">"gtest_main"</span><span class="p">)</span>
 </pre></div>
 <p>This CMake sets specific compiler (CMAKE_CXX_FLAGS) and linker
 (CMAKE_EXE_LINKER_FLAGS) flags "-fprofile-arcs" and "-ftest-coverage".</p>
 <p>When these flags are set, compiler injects profiling code that collects data
 about program execution: e.g. which line how much times was executed.</p>
 </section><section id="makefile"><h4>Makefile</h4>
-<div class="code"><pre class="code make"><a id="rest_code_d89a6da5e3554bcfa0860dcea8666339-1" name="rest_code_d89a6da5e3554bcfa0860dcea8666339-1" href="#rest_code_d89a6da5e3554bcfa0860dcea8666339-1"></a><span class="nv">BUILD_DIR</span> <span class="o">=</span> build
-<a id="rest_code_d89a6da5e3554bcfa0860dcea8666339-2" name="rest_code_d89a6da5e3554bcfa0860dcea8666339-2" href="#rest_code_d89a6da5e3554bcfa0860dcea8666339-2"></a>
-<a id="rest_code_d89a6da5e3554bcfa0860dcea8666339-3" name="rest_code_d89a6da5e3554bcfa0860dcea8666339-3" href="#rest_code_d89a6da5e3554bcfa0860dcea8666339-3"></a><span class="nf">all</span><span class="o">:</span> <span class="n">test</span> <span class="n">test</span>-<span class="n">run</span> <span class="n">coverage</span>
-<a id="rest_code_d89a6da5e3554bcfa0860dcea8666339-4" name="rest_code_d89a6da5e3554bcfa0860dcea8666339-4" href="#rest_code_d89a6da5e3554bcfa0860dcea8666339-4"></a>
-<a id="rest_code_d89a6da5e3554bcfa0860dcea8666339-5" name="rest_code_d89a6da5e3554bcfa0860dcea8666339-5" href="#rest_code_d89a6da5e3554bcfa0860dcea8666339-5"></a><span class="nf">test</span><span class="o">:</span> <span class="k">$(</span><span class="nv">BUILD_DIR</span><span class="k">)</span>
-<a id="rest_code_d89a6da5e3554bcfa0860dcea8666339-6" name="rest_code_d89a6da5e3554bcfa0860dcea8666339-6" href="#rest_code_d89a6da5e3554bcfa0860dcea8666339-6"></a>        <span class="nb">cd</span> <span class="k">$(</span>BUILD_DIR<span class="k">)</span><span class="p">;</span> cmake <span class="k">$(</span>CURDIR<span class="k">)</span><span class="p">;</span> make
-<a id="rest_code_d89a6da5e3554bcfa0860dcea8666339-7" name="rest_code_d89a6da5e3554bcfa0860dcea8666339-7" href="#rest_code_d89a6da5e3554bcfa0860dcea8666339-7"></a>
-<a id="rest_code_d89a6da5e3554bcfa0860dcea8666339-8" name="rest_code_d89a6da5e3554bcfa0860dcea8666339-8" href="#rest_code_d89a6da5e3554bcfa0860dcea8666339-8"></a><span class="nf">test-run</span><span class="o">:</span>
-<a id="rest_code_d89a6da5e3554bcfa0860dcea8666339-9" name="rest_code_d89a6da5e3554bcfa0860dcea8666339-9" href="#rest_code_d89a6da5e3554bcfa0860dcea8666339-9"></a>        <span class="k">$(</span>BUILD_DIR<span class="k">)</span>/lib1_test
-<a id="rest_code_d89a6da5e3554bcfa0860dcea8666339-10" name="rest_code_d89a6da5e3554bcfa0860dcea8666339-10" href="#rest_code_d89a6da5e3554bcfa0860dcea8666339-10"></a>
-<a id="rest_code_d89a6da5e3554bcfa0860dcea8666339-11" name="rest_code_d89a6da5e3554bcfa0860dcea8666339-11" href="#rest_code_d89a6da5e3554bcfa0860dcea8666339-11"></a><span class="nf">coverage</span><span class="o">:</span>
-<a id="rest_code_d89a6da5e3554bcfa0860dcea8666339-12" name="rest_code_d89a6da5e3554bcfa0860dcea8666339-12" href="#rest_code_d89a6da5e3554bcfa0860dcea8666339-12"></a>        lcov --capture --directory <span class="k">$(</span>BUILD_DIR<span class="k">)</span> <span class="se">\</span>
-<a id="rest_code_d89a6da5e3554bcfa0860dcea8666339-13" name="rest_code_d89a6da5e3554bcfa0860dcea8666339-13" href="#rest_code_d89a6da5e3554bcfa0860dcea8666339-13"></a>                --output-file <span class="k">$(</span>BUILD_DIR<span class="k">)</span>/coverage.info
-<a id="rest_code_d89a6da5e3554bcfa0860dcea8666339-14" name="rest_code_d89a6da5e3554bcfa0860dcea8666339-14" href="#rest_code_d89a6da5e3554bcfa0860dcea8666339-14"></a>        genhtml <span class="k">$(</span>BUILD_DIR<span class="k">)</span>/coverage.info <span class="se">\</span>
-<a id="rest_code_d89a6da5e3554bcfa0860dcea8666339-15" name="rest_code_d89a6da5e3554bcfa0860dcea8666339-15" href="#rest_code_d89a6da5e3554bcfa0860dcea8666339-15"></a>                --output-directory <span class="k">$(</span>BUILD_DIR<span class="k">)</span>/coverage-report
-<a id="rest_code_d89a6da5e3554bcfa0860dcea8666339-16" name="rest_code_d89a6da5e3554bcfa0860dcea8666339-16" href="#rest_code_d89a6da5e3554bcfa0860dcea8666339-16"></a>
-<a id="rest_code_d89a6da5e3554bcfa0860dcea8666339-17" name="rest_code_d89a6da5e3554bcfa0860dcea8666339-17" href="#rest_code_d89a6da5e3554bcfa0860dcea8666339-17"></a><span class="nf">$(BUILD_DIR)</span><span class="o">:</span>
-<a id="rest_code_d89a6da5e3554bcfa0860dcea8666339-18" name="rest_code_d89a6da5e3554bcfa0860dcea8666339-18" href="#rest_code_d89a6da5e3554bcfa0860dcea8666339-18"></a>        mkdir -p <span class="nv">$@</span>
-<a id="rest_code_d89a6da5e3554bcfa0860dcea8666339-19" name="rest_code_d89a6da5e3554bcfa0860dcea8666339-19" href="#rest_code_d89a6da5e3554bcfa0860dcea8666339-19"></a>
-<a id="rest_code_d89a6da5e3554bcfa0860dcea8666339-20" name="rest_code_d89a6da5e3554bcfa0860dcea8666339-20" href="#rest_code_d89a6da5e3554bcfa0860dcea8666339-20"></a><span class="nf">clean</span><span class="o">:</span>
-<a id="rest_code_d89a6da5e3554bcfa0860dcea8666339-21" name="rest_code_d89a6da5e3554bcfa0860dcea8666339-21" href="#rest_code_d89a6da5e3554bcfa0860dcea8666339-21"></a>        rm -rf <span class="k">$(</span>BUILD_DIR<span class="k">)</span>
-<a id="rest_code_d89a6da5e3554bcfa0860dcea8666339-22" name="rest_code_d89a6da5e3554bcfa0860dcea8666339-22" href="#rest_code_d89a6da5e3554bcfa0860dcea8666339-22"></a>
-<a id="rest_code_d89a6da5e3554bcfa0860dcea8666339-23" name="rest_code_d89a6da5e3554bcfa0860dcea8666339-23" href="#rest_code_d89a6da5e3554bcfa0860dcea8666339-23"></a><span class="nf">.PHONY</span><span class="o">:</span> <span class="n">all</span> <span class="n">cmake</span> <span class="n">clean</span> <span class="n">coverage</span> <span class="n">test</span> <span class="n">test</span>-<span class="n">run</span>
+<div class="code"><pre class="code make"><a id="rest_code_5686c9828fb74d598ebc67ee701f0eff-1" name="rest_code_5686c9828fb74d598ebc67ee701f0eff-1" href="#rest_code_5686c9828fb74d598ebc67ee701f0eff-1"></a><span class="nv">BUILD_DIR</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>build
+<a id="rest_code_5686c9828fb74d598ebc67ee701f0eff-2" name="rest_code_5686c9828fb74d598ebc67ee701f0eff-2" href="#rest_code_5686c9828fb74d598ebc67ee701f0eff-2"></a>
+<a id="rest_code_5686c9828fb74d598ebc67ee701f0eff-3" name="rest_code_5686c9828fb74d598ebc67ee701f0eff-3" href="#rest_code_5686c9828fb74d598ebc67ee701f0eff-3"></a><span class="nf">all</span><span class="o">:</span><span class="w"> </span><span class="n">test</span> <span class="n">test</span>-<span class="n">run</span> <span class="n">coverage</span>
+<a id="rest_code_5686c9828fb74d598ebc67ee701f0eff-4" name="rest_code_5686c9828fb74d598ebc67ee701f0eff-4" href="#rest_code_5686c9828fb74d598ebc67ee701f0eff-4"></a>
+<a id="rest_code_5686c9828fb74d598ebc67ee701f0eff-5" name="rest_code_5686c9828fb74d598ebc67ee701f0eff-5" href="#rest_code_5686c9828fb74d598ebc67ee701f0eff-5"></a><span class="nf">test</span><span class="o">:</span><span class="w"> </span><span class="k">$(</span><span class="nv">BUILD_DIR</span><span class="k">)</span>
+<a id="rest_code_5686c9828fb74d598ebc67ee701f0eff-6" name="rest_code_5686c9828fb74d598ebc67ee701f0eff-6" href="#rest_code_5686c9828fb74d598ebc67ee701f0eff-6"></a><span class="w">        </span><span class="nb">cd</span><span class="w"> </span><span class="k">$(</span>BUILD_DIR<span class="k">)</span><span class="p">;</span><span class="w"> </span>cmake<span class="w"> </span><span class="k">$(</span>CURDIR<span class="k">)</span><span class="p">;</span><span class="w"> </span>make
+<a id="rest_code_5686c9828fb74d598ebc67ee701f0eff-7" name="rest_code_5686c9828fb74d598ebc67ee701f0eff-7" href="#rest_code_5686c9828fb74d598ebc67ee701f0eff-7"></a>
+<a id="rest_code_5686c9828fb74d598ebc67ee701f0eff-8" name="rest_code_5686c9828fb74d598ebc67ee701f0eff-8" href="#rest_code_5686c9828fb74d598ebc67ee701f0eff-8"></a><span class="nf">test-run</span><span class="o">:</span>
+<a id="rest_code_5686c9828fb74d598ebc67ee701f0eff-9" name="rest_code_5686c9828fb74d598ebc67ee701f0eff-9" href="#rest_code_5686c9828fb74d598ebc67ee701f0eff-9"></a><span class="w">        </span><span class="k">$(</span>BUILD_DIR<span class="k">)</span>/lib1_test
+<a id="rest_code_5686c9828fb74d598ebc67ee701f0eff-10" name="rest_code_5686c9828fb74d598ebc67ee701f0eff-10" href="#rest_code_5686c9828fb74d598ebc67ee701f0eff-10"></a>
+<a id="rest_code_5686c9828fb74d598ebc67ee701f0eff-11" name="rest_code_5686c9828fb74d598ebc67ee701f0eff-11" href="#rest_code_5686c9828fb74d598ebc67ee701f0eff-11"></a><span class="nf">coverage</span><span class="o">:</span>
+<a id="rest_code_5686c9828fb74d598ebc67ee701f0eff-12" name="rest_code_5686c9828fb74d598ebc67ee701f0eff-12" href="#rest_code_5686c9828fb74d598ebc67ee701f0eff-12"></a><span class="w">        </span>lcov<span class="w"> </span>--capture<span class="w"> </span>--directory<span class="w"> </span><span class="k">$(</span>BUILD_DIR<span class="k">)</span><span class="w"> </span><span class="se">\</span>
+<a id="rest_code_5686c9828fb74d598ebc67ee701f0eff-13" name="rest_code_5686c9828fb74d598ebc67ee701f0eff-13" href="#rest_code_5686c9828fb74d598ebc67ee701f0eff-13"></a><span class="w">                </span>--output-file<span class="w"> </span><span class="k">$(</span>BUILD_DIR<span class="k">)</span>/coverage.info
+<a id="rest_code_5686c9828fb74d598ebc67ee701f0eff-14" name="rest_code_5686c9828fb74d598ebc67ee701f0eff-14" href="#rest_code_5686c9828fb74d598ebc67ee701f0eff-14"></a><span class="w">        </span>genhtml<span class="w"> </span><span class="k">$(</span>BUILD_DIR<span class="k">)</span>/coverage.info<span class="w"> </span><span class="se">\</span>
+<a id="rest_code_5686c9828fb74d598ebc67ee701f0eff-15" name="rest_code_5686c9828fb74d598ebc67ee701f0eff-15" href="#rest_code_5686c9828fb74d598ebc67ee701f0eff-15"></a><span class="w">                </span>--output-directory<span class="w"> </span><span class="k">$(</span>BUILD_DIR<span class="k">)</span>/coverage-report
+<a id="rest_code_5686c9828fb74d598ebc67ee701f0eff-16" name="rest_code_5686c9828fb74d598ebc67ee701f0eff-16" href="#rest_code_5686c9828fb74d598ebc67ee701f0eff-16"></a>
+<a id="rest_code_5686c9828fb74d598ebc67ee701f0eff-17" name="rest_code_5686c9828fb74d598ebc67ee701f0eff-17" href="#rest_code_5686c9828fb74d598ebc67ee701f0eff-17"></a><span class="nf">$(BUILD_DIR)</span><span class="o">:</span>
+<a id="rest_code_5686c9828fb74d598ebc67ee701f0eff-18" name="rest_code_5686c9828fb74d598ebc67ee701f0eff-18" href="#rest_code_5686c9828fb74d598ebc67ee701f0eff-18"></a><span class="w">        </span>mkdir<span class="w"> </span>-p<span class="w"> </span><span class="nv">$@</span>
+<a id="rest_code_5686c9828fb74d598ebc67ee701f0eff-19" name="rest_code_5686c9828fb74d598ebc67ee701f0eff-19" href="#rest_code_5686c9828fb74d598ebc67ee701f0eff-19"></a>
+<a id="rest_code_5686c9828fb74d598ebc67ee701f0eff-20" name="rest_code_5686c9828fb74d598ebc67ee701f0eff-20" href="#rest_code_5686c9828fb74d598ebc67ee701f0eff-20"></a><span class="nf">clean</span><span class="o">:</span>
+<a id="rest_code_5686c9828fb74d598ebc67ee701f0eff-21" name="rest_code_5686c9828fb74d598ebc67ee701f0eff-21" href="#rest_code_5686c9828fb74d598ebc67ee701f0eff-21"></a><span class="w">        </span>rm<span class="w"> </span>-rf<span class="w"> </span><span class="k">$(</span>BUILD_DIR<span class="k">)</span>
+<a id="rest_code_5686c9828fb74d598ebc67ee701f0eff-22" name="rest_code_5686c9828fb74d598ebc67ee701f0eff-22" href="#rest_code_5686c9828fb74d598ebc67ee701f0eff-22"></a>
+<a id="rest_code_5686c9828fb74d598ebc67ee701f0eff-23" name="rest_code_5686c9828fb74d598ebc67ee701f0eff-23" href="#rest_code_5686c9828fb74d598ebc67ee701f0eff-23"></a><span class="nf">.PHONY</span><span class="o">:</span><span class="w"> </span><span class="n">all</span> <span class="n">cmake</span> <span class="n">clean</span> <span class="n">coverage</span> <span class="n">test</span> <span class="n">test</span>-<span class="n">run</span>
 </pre></div>
 <p>This Makefile compared to unit test project Makefile contains target "coverage".
 This target runs lcov command that collects coverage data and generates HTML
@@ -228,9 +195,9 @@ we are interested in how many lines of this file our tests executed.</p>
 in code were executed and which were not. So based on these results you can
 supplement your test cases.</p>
 <p class="rubric">References</p>
-<aside class="footnote-list brackets"><aside class="footnote brackets" id="f1" role="note"><span class="label"><span class="fn-bracket">[</span>1<span class="fn-bracket">]</span></span>
+<aside class="footnote-list brackets"><aside class="footnote brackets" id="f1" role="doc-footnote"><span class="label"><span class="fn-bracket">[</span>1<span class="fn-bracket">]</span></span>
 <p><a class="reference external" href="http://gcc.gnu.org/onlinedocs/gcc/Gcov.html">http://gcc.gnu.org/onlinedocs/gcc/Gcov.html</a></p>
-</aside><aside class="footnote brackets" id="f2" role="note"><span class="label"><span class="fn-bracket">[</span>2<span class="fn-bracket">]</span></span>
+</aside><aside class="footnote brackets" id="f2" role="doc-footnote"><span class="label"><span class="fn-bracket">[</span>2<span class="fn-bracket">]</span></span>
 <p><a class="reference external" href="http://ltp.sourceforge.net/coverage/lcov.php">http://ltp.sourceforge.net/coverage/lcov.php</a></p>
 </aside></aside></section></section>
 </div>
@@ -245,18 +212,12 @@ supplement your test cases.</p>
             <li class="next">
                 <a href="../boost-deps-analyzer/" rel="next" title="Boost dependency analyzer">Next post</a>
             </li>
-        </ul></nav></aside><section class="comments hidden-print"><h2>Comments</h2>
-            
-
-        </section></article><!--End of body content--><footer id="footer">
-            Contents © 2022         <a href="mailto:balciunas90@gmail.com">Povilas Balciunas</a> - Powered by         <a href="https://getnikola.com" rel="nofollow">Nikola</a>         
+        </ul></nav></aside></article></main><footer id="footer"><p>Contents © 2027         <a href="mailto:balciunas90@gmail.com">Povilas Balciunas</a> - Powered by         <a href="https://getnikola.com" rel="nofollow">Nikola</a>         </p>
             
         </footer>
 </div>
-</div>
-
-        <script src="../../assets/js/all-nocdn.js"></script><script>
-    baguetteBox.run('div#content', {
+                <script src="../../assets/js/all-nocdn.js"></script><script>
+    baguetteBox.run('main#content', {
         ignoreClass: 'islink',
         captions: function(element){var i=element.getElementsByTagName('img')[0];return i===undefined?'':i.alt;}});
     </script>
